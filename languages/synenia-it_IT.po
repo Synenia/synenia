@@ -1,0 +1,3185 @@
+# Copyright (C) 2026 SoluzioneWP
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Synenia 1.1-beta.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/synenia\n"
+"POT-Creation-Date: 2026-11-25 20:47+0100\n"
+"PO-Revision-Date: 2026-11-25 20:00+0000\n"
+"Last-Translator: Synenia\n"
+"Language: it_IT\n"
+"Language-Team: Italian\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#. Plugin Name of the plugin
+#: src/Admin/Pages/Log_Page.php:76 synenia.php
+msgid "Synenia"
+msgstr "Synenia"
+
+#. Plugin URI of the plugin
+#: synenia.php
+msgid "https://synenia.com"
+msgstr "https://synenia.com"
+
+#. Description of the plugin
+#: synenia.php
+msgid "Let AI work on your WordPress site through MCP, with a professional's workflow: confirmations, a change journal and undo. You keep the reins."
+msgstr "Fai lavorare l'AI sul tuo sito WordPress tramite MCP, con il metodo di un professionista: conferme, un diario delle modifiche e l'annullamento. Le redini restano a te."
+
+#. Author of the plugin
+#: synenia.php
+msgid "SoluzioneWP"
+msgstr "SoluzioneWP"
+
+#: src/Admin/Actions.php:35
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#: src/Admin/Actions.php:36 src/Admin/Actions.php:78
+msgid "You are not allowed to do this."
+msgstr "Non hai i permessi per farlo."
+
+#: src/Admin/Actions.php:37
+msgid "This is part of Synenia Pro on this site."
+msgstr "Su questo sito questa funzione fa parte di Synenia Pro."
+
+#: src/Admin/Admin.php:33
+msgid "Deactivating revokes the AI accesses created by Synenia: connect the AI again after reactivating."
+msgstr "La disattivazione revoca gli accessi dell'AI creati da Synenia: dopo la riattivazione collega di nuovo l'AI."
+
+#: src/Admin/Admin.php:70
+msgid "Synenia: writing on"
+msgstr "Synenia: scrittura accesa"
+
+#: src/Admin/Handlers/Access_Handler.php:31
+msgid "Key created. Paste it in your AI app now: it will not be shown again."
+msgstr "Chiave creata. Incollala ora nella tua app dell'AI: non verrà più mostrata."
+
+#: src/Admin/Handlers/Access_Handler.php:32
+msgid "Could not create the key: this site does not allow application passwords. The Checks on this page say what is blocking them."
+msgstr "Impossibile creare la chiave: questo sito non permette le password per le applicazioni. I controlli di questa pagina dicono cosa le blocca."
+
+#: src/Admin/Handlers/Access_Handler.php:33
+msgid "Disconnected: that AI app can no longer reach this site."
+msgstr "Disconnessa: quell'app dell'AI non può più raggiungere questo sito."
+
+#: src/Admin/Handlers/Access_Handler.php:34
+msgid "Sign-in is on. People can now connect by signing in with WordPress."
+msgstr "L'accesso è attivo. Ora le persone possono collegarsi accedendo con WordPress."
+
+#: src/Admin/Handlers/Access_Handler.php:35
+msgid "Checks run again."
+msgstr "Controlli eseguiti di nuovo."
+
+#: src/Admin/Handlers/Access_Handler.php:36
+msgid "Limits removed. This person's AI can use everything their role allows."
+msgstr "Limiti rimossi. L'AI di questa persona può usare tutto ciò che il suo ruolo consente."
+
+#: src/Admin/Handlers/Journal_Handler.php:27
+msgid "Change undone."
+msgstr "Modifica annullata."
+
+#: src/Admin/Handlers/Journal_Handler.php:28
+msgid "Change applied again."
+msgstr "Modifica applicata di nuovo."
+
+#: src/Admin/Handlers/Journal_Handler.php:29
+msgid "The change could not be undone."
+msgstr "Impossibile annullare la modifica."
+
+#: src/Admin/Handlers/Kit_Handler.php:27
+msgid "Nothing done: the file is not a Synenia kit, or it holds none of the parts you chose."
+msgstr "Nessuna operazione: il file non è un kit di Synenia, oppure non contiene nessuna delle parti che hai scelto."
+
+#: src/Admin/Handlers/Kit_Handler.php:28
+msgid "Nothing to export: choose at least one part this site has."
+msgstr "Niente da esportare: scegli almeno una parte presente su questo sito."
+
+#: src/Admin/Handlers/Kit_Handler.php:29
+msgid "Kit imported."
+msgstr "Kit importato."
+
+#: src/Admin/Handlers/Routines_Handler.php:55
+msgid "Done: the results are under the buttons."
+msgstr "Fatto: i risultati sono sotto i pulsanti."
+
+#: src/Admin/Handlers/Routines_Handler.php:56
+msgid "There is no routine with this name on this site."
+msgstr "Su questo sito non c'è una routine con questo nome."
+
+#: src/Admin/Handlers/Routines_Handler.php:162
+msgid "Home page"
+msgstr "Home page"
+
+#: src/Admin/Handlers/Routines_Handler.php:162
+msgid "REST API"
+msgstr "REST API"
+
+#: src/Admin/Handlers/Routines_Handler.php:165
+msgid "blank page"
+msgstr "pagina bianca"
+
+#: src/Admin/Handlers/Routines_Handler.php:177
+msgid "Styles of the home page"
+msgstr "Stili della home page"
+
+#. translators: %d: number of stylesheets checked.
+#: src/Admin/Handlers/Routines_Handler.php:179
+#, php-format, python-format
+msgid "%d stylesheet"
+msgid_plural "%d stylesheets"
+msgstr[0] "%d foglio di stile"
+msgstr[1] "%d fogli di stile"
+
+#. translators: %d: number of stylesheets that answer 404.
+#: src/Admin/Handlers/Routines_Handler.php:182
+#, php-format, python-format
+msgid "%d not found"
+msgid_plural "%d not found"
+msgstr[0] "%d non trovato"
+msgstr[1] "%d non trovati"
+
+#. translators: %d: number of stylesheets that answer 404.
+#: src/Admin/Handlers/Routines_Handler.php:182
+msgid "all there"
+msgstr "tutti presenti"
+
+#: src/Admin/Handlers/Routines_Handler.php:188
+msgid "Your page"
+msgstr "La tua pagina"
+
+#: src/Admin/Handlers/Snippet_Files_Handler.php:26
+msgid "Nothing to download, or this server cannot make a ZIP file: copy the folder wp-content/synenia/snippets/ by FTP."
+msgstr "Niente da scaricare, oppure questo server non può creare un file ZIP: copia la cartella wp-content/synenia/snippets/ via FTP."
+
+#: src/Admin/Handlers/Writing_Handler.php:25
+msgid "Writing is on."
+msgstr "La scrittura è accesa."
+
+#: src/Admin/Handlers/Writing_Handler.php:26
+msgid "Writing is off."
+msgstr "La scrittura è spenta."
+
+#: src/Admin/Layout.php:31
+msgid "set in wp-config.php"
+msgstr "impostata in wp-config.php"
+
+#. translators: 1: time, 2: user login.
+#: src/Admin/Layout.php:35
+#, php-format
+msgid "until %1$s · turned on by the AI of %2$s"
+msgstr "fino alle %1$s · accesa dall'AI di %2$s"
+
+#: src/Admin/Layout.php:39 src/Admin/Layout.php:43
+#: src/Admin/Pages/Log_Page.php:115 src/Admin/Pages/Settings_Page.php:174
+msgid "Writing"
+msgstr "Scrittura"
+
+#: src/Admin/Layout.php:43
+msgid "Set in wp-config.php"
+msgstr "Impostata in wp-config.php"
+
+#: src/Admin/Layout.php:43
+msgid "It cannot be turned off from here"
+msgstr "Non si può spegnere da qui"
+
+#. translators: %s: names of content types, like "Servizi, Projects".
+#: src/Admin/Layout.php:66
+#, php-format, python-format
+msgid "This site has content types Synenia does not edit yet: %s. The AI can edit pages and posts; choose which of these it may edit too."
+msgstr "Questo sito ha tipi di contenuto che Synenia non modifica ancora: %s. L'AI può modificare pagine e articoli; scegli quali di questi può modificare."
+
+#: src/Admin/Layout.php:67
+msgid "Choose in Settings › Content types"
+msgstr "Scegli in Impostazioni › Tipi di contenuto"
+
+#. translators: 1: items added, 2: items left out.
+#: src/Admin/Layout.php:80
+#, php-format
+msgid "Kit imported: %1$d items added, %2$d left out because this site already has them or cannot take them. Snippets arrive switched off."
+msgstr "Kit importato: %1$d elementi aggiunti, %2$d esclusi perché questo sito li ha già o non può accoglierli. Gli snippet arrivano spenti."
+
+#: src/Admin/Layout.php:140
+msgid "Turn off"
+msgstr "Spegni"
+
+#: src/Admin/Layout.php:140
+msgid "Turn on"
+msgstr "Accendi"
+
+#: src/Admin/Layout.php:165
+msgid "Filters"
+msgstr "Filtri"
+
+#: src/Admin/Layout.php:177
+msgid "Help"
+msgstr "Aiuto"
+
+#: src/Admin/Menu.php:33 src/Admin/Pages/Access_Page.php:44
+#: src/Admin/Pages/Access_Page.php:50 src/Admin/Pages/Access_Page.php:106
+#: src/Admin/Pages/Access_Page.php:346 src/Admin/Pages/Access_Page.php:821
+#: src/Admin/Pages/Journal_Detail.php:62 src/Admin/Pages/Journal_Page.php:140
+msgid "Access"
+msgstr "Accesso"
+
+#: src/Admin/Menu.php:34 src/Admin/Pages/Modules_Page.php:28
+msgid "Modules"
+msgstr "Moduli"
+
+#: src/Admin/Menu.php:35 src/Admin/Pages/Journal_Detail.php:440
+#: src/Admin/Pages/Routines_Page.php:30
+msgid "Routines"
+msgstr "Routine"
+
+#: src/Admin/Menu.php:36 src/Admin/Pages/Log_Page.php:120
+#: src/Admin/Pages/Procedures_Page.php:32
+msgid "Procedures"
+msgstr "Procedure"
+
+#: src/Admin/Menu.php:37 src/Admin/Pages/Journal_Detail.php:35
+#: src/Admin/Pages/Journal_Detail.php:47 src/Admin/Pages/Journal_Page.php:27
+#: src/Admin/Pages/Settings_Page.php:33 src/Admin/Pages/Settings_Page.php:240
+msgid "MCP Activity"
+msgstr "Attività MCP"
+
+#: src/Admin/Menu.php:38 src/Admin/Pages/Log_Page.php:23
+#: src/Kernel/Nodes.php:75
+msgid "Log"
+msgstr "Registro"
+
+#: src/Admin/Menu.php:39 src/Admin/Pages/Settings_Page.php:56
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: src/Admin/Pages/Access_Page.php:47 src/Admin/Pages/Access_Page.php:281
+#: src/Admin/Pages/Access_Page.php:346
+msgid "Connect an AI"
+msgstr "Collega un'AI"
+
+#: src/Admin/Pages/Access_Page.php:60
+msgid "Everything the role allows"
+msgstr "Tutto ciò che il ruolo consente"
+
+#. translators: %d: number of areas.
+#: src/Admin/Pages/Access_Page.php:67
+#, php-format, python-format
+msgid "%d area off"
+msgid_plural "%d areas off"
+msgstr[0] "%d area spenta"
+msgstr[1] "%d aree spente"
+
+#. translators: %d: number of areas.
+#: src/Admin/Pages/Access_Page.php:71
+#, php-format, python-format
+msgid "%d area read only"
+msgid_plural "%d areas read only"
+msgstr[0] "%d area in sola lettura"
+msgstr[1] "%d aree in sola lettura"
+
+#: src/Admin/Pages/Access_Page.php:106
+msgid "Each person connects their own AI app, on their own WordPress user. The AI can do what that user's role allows, and what you allow below."
+msgstr "Ogni persona collega la propria app dell'AI, sul proprio utente WordPress. L'AI può fare ciò che il ruolo di quell'utente consente e ciò che permetti qui sotto."
+
+#: src/Admin/Pages/Access_Page.php:114 src/Admin/Pages/Access_Page.php:230
+#: src/Admin/Pages/Procedures_Page.php:27
+msgid "This site"
+msgstr "Questo sito"
+
+#. translators: 1: names of people, 2: number of other people.
+#: src/Admin/Pages/Access_Page.php:156
+#, php-format
+msgid "%1$s and %2$d more"
+msgid_plural "%1$s and %2$d more"
+msgstr[0] "%1$s e %2$d altra persona"
+msgstr[1] "%1$s e altre %2$d persone"
+
+#. translators: %d: number of connections.
+#: src/Admin/Pages/Access_Page.php:162 src/Admin/Pages/Access_Page.php:168
+#, php-format, python-format
+msgid "%d connection"
+msgid_plural "%d connections"
+msgstr[0] "%d connessione"
+msgstr[1] "%d connessioni"
+
+#: src/Admin/Pages/Access_Page.php:169 src/Admin/Pages/Access_Page.php:455
+msgid "Nobody connected yet"
+msgstr "Ancora nessuno collegato"
+
+#: src/Admin/Pages/Access_Page.php:175
+msgid "An AI can't reach this site"
+msgstr "Un'AI non può raggiungere questo sito"
+
+#. translators: 1: tests failed, 2: tests in all.
+#: src/Admin/Pages/Access_Page.php:177
+#, php-format
+msgid "%1$d of %2$d tests failed"
+msgid_plural "%1$d of %2$d tests failed"
+msgstr[0] "%1$d prova su %2$d non riuscita"
+msgstr[1] "%1$d prove su %2$d non riuscite"
+
+#: src/Admin/Pages/Access_Page.php:183
+msgid "The connection is not fully tested"
+msgstr "La connessione non è stata provata del tutto"
+
+#. translators: 1: tests not run, 2: tests in all.
+#: src/Admin/Pages/Access_Page.php:185
+#, php-format
+msgid "%1$d of %2$d tests could not run yet"
+msgid_plural "%1$d of %2$d tests could not run yet"
+msgstr[0] "%1$d prova su %2$d non ancora eseguita"
+msgstr[1] "%1$d prove su %2$d non ancora eseguite"
+
+#: src/Admin/Pages/Access_Page.php:191
+msgid "An AI can reach this site"
+msgstr "Un'AI può raggiungere questo sito"
+
+#. translators: %d: number of tests.
+#: src/Admin/Pages/Access_Page.php:193 src/Admin/Pages/Access_Page.php:625
+#, php-format, python-format
+msgid "The %d test passed"
+msgid_plural "All %d tests passed"
+msgstr[0] "%d prova riuscita"
+msgstr[1] "Tutte le %d prove riuscite"
+
+#. translators: %d: number of entry points.
+#: src/Admin/Pages/Access_Page.php:201
+#, php-format, python-format
+msgid "%d other way in"
+msgid_plural "%d other ways in"
+msgstr[0] "%d altra via d'accesso"
+msgstr[1] "%d altre vie d'accesso"
+
+#. translators: %s: name of the plugin, or "another plugin".
+#: src/Admin/Pages/Access_Page.php:210 src/Admin/Pages/Access_Page.php:665
+#, php-format, python-format
+msgid "Sign-in turned on by %s"
+msgstr "Accesso attivato da %s"
+
+#: src/Admin/Pages/Access_Page.php:211
+msgid "The rules of Synenia still apply"
+msgstr "Le regole di Synenia valgono comunque"
+
+#: src/Admin/Pages/Access_Page.php:215
+msgid "No other way in"
+msgstr "Nessun'altra via d'accesso"
+
+#: src/Admin/Pages/Access_Page.php:216
+msgid "Only through Synenia"
+msgstr "Solo tramite Synenia"
+
+#: src/Admin/Pages/Access_Page.php:235
+msgid "See"
+msgstr "Vedi"
+
+#: src/Admin/Pages/Access_Page.php:246
+msgid "Sign in with WordPress"
+msgstr "Accedi con WordPress"
+
+#: src/Admin/Pages/Access_Page.php:246 src/Admin/Pages/Access_Page.php:320
+#: src/Admin/Pages/Access_Page.php:478 src/Admin/Pages/Access_Page.php:485
+msgid "OAuth"
+msgstr "OAuth"
+
+#: src/Admin/Pages/Access_Page.php:246
+msgid "Recommended"
+msgstr "Consigliato"
+
+#: src/Admin/Pages/Access_Page.php:248
+msgid "Connection key"
+msgstr "Chiave di connessione"
+
+#: src/Admin/Pages/Access_Page.php:248
+msgid "Application password"
+msgstr "Password per le applicazioni"
+
+#: src/Admin/Pages/Access_Page.php:261
+msgid "Paste the site address in your AI app, then sign in here and approve. For claude.ai, the Claude apps and ChatGPT."
+msgstr "Incolla l'indirizzo del sito nella tua app dell'AI, poi accedi qui e approva. Per claude.ai, le app di Claude e ChatGPT."
+
+#: src/Admin/Pages/Access_Page.php:262
+msgid "Synenia makes a key for one person, shown once. For Claude Code, code editors and every other MCP app."
+msgstr "Synenia crea una chiave per una persona, mostrata una sola volta. Per Claude Code, gli editor di codice e ogni altra app MCP."
+
+#: src/Admin/Pages/Access_Page.php:271
+msgid "Sign-in is off on this site."
+msgstr "L'accesso è spento su questo sito."
+
+#: src/Admin/Pages/Access_Page.php:273
+msgid "An administrator can turn it on."
+msgstr "Un amministratore può attivarlo."
+
+#: src/Admin/Pages/Access_Page.php:275
+msgid "Turn it on to let people connect by signing in. Only administrators see this switch."
+msgstr "Attivalo per permettere alle persone di collegarsi accedendo. Solo gli amministratori vedono questo interruttore."
+
+#: src/Admin/Pages/Access_Page.php:276
+msgid "Turn on sign-in"
+msgstr "Attiva l'accesso"
+
+#: src/Admin/Pages/Access_Page.php:282
+msgid "Two ways. Pick the one your AI app supports; if it supports both, sign in."
+msgstr "Due modi. Scegli quello che la tua app dell'AI supporta; se li supporta entrambi, accedi."
+
+#: src/Admin/Pages/Access_Page.php:298 src/Admin/Pages/Access_Page.php:383
+#: src/Admin/Pages/Journal_Detail.php:151
+#: src/Admin/Pages/Journal_Detail.php:158 src/Kernel/Nodes.php:71
+#: src/Kernel/Routines/Copy.php:56
+msgid "Copy"
+msgstr "Copia"
+
+#: src/Admin/Pages/Access_Page.php:314
+msgid "Connect by signing in"
+msgstr "Collegati accedendo"
+
+#: src/Admin/Pages/Access_Page.php:314
+msgid "Create a key"
+msgstr "Crea una chiave"
+
+#: src/Admin/Pages/Access_Page.php:318
+msgid "Copy the address of this site"
+msgstr "Copia l'indirizzo di questo sito"
+
+#: src/Admin/Pages/Access_Page.php:319
+msgid "Add it to your AI app as a custom connector"
+msgstr "Aggiungilo alla tua app dell'AI come connettore personalizzato"
+
+#: src/Admin/Pages/Access_Page.php:319
+msgid "In claude.ai: Settings › Connectors › Add custom connector. Paste the address and give it a name, like the name of this site."
+msgstr "In claude.ai: Impostazioni › Connettori › Aggiungi connettore personalizzato. Incolla l'indirizzo e dagli un nome, per esempio il nome di questo sito."
+
+#: src/Admin/Pages/Access_Page.php:320
+msgid "Sign in here and approve"
+msgstr "Accedi qui e approva"
+
+#: src/Admin/Pages/Access_Page.php:320
+msgid "Your AI app opens the login page of this site. Sign in with your WordPress user and press Approve. The connection then appears in Access, under Connected, marked"
+msgstr "La tua app dell'AI apre la pagina di accesso di questo sito. Accedi con il tuo utente WordPress e premi Approva. La connessione compare poi in Accesso, sotto Collegati, contrassegnata"
+
+#: src/Admin/Pages/Access_Page.php:322
+msgid "Another plugin of this site turned OAuth on, not Synenia: the roles, the permissions and the writing switch of Synenia apply to these connections all the same."
+msgstr "OAuth l'ha attivato un altro plugin di questo sito, non Synenia: i ruoli, i permessi e l'interruttore della scrittura di Synenia valgono comunque per queste connessioni."
+
+#: src/Admin/Pages/Access_Page.php:325
+msgid "Signed in as someone else in the AI app? Each person signs in with their own user: the AI gets that user's role."
+msgstr "Nell'app dell'AI hai effettuato l'accesso come un'altra persona? Ognuno accede con il proprio utente: l'AI riceve il ruolo di quell'utente."
+
+#: src/Admin/Pages/Access_Page.php:328
+msgid "Who will use it"
+msgstr "Chi la userà"
+
+#: src/Admin/Pages/Access_Page.php:328
+msgid "The key is for you: the AI gets your role. Name it after the app or the computer, so you recognise it later."
+msgstr "La chiave è per te: l'AI riceve il tuo ruolo. Dalle il nome dell'app o del computer, così la riconosci in seguito."
+
+#: src/Admin/Pages/Access_Page.php:339
+msgid "e.g. Claude Code on the office laptop"
+msgstr "es. Claude Code sul portatile dell'ufficio"
+
+#: src/Admin/Pages/Access_Page.php:339
+msgid "Name of the key"
+msgstr "Nome della chiave"
+
+#: src/Admin/Pages/Access_Page.php:340
+msgid "Create the key"
+msgstr "Crea la chiave"
+
+#: src/Admin/Pages/Access_Page.php:340
+msgid "You see it once, with the command or the details to paste."
+msgstr "La vedi una sola volta, con il comando o i dati da incollare."
+
+#: src/Admin/Pages/Access_Page.php:342
+msgid "Cancel"
+msgstr "Annulla"
+
+#. translators: %s: user login.
+#: src/Admin/Pages/Access_Page.php:374
+#, php-format, python-format
+msgid "Key created for %s"
+msgstr "Chiave creata per %s"
+
+#. translators: %s: name of the key.
+#: src/Admin/Pages/Access_Page.php:376
+#, php-format, python-format
+msgid "“%s”."
+msgstr "“%s”."
+
+#. translators: %s: name of the key.
+#: src/Admin/Pages/Access_Page.php:376
+msgid "Paste it in your AI app now."
+msgstr "Incollala ora nella tua app dell'AI."
+
+#: src/Admin/Pages/Access_Page.php:377
+msgid "You see this key only once. If you lose it, disconnect it and create a new one."
+msgstr "Vedi questa chiave una sola volta. Se la perdi, disconnettila e creane una nuova."
+
+#: src/Admin/Pages/Access_Page.php:380
+msgid "Claude Code"
+msgstr "Claude Code"
+
+#: src/Admin/Pages/Access_Page.php:381
+msgid "Another app"
+msgstr "Un'altra app"
+
+#: src/Admin/Pages/Access_Page.php:383
+msgid "Copy the command"
+msgstr "Copia il comando"
+
+#: src/Admin/Pages/Access_Page.php:384
+msgid "Run it in a terminal, on the computer where you use Claude Code"
+msgstr "Eseguilo in un terminale, sul computer dove usi Claude Code"
+
+#: src/Admin/Pages/Access_Page.php:385
+msgid "Start Claude Code and ask “What can you do on this site?”"
+msgstr "Avvia Claude Code e chiedi “Cosa puoi fare su questo sito?”"
+
+#. translators: %s: name of the server in Claude Code.
+#: src/Admin/Pages/Access_Page.php:387
+#, php-format, python-format
+msgid "The site is there as %s. Under Connected, its row shows when it was last used."
+msgstr "Il sito si chiama %s. Sotto Collegati, la sua riga mostra quando è stato usato l'ultima volta."
+
+#: src/Admin/Pages/Access_Page.php:388
+msgid "Put these in the settings of your AI app, where it adds an MCP server. Most apps ask for the address and either the header or the user and key."
+msgstr "Inseriscili nelle impostazioni della tua app dell'AI, dove aggiunge un server MCP. La maggior parte delle app chiede l'indirizzo e l'header oppure l'utente e la chiave."
+
+#: src/Admin/Pages/Access_Page.php:389 src/Admin/Routine_View.php:703
+msgid "Address"
+msgstr "Indirizzo"
+
+#: src/Admin/Pages/Access_Page.php:390 src/Admin/Pages/Journal_Page.php:102
+msgid "User"
+msgstr "Utente"
+
+#: src/Admin/Pages/Access_Page.php:391
+msgid "Key"
+msgstr "Chiave"
+
+#: src/Admin/Pages/Access_Page.php:392
+msgid "Header"
+msgstr "Header"
+
+#. translators: 1: user login, 2: name of the application password.
+#: src/Admin/Pages/Access_Page.php:394
+#, php-format
+msgid "In WordPress this key is an application password on the user %1$s, named “%2$s”."
+msgstr "In WordPress questa chiave è una password per le applicazioni dell'utente %1$s, chiamata “%2$s”."
+
+#: src/Admin/Pages/Access_Page.php:395
+msgid "Done, I've pasted it"
+msgstr "Fatto, l'ho incollata"
+
+#: src/Admin/Pages/Access_Page.php:407
+msgid "Not used yet"
+msgstr "Non ancora usata"
+
+#. translators: %s: time.
+#: src/Admin/Pages/Access_Page.php:413
+#, php-format, python-format
+msgid "Today, %s"
+msgstr "Oggi, %s"
+
+#. translators: %s: time.
+#: src/Admin/Pages/Access_Page.php:417
+#, php-format, python-format
+msgid "Yesterday, %s"
+msgstr "Ieri, %s"
+
+#: src/Admin/Pages/Access_Page.php:449
+msgid "Connected"
+msgstr "Collegati"
+
+#: src/Admin/Pages/Access_Page.php:451
+msgid "+ Connect an AI"
+msgstr "+ Collega un'AI"
+
+#: src/Admin/Pages/Access_Page.php:453
+msgid "One row per connection. Disconnecting stops that AI app at once; the person keeps their WordPress user."
+msgstr "Una riga per connessione. Disconnettere ferma subito quell'app dell'AI; la persona mantiene il suo utente WordPress."
+
+#: src/Admin/Pages/Access_Page.php:455
+msgid "Pick a way below. The connection appears here with its person, how it connected and what it may do."
+msgstr "Scegli un modo qui sotto. La connessione compare qui con la sua persona, come si è collegata e cosa può fare."
+
+#: src/Admin/Pages/Access_Page.php:461
+msgid "Person"
+msgstr "Persona"
+
+#: src/Admin/Pages/Access_Page.php:461
+msgid "App"
+msgstr "App"
+
+#: src/Admin/Pages/Access_Page.php:461
+msgid "How"
+msgstr "Come"
+
+#: src/Admin/Pages/Access_Page.php:461
+msgid "Last used"
+msgstr "Ultimo uso"
+
+#: src/Admin/Pages/Access_Page.php:461
+msgid "What the AI may do"
+msgstr "Cosa può fare l'AI"
+
+#: src/Admin/Pages/Access_Page.php:461
+msgid "Actions"
+msgstr "Azioni"
+
+#: src/Admin/Pages/Access_Page.php:478 src/Admin/Pages/Access_Page.php:485
+msgid "App password"
+msgstr "Password app"
+
+#: src/Admin/Pages/Access_Page.php:481 src/Kernel/Routines/Permissions.php:79
+msgid "Permissions"
+msgstr "Permessi"
+
+#: src/Admin/Pages/Access_Page.php:482
+msgid "Disconnect"
+msgstr "Disconnetti"
+
+#: src/Admin/Pages/Access_Page.php:485
+msgid "connections unused for 30 days are removed by themselves."
+msgstr "le connessioni non usate per 30 giorni vengono rimosse da sole."
+
+#: src/Admin/Pages/Access_Page.php:485
+msgid "connections stay until you disconnect them."
+msgstr "le connessioni restano finché non le disconnetti."
+
+#: src/Admin/Pages/Access_Page.php:505
+msgid "another plugin"
+msgstr "un altro plugin"
+
+#: src/Admin/Pages/Access_Page.php:509
+msgid "Sign-in (OAuth) started by another plugin"
+msgstr "Accesso (OAuth) avviato da un altro plugin"
+
+#: src/Admin/Pages/Access_Page.php:514
+msgid "MCP servers of other plugins"
+msgstr "Server MCP di altri plugin"
+
+#: src/Admin/Pages/Access_Page.php:519
+msgid "Plugins that open their own way in for an AI"
+msgstr "Plugin che aprono una propria via d'accesso per un'AI"
+
+#: src/Admin/Pages/Access_Page.php:545
+msgid "an AI with a connection key can't get in"
+msgstr "un'AI con una chiave di connessione non può entrare"
+
+#: src/Admin/Pages/Access_Page.php:548
+msgid "AI apps can't sign in to this site"
+msgstr "Le app AI non possono accedere a questo sito"
+
+#. translators: 1: tests failed, 2: tests in all, 3: what it means.
+#: src/Admin/Pages/Access_Page.php:551
+#, php-format
+msgid "%1$d of %2$d tests failed: %3$s."
+msgid_plural "%1$d of %2$d tests failed: %3$s."
+msgstr[0] "%1$d prova su %2$d non riuscita: %3$s."
+msgstr[1] "%1$d prove su %2$d non riuscite: %3$s."
+
+#: src/Admin/Pages/Access_Page.php:561
+msgid "Checks"
+msgstr "Controlli"
+
+#: src/Admin/Pages/Access_Page.php:561
+msgid "Run again"
+msgstr "Esegui di nuovo"
+
+#: src/Admin/Pages/Access_Page.php:562
+msgid "What Synenia could verify by itself, without an AI app."
+msgstr "Ciò che Synenia ha potuto verificare da solo, senza un'app dell'AI."
+
+#. translators: %d: number of tests or calls that failed.
+#: src/Admin/Pages/Access_Page.php:565 src/Admin/Pages/Access_Page.php:622
+#: src/Admin/Pages/Journal_Page.php:323
+#, php-format, python-format
+msgid "%d failed"
+msgid_plural "%d failed"
+msgstr[0] "%d non riuscita"
+msgstr[1] "%d non riuscite"
+
+#. translators: 1: tests passed, 2: tests not run.
+#: src/Admin/Pages/Access_Page.php:568
+#, php-format
+msgid "%1$d ok · %2$d not run"
+msgstr "%1$d ok · %2$d non eseguite"
+
+#. translators: 1: tests passed, 2: tests in all.
+#: src/Admin/Pages/Access_Page.php:571
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d su %2$d"
+
+#. translators: %d: number of entry points.
+#: src/Admin/Pages/Access_Page.php:575 src/Admin/Pages/Access_Page.php:661
+#: src/Admin/Pages/Access_Page.php:678
+#, php-format, python-format
+msgid "%d found"
+msgid_plural "%d found"
+msgstr[0] "%d trovata"
+msgstr[1] "%d trovate"
+
+#: src/Admin/Pages/Access_Page.php:577
+msgid "sign-in of another plugin"
+msgstr "accesso di un altro plugin"
+
+#: src/Admin/Pages/Access_Page.php:577 src/Admin/Pages/Access_Page.php:673
+msgid "none"
+msgstr "nessuna"
+
+#: src/Admin/Pages/Access_Page.php:579 src/Admin/Pages/Access_Page.php:619
+msgid "Can an AI reach this site?"
+msgstr "Un'AI può raggiungere questo sito?"
+
+#: src/Admin/Pages/Access_Page.php:579 src/Admin/Pages/Access_Page.php:658
+msgid "Other ways in"
+msgstr "Altre vie d'accesso"
+
+#: src/Admin/Pages/Access_Page.php:581
+msgid "Last run"
+msgstr "Ultima esecuzione"
+
+#. translators: %d: number of checks.
+#: src/Admin/Pages/Access_Page.php:590
+#, php-format, python-format
+msgid "Show the %d checks"
+msgstr "Mostra i %d controlli"
+
+#. translators: %s: time.
+#: src/Admin/Pages/Access_Page.php:602
+#, php-format, python-format
+msgid "today at %s"
+msgstr "oggi alle %s"
+
+#. translators: %s: time.
+#: src/Admin/Pages/Access_Page.php:606
+#, php-format, python-format
+msgid "yesterday at %s"
+msgstr "ieri alle %s"
+
+#. translators: 1: date, 2: time.
+#: src/Admin/Pages/Access_Page.php:609
+#, php-format
+msgid "%1$s at %2$s"
+msgstr "%1$s alle %2$s"
+
+#. translators: %d: number of tests.
+#: src/Admin/Pages/Access_Page.php:628
+#, php-format, python-format
+msgid "%d passed"
+msgid_plural "%d passed"
+msgstr[0] "%d riuscita"
+msgstr[1] "%d riuscite"
+
+#. translators: %d: number of tests.
+#: src/Admin/Pages/Access_Page.php:632
+#, php-format, python-format
+msgid "%d not run"
+msgid_plural "%d not run"
+msgstr[0] "%d non eseguita"
+msgstr[1] "%d non eseguite"
+
+#: src/Admin/Pages/Access_Page.php:642 src/Admin/Pages/Journal_Detail.php:286
+#: src/Admin/Pages/Journal_Detail.php:453 src/Admin/Routine_View.php:698
+msgid "ok"
+msgstr "ok"
+
+#: src/Admin/Pages/Access_Page.php:642 src/Admin/Pages/Journal_Page.php:50
+msgid "blocked"
+msgstr "bloccato"
+
+#: src/Admin/Pages/Access_Page.php:642
+msgid "not run"
+msgstr "non eseguito"
+
+#: src/Admin/Pages/Access_Page.php:658
+msgid "Places where an AI could reach this site without going through Synenia."
+msgstr "Punti da cui un'AI potrebbe raggiungere questo sito senza passare da Synenia."
+
+#. translators: %d: number of entry points.
+#: src/Admin/Pages/Access_Page.php:661
+msgid "Other plugins opened them: check which rules of Synenia apply there"
+msgstr "Li hanno aperti altri plugin: controlla quali regole di Synenia valgono lì"
+
+#: src/Admin/Pages/Access_Page.php:662
+msgid "Other AI entry points of this site. They are not the MCP server of Synenia. A connection made here works on the MCP routes below too: what an AI asks them is listed in MCP Activity, and when they run WordPress abilities (Elementor does) the writing switch and the permissions of each person apply. What a plugin does in its own way is outside Synenia."
+msgstr "Altri punti d'accesso per l'AI su questo sito. Non sono il server MCP di Synenia. Una connessione fatta qui funziona anche sulle route MCP qui sotto: ciò che un'AI chiede loro compare in Attività MCP e, quando eseguono abilità di WordPress (Elementor lo fa), valgono l'interruttore della scrittura e i permessi di ogni persona. Ciò che un plugin fa a modo suo è fuori da Synenia."
+
+#. translators: %s: name of the plugin, or "another plugin".
+#: src/Admin/Pages/Access_Page.php:665
+msgid "Not a risk: whoever connects this way follows the rules of Synenia."
+msgstr "Nessun rischio: chi si collega così segue le regole di Synenia."
+
+#: src/Admin/Pages/Access_Page.php:667
+msgid "None found"
+msgstr "Nessuno trovato"
+
+#: src/Admin/Pages/Access_Page.php:667
+msgid "An AI gets in through Synenia only."
+msgstr "Un'AI entra solo attraverso Synenia."
+
+#: src/Admin/Pages/Access_Page.php:675
+msgid "on"
+msgstr "acceso"
+
+#. translators: %s: name of the plugin, or "another plugin".
+#: src/Admin/Pages/Access_Page.php:684
+#, php-format, python-format
+msgid "%s turned on sign-in with WordPress by itself. Whoever connects this way is listed in Connected and follows roles, permissions and the writing switch, as with Synenia."
+msgstr "%s ha attivato da solo l'accesso con WordPress. Chi si collega così compare tra i Collegati e segue ruoli, permessi e l'interruttore della scrittura, come con Synenia."
+
+#. translators: %s: name of the plugin, or "another plugin".
+#: src/Admin/Pages/Access_Page.php:684
+msgid "In Settings you can make it the sign-in of Synenia, or turn it off."
+msgstr "In Impostazioni puoi renderlo l'accesso di Synenia, oppure disattivarlo."
+
+#: src/Admin/Pages/Access_Page.php:706 src/Admin/Pages/Settings_Page.php:153
+msgid "On"
+msgstr "Acceso"
+
+#: src/Admin/Pages/Access_Page.php:706 src/Admin/Pages/Access_Page.php:800
+#: src/Admin/Pages/Settings_Page.php:158
+msgid "Off"
+msgstr "Spento"
+
+#: src/Admin/Pages/Access_Page.php:709
+msgid "Sign in with WordPress (OAuth)"
+msgstr "Accedi con WordPress (OAuth)"
+
+#: src/Admin/Pages/Access_Page.php:709
+msgid "People can connect by signing in"
+msgstr "Ci si può collegare accedendo"
+
+#: src/Admin/Pages/Access_Page.php:710 src/Admin/Pages/Settings_Page.php:178
+msgid "The AI may turn writing on"
+msgstr "L'AI può accendere la scrittura"
+
+#: src/Admin/Pages/Access_Page.php:710
+msgid "For 60 minutes, after an explicit yes"
+msgstr "Per 60 minuti, dopo un sì esplicito"
+
+#: src/Admin/Pages/Access_Page.php:711 src/Admin/Pages/Settings_Page.php:185
+msgid "The person confirms, not the AI"
+msgstr "Conferma la persona, non l'AI"
+
+#: src/Admin/Pages/Access_Page.php:711
+msgid "Changes confirmed in a dialog of the AI app"
+msgstr "Modifiche confermate in una finestra dell'app dell'AI"
+
+#: src/Admin/Pages/Access_Page.php:714 src/Admin/Pages/Settings_Page.php:207
+msgid "No OAuth on this site, also from other plugins"
+msgstr "Niente OAuth su questo sito, neanche da altri plugin"
+
+#: src/Admin/Pages/Access_Page.php:714
+msgid "Nobody connects an AI with OAuth."
+msgstr "Nessuno collega un'AI con OAuth."
+
+#: src/Admin/Pages/Access_Page.php:730 src/Admin/Pages/Journal_Page.php:36
+msgid "Change"
+msgstr "Cambia"
+
+#: src/Admin/Pages/Access_Page.php:730
+msgid "in Settings"
+msgstr "in Impostazioni"
+
+#: src/Admin/Pages/Access_Page.php:731
+msgid "Connection settings"
+msgstr "Impostazioni della connessione"
+
+#: src/Admin/Pages/Access_Page.php:735
+msgid "Read only here: you change them in Settings; an AI cannot change them."
+msgstr "Qui sono in solo lettura: le cambi in Impostazioni; un'AI non può cambiarle."
+
+#: src/Admin/Pages/Access_Page.php:798
+msgid "Complete"
+msgstr "Completo"
+
+#: src/Admin/Pages/Access_Page.php:799
+msgid "Read only"
+msgstr "Solo lettura"
+
+#: src/Admin/Pages/Access_Page.php:807
+msgid "What the AI of this person may do, area by area. The WordPress role is the ceiling: here you can only take away. It applies to the AI, not to what the person does by hand in the back end; every change is recorded in the Log."
+msgstr "Cosa può fare l'AI di questa persona, area per area. Il ruolo di WordPress è il limite massimo: qui puoi solo togliere. Vale per l'AI, non per quello che la persona fa a mano nel back end; ogni modifica viene annotata nel Registro."
+
+#: src/Admin/Pages/Access_Page.php:829
+msgid "Synenia Pro lets you choose, area by area, what the AI of each person may do."
+msgstr "Synenia Pro ti fa scegliere, area per area, cosa può fare l'AI di ogni persona."
+
+#: src/Admin/Pages/Access_Page.php:829
+msgid "The limits set before still apply, and you can remove them."
+msgstr "I limiti impostati prima valgono ancora, e puoi toglierli."
+
+#: src/Admin/Pages/Access_Page.php:836
+msgid "Remove limits"
+msgstr "Togli i limiti"
+
+#: src/Admin/Pages/Journal_Detail.php:36
+msgid "Entry not found (it may have been cleaned up)."
+msgstr "Voce non trovata (potrebbe essere stata ripulita)."
+
+#: src/Admin/Pages/Journal_Detail.php:52 src/Admin/Pages/Journal_Page.php:167
+msgid "MCP request: refused before the interface ran"
+msgstr "Richiesta MCP: rifiutata prima che l'interfaccia partisse"
+
+#: src/Admin/Pages/Journal_Detail.php:52 src/Admin/Pages/Journal_Detail.php:119
+msgid "MCP request"
+msgstr "Richiesta MCP"
+
+#: src/Admin/Pages/Journal_Detail.php:55
+msgid "Back to MCP Activity"
+msgstr "Torna ad Attività MCP"
+
+#: src/Admin/Pages/Journal_Detail.php:59 src/Admin/Pages/Journal_Page.php:97
+#: src/Admin/Pages/Journal_Page.php:140
+msgid "Module"
+msgstr "Modulo"
+
+#: src/Admin/Pages/Journal_Detail.php:60 src/Admin/Pages/Journal_Page.php:94
+#: src/Admin/Pages/Journal_Page.php:140 src/Admin/Pages/Modules_Page.php:159
+msgid "Type"
+msgstr "Tipo"
+
+#: src/Admin/Pages/Journal_Detail.php:61 src/Admin/Pages/Journal_Page.php:95
+#: src/Admin/Pages/Journal_Page.php:140
+msgid "Outcome"
+msgstr "Esito"
+
+#: src/Admin/Pages/Journal_Detail.php:63 src/Admin/Pages/Journal_Page.php:140
+msgid "Duration"
+msgstr "Durata"
+
+#: src/Admin/Pages/Journal_Detail.php:69
+msgid "Error"
+msgstr "Errore"
+
+#: src/Admin/Pages/Journal_Detail.php:72
+msgid "Reason given by the agent"
+msgstr "Motivo dato dall'agente"
+
+#: src/Admin/Pages/Journal_Detail.php:80
+msgid "Changes"
+msgstr "Modifiche"
+
+#: src/Admin/Pages/Journal_Detail.php:86
+msgid "Technical details"
+msgstr "Dettagli tecnici"
+
+#: src/Admin/Pages/Journal_Detail.php:89
+msgid "MCP method"
+msgstr "Metodo MCP"
+
+#: src/Admin/Pages/Journal_Detail.php:92
+msgid "Call"
+msgstr "Chiamata"
+
+#: src/Admin/Pages/Journal_Detail.php:95
+msgid "MCP session"
+msgstr "Sessione MCP"
+
+#: src/Admin/Pages/Journal_Detail.php:98
+msgid "MCP server"
+msgstr "Server MCP"
+
+#: src/Admin/Pages/Journal_Detail.php:103
+msgid "Plugin"
+msgstr "Plugin"
+
+#: src/Admin/Pages/Journal_Detail.php:108
+msgid "Authorized by"
+msgstr "Autorizzato da"
+
+#: src/Admin/Pages/Journal_Detail.php:111
+msgid "WordPress user"
+msgstr "Utente WordPress"
+
+#: src/Admin/Pages/Journal_Detail.php:123
+msgid "Calls in this request"
+msgstr "Chiamate in questa richiesta"
+
+#: src/Admin/Pages/Journal_Detail.php:123
+msgid "Same HTTP request"
+msgstr "Stessa richiesta HTTP"
+
+#: src/Admin/Pages/Journal_Detail.php:127
+msgid "Called by"
+msgstr "Chiamata da"
+
+#: src/Admin/Pages/Journal_Detail.php:132
+msgid "Parameters"
+msgstr "Parametri"
+
+#: src/Admin/Pages/Journal_Detail.php:135
+msgid "Response"
+msgstr "Risposta"
+
+#: src/Admin/Pages/Journal_Detail.php:180
+msgid "Binary or too large to show."
+msgstr "Binario o troppo grande da mostrare."
+
+#: src/Admin/Pages/Journal_Detail.php:182
+msgid "Before"
+msgstr "Prima"
+
+#: src/Admin/Pages/Journal_Detail.php:182
+msgid "Now"
+msgstr "Ora"
+
+#: src/Admin/Pages/Journal_Detail.php:183
+msgid "No difference with the current state."
+msgstr "Nessuna differenza con lo stato attuale."
+
+#: src/Admin/Pages/Journal_Detail.php:188 src/Admin/Pages/Journal_Page.php:39
+msgid "Undo"
+msgstr "Annulla"
+
+#: src/Admin/Pages/Journal_Detail.php:190
+msgid "Changed again after this change: undoing it would also wipe the later change."
+msgstr "Cambiato di nuovo dopo questa modifica: annullarla cancellerebbe anche la modifica successiva."
+
+#: src/Admin/Pages/Journal_Detail.php:191
+msgid "Undo anyway"
+msgstr "Annulla comunque"
+
+#: src/Admin/Pages/Journal_Detail.php:193
+msgid "Redo"
+msgstr "Ripeti"
+
+#: src/Admin/Pages/Journal_Detail.php:195
+msgid "not undoable"
+msgstr "non annullabile"
+
+#: src/Admin/Pages/Journal_Detail.php:198
+msgid "Download before"
+msgstr "Scarica la versione precedente"
+
+#. translators: 1: routines that ran, 2: routines in all.
+#: src/Admin/Pages/Journal_Detail.php:236
+#: src/Admin/Pages/Journal_Detail.php:247 src/Admin/Pages/Journal_Page.php:96
+#: src/Admin/Pages/Journal_Page.php:424
+msgid "Pipeline"
+msgstr "Pipeline"
+
+#. translators: 1: routines that ran, 2: routines in all.
+#: src/Admin/Pages/Journal_Detail.php:247
+#, php-format
+msgid "%1$d of %2$d routines ran for this call"
+msgstr "%1$d routine su %2$d eseguite per questa chiamata"
+
+#: src/Admin/Pages/Journal_Detail.php:285 src/Admin/Routine_View.php:645
+msgid "passed"
+msgstr "superato"
+
+#: src/Admin/Pages/Journal_Detail.php:287
+msgid "not needed"
+msgstr "non necessario"
+
+#: src/Admin/Pages/Journal_Detail.php:288 src/Admin/Routine_View.php:645
+msgid "stopped the call"
+msgstr "ha fermato la chiamata"
+
+#: src/Admin/Pages/Journal_Detail.php:289
+#: src/Admin/Pages/Journal_Detail.php:290
+#: src/Admin/Pages/Journal_Detail.php:453 src/Admin/Pages/Journal_Page.php:51
+#: src/Admin/Routine_View.php:645
+msgid "error"
+msgstr "errore"
+
+#: src/Admin/Pages/Journal_Detail.php:306
+#: src/Admin/Pages/Journal_Detail.php:309
+msgid "did not run"
+msgstr "non eseguito"
+
+#: src/Admin/Pages/Journal_Detail.php:440
+msgid "Step of the pipeline · what it did"
+msgstr "Passo della pipeline · cosa ha fatto"
+
+#: src/Admin/Pages/Journal_Detail.php:447
+#: src/Admin/Pages/Journal_Detail.php:453 src/Admin/Routine_View.php:166
+msgid "The tool"
+msgstr "Lo strumento"
+
+#: src/Admin/Pages/Journal_Detail.php:476
+msgid "continued"
+msgstr "ha proseguito"
+
+#. translators: %s: name of a routine.
+#: src/Admin/Pages/Journal_Detail.php:602
+#, php-format, python-format
+msgid "How %s works"
+msgstr "Come funziona %s"
+
+#: src/Admin/Pages/Journal_Page.php:35
+msgid "Read"
+msgstr "Lettura"
+
+#: src/Admin/Pages/Journal_Page.php:37
+msgid "Free code"
+msgstr "Codice libero"
+
+#: src/Admin/Pages/Journal_Page.php:38 src/Kernel/Nodes.php:68
+msgid "Dry run"
+msgstr "Prova a vuoto"
+
+#: src/Admin/Pages/Journal_Page.php:40
+msgid "External"
+msgstr "Esterno"
+
+#: src/Admin/Pages/Journal_Page.php:41
+msgid "System"
+msgstr "Sistema"
+
+#: src/Admin/Pages/Journal_Page.php:52
+msgid "restored"
+msgstr "ripristinato"
+
+#: src/Admin/Pages/Journal_Page.php:93 src/Admin/Pages/Journal_Page.php:140
+#: src/Admin/Pages/Log_Page.php:44 src/Admin/Pages/Log_Page.php:57
+msgid "Date"
+msgstr "Data"
+
+#: src/Admin/Pages/Journal_Page.php:94
+msgid "All types"
+msgstr "Tutti i tipi"
+
+#: src/Admin/Pages/Journal_Page.php:95
+msgid "All outcomes"
+msgstr "Tutti gli esiti"
+
+#: src/Admin/Pages/Journal_Page.php:96
+msgid "All"
+msgstr "Tutti"
+
+#: src/Admin/Pages/Journal_Page.php:97 src/Admin/Pages/Modules_Page.php:141
+msgid "All modules"
+msgstr "Tutti i moduli"
+
+#: src/Admin/Pages/Journal_Page.php:98
+msgid "All users"
+msgstr "Tutti gli utenti"
+
+#: src/Admin/Pages/Journal_Page.php:103 src/Admin/Pages/Log_Page.php:50
+msgid "Search"
+msgstr "Cerca"
+
+#: src/Admin/Pages/Journal_Page.php:103
+msgid "Ability, path, option…"
+msgstr "Abilità, percorso, opzione…"
+
+#: src/Admin/Pages/Journal_Page.php:104 src/Admin/Pages/Log_Page.php:51
+msgid "Filter"
+msgstr "Filtra"
+
+#: src/Admin/Pages/Journal_Page.php:104 src/Admin/Pages/Log_Page.php:51
+msgid "Reset"
+msgstr "Azzera"
+
+#: src/Admin/Pages/Journal_Page.php:123
+msgid "By time"
+msgstr "Per ora"
+
+#: src/Admin/Pages/Journal_Page.php:123
+msgid "By task"
+msgstr "Per lavoro"
+
+#: src/Admin/Pages/Journal_Page.php:132
+msgid "Only the entries of one block of work."
+msgstr "Solo le voci di un blocco di lavoro."
+
+#: src/Admin/Pages/Journal_Page.php:132
+msgid "Back to the blocks"
+msgstr "Torna ai blocchi"
+
+#: src/Admin/Pages/Journal_Page.php:132
+msgid "Show everything"
+msgstr "Mostra tutto"
+
+#. translators: %d: number of entries.
+#: src/Admin/Pages/Journal_Page.php:137 src/Admin/Pages/Log_Page.php:54
+#, php-format, python-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d voce"
+msgstr[1] "%d voci"
+
+#. translators: %d: number of entries.
+#: src/Admin/Pages/Journal_Page.php:137
+msgid "One row per call. The MCP requests that carried a call are hidden: only the ones refused before reaching an interface, and the ones on the MCP servers of other plugins, are listed. To see every MCP request choose MCP in the Pipeline filter."
+msgstr "Una riga per chiamata. Le richieste MCP che hanno portato una chiamata sono nascoste: compaiono solo quelle rifiutate prima di arrivare a un'interfaccia e quelle sui server MCP di altri plugin. Per vedere tutte le richieste MCP scegli MCP nel filtro Pipeline."
+
+#: src/Admin/Pages/Journal_Page.php:140
+msgid "Ability"
+msgstr "Abilità"
+
+#: src/Admin/Pages/Journal_Page.php:145 src/Admin/Pages/Journal_Page.php:222
+#: src/Admin/Pages/Log_Page.php:62
+msgid "Nothing here yet."
+msgstr "Ancora niente qui."
+
+#. translators: %d: number of blocks.
+#: src/Admin/Pages/Journal_Page.php:211
+#, php-format, python-format
+msgid "%d block"
+msgid_plural "%d blocks"
+msgstr[0] "%d blocco"
+msgstr[1] "%d blocchi"
+
+#. translators: 1: blocks with a stated request, 2: blocks of work in all.
+#: src/Admin/Pages/Journal_Page.php:214
+#, php-format
+msgid "request stated by the AI in %1$d of %2$d"
+msgstr "richiesta dichiarata dall'AI in %1$d su %2$d"
+
+#: src/Admin/Pages/Journal_Page.php:216
+msgid "A block is what one connection of an AI did without stopping for more than half an hour. Its title is made of facts: what it changed, or what it read. Synenia does not see what you ask the AI: when the AI says it (one sentence, asked for in Settings › MCP Activity), it is shown under the title as stated by the AI, and a new request in the same block opens a chapter. Attempts to connect and requests that did not go through the MCP server are gathered by day, apart."
+msgstr "Un blocco è quello che una connessione di un'AI ha fatto senza fermarsi per più di mezz'ora. Il suo titolo è fatto di fatti: cosa ha cambiato o cosa ha letto. Synenia non vede cosa chiedi all'AI: quando l'AI lo dice (una frase, richiesta in Impostazioni › Attività MCP), compare sotto il titolo come dichiarato dall'AI, e una nuova richiesta nello stesso blocco apre un capitolo. I tentativi di connessione e le richieste che non sono passate dal server MCP sono raccolti per giorno, a parte."
+
+#. translators: %d: number of entries.
+#: src/Admin/Pages/Journal_Page.php:219
+#, php-format, python-format
+msgid "Only the newest %d entries are gathered here: choose dates in the filters to see older ones."
+msgstr "Qui sono raccolte solo le %d voci più recenti: scegli le date nei filtri per vedere quelle più vecchie."
+
+#: src/Admin/Pages/Journal_Page.php:248
+msgid "Connection attempts"
+msgstr "Tentativi di connessione"
+
+#: src/Admin/Pages/Journal_Page.php:251
+msgid "Direct access outside Synenia"
+msgstr "Accesso diretto fuori da Synenia"
+
+#: src/Admin/Pages/Journal_Page.php:254
+msgid "Outside a connection"
+msgstr "Fuori da una connessione"
+
+#. translators: %s: names of tools, e.g. "update-plugin ×3, write-file".
+#: src/Admin/Pages/Journal_Page.php:258
+#, php-format, python-format
+msgid "Changed: %s"
+msgstr "Modificato: %s"
+
+#. translators: %s: names of tools, e.g. "get-content ×4, read-debug-log".
+#: src/Admin/Pages/Journal_Page.php:262
+#, php-format, python-format
+msgid "Read: %s"
+msgstr "Letto: %s"
+
+#: src/Admin/Pages/Journal_Page.php:264
+msgid "Nothing done: only refused or failed calls"
+msgstr "Niente fatto: solo chiamate rifiutate o fallite"
+
+#: src/Admin/Pages/Journal_Page.php:270 src/Admin/Pages/Journal_Page.php:342
+msgid "Stated by the AI"
+msgstr "Dichiarato dall'AI"
+
+#: src/Admin/Pages/Journal_Page.php:272
+msgid "Reason given by the AI"
+msgstr "Motivo dato dall'AI"
+
+#: src/Admin/Pages/Journal_Page.php:278
+msgid "Requests to the MCP server refused before signing in: a program trying to connect, a wrong or revoked access, a visitor. Nothing was read or changed."
+msgstr "Richieste al server MCP rifiutate prima dell'accesso: un programma che prova a collegarsi, un accesso sbagliato o revocato, un visitatore. Niente è stato letto o modificato."
+
+#: src/Admin/Pages/Journal_Page.php:281
+msgid "Requests on the REST API of WordPress with an application password, without the MCP server: the writing switch, the permissions and the journal of Synenia do not apply to them."
+msgstr "Richieste sulla REST API di WordPress con una password per le applicazioni, senza il server MCP: l'interruttore della scrittura, i permessi e il diario di Synenia non valgono per loro."
+
+#: src/Admin/Pages/Journal_Page.php:283
+msgid "Calls made without an MCP session, gathered by day."
+msgstr "Chiamate fatte senza una sessione MCP, raccolte per giorno."
+
+#. translators: %d: number of changes.
+#: src/Admin/Pages/Journal_Page.php:314
+#, php-format, python-format
+msgid "%d change"
+msgid_plural "%d changes"
+msgstr[0] "%d modifica"
+msgstr[1] "%d modifiche"
+
+#. translators: %d: number of calls refused.
+#: src/Admin/Pages/Journal_Page.php:319
+#, php-format, python-format
+msgid "%d refused"
+msgid_plural "%d refused"
+msgstr[0] "%d rifiutata"
+msgstr[1] "%d rifiutate"
+
+#. translators: %d: number of changes undone because the site broke.
+#: src/Admin/Pages/Journal_Page.php:327
+#, php-format, python-format
+msgid "%d put back"
+msgid_plural "%d put back"
+msgstr[0] "%d rimessa com'era"
+msgstr[1] "%d rimesse com'erano"
+
+#. translators: %d: number of calls.
+#: src/Admin/Pages/Journal_Page.php:330
+#, php-format, python-format
+msgid "%d call"
+msgid_plural "%d calls"
+msgstr[0] "%d chiamata"
+msgstr[1] "%d chiamate"
+
+#: src/Admin/Pages/Journal_Page.php:334
+msgid "First error:"
+msgstr "Primo errore:"
+
+#. translators: %d: number of calls not listed.
+#: src/Admin/Pages/Journal_Page.php:358
+#, php-format, python-format
+msgid "%d more call."
+msgid_plural "%d more calls."
+msgstr[0] "Ancora %d chiamata."
+msgstr[1] "Altre %d chiamate."
+
+#: src/Admin/Pages/Journal_Page.php:360
+msgid "Open in the list by time"
+msgstr "Apri nell'elenco per ora"
+
+#: src/Admin/Pages/Journal_Page.php:414
+msgid "Through the pipeline"
+msgstr "Attraverso la pipeline"
+
+#: src/Admin/Pages/Journal_Page.php:415
+msgid "Outside the pipeline"
+msgstr "Fuori dalla pipeline"
+
+#: src/Admin/Pages/Journal_Page.php:416
+msgid "WordPress REST, without MCP"
+msgstr "REST di WordPress, senza MCP"
+
+#: src/Admin/Pages/Journal_Page.php:417
+msgid "MCP requests (all)"
+msgstr "Richieste MCP (tutte)"
+
+#: src/Admin/Pages/Journal_Page.php:424
+msgid "A Synenia interface: it went through the pipeline (policy, journal, health check, scrub, log)."
+msgstr "Un'interfaccia di Synenia: è passata dalla pipeline (regole, diario, controllo del sito, pulizia, registro)."
+
+#: src/Admin/Pages/Journal_Page.php:425
+msgid "Outside"
+msgstr "Fuori"
+
+#: src/Admin/Pages/Journal_Page.php:425
+msgid "An ability of another plugin, run as it is: no Synenia pipeline, so no policy, no journal, no undo and no health check. Synenia only recorded it."
+msgstr "Un'abilità di un altro plugin, eseguita così com'è: niente pipeline di Synenia, quindi niente regole, niente diario, niente annullamento e niente controllo del sito. Synenia l'ha solo registrata."
+
+#: src/Admin/Pages/Journal_Page.php:426
+msgid "Request"
+msgstr "Richiesta"
+
+#: src/Admin/Pages/Journal_Page.php:426
+msgid "The MCP request that carried a call. The call it carried has its own row."
+msgstr "La richiesta MCP che ha portato una chiamata. La chiamata che ha portato ha una sua riga."
+
+#: src/Admin/Pages/Journal_Page.php:427
+msgid "Direct"
+msgstr "Diretta"
+
+#: src/Admin/Pages/Journal_Page.php:427
+msgid "A request on the WordPress REST API signed in with an application password, without MCP: the writing switch, the maps and the change journal of Synenia do not apply, so it cannot be undone. Synenia only recorded it."
+msgstr "Una richiesta sulla REST API di WordPress con accesso tramite una password per le applicazioni, senza MCP: l'interruttore della scrittura, le mappe e il diario delle modifiche di Synenia non valgono, quindi non si può annullare. Synenia l'ha solo registrata."
+
+#: src/Admin/Pages/Journal_Page.php:428
+msgid "Event"
+msgstr "Evento"
+
+#: src/Admin/Pages/Journal_Page.php:428
+msgid "A site event, not a call."
+msgstr "Un evento del sito, non una chiamata."
+
+#: src/Admin/Pages/Journal_Page.php:463
+msgid "other plugin, changes kept in the journal"
+msgstr "altro plugin, modifiche tenute nel diario"
+
+#: src/Admin/Pages/Journal_Page.php:463
+msgid "other plugin, outside the pipeline"
+msgstr "altro plugin, fuori dalla pipeline"
+
+#. translators: %s: MCP server id.
+#: src/Admin/Pages/Journal_Page.php:466
+#, php-format, python-format
+msgid "server %s"
+msgstr "server %s"
+
+#: src/Admin/Pages/Journal_Page.php:472
+msgid "REST API, without MCP"
+msgstr "REST API, senza MCP"
+
+#: src/Admin/Pages/Journal_Page.php:477
+msgid "A request on the MCP server of another plugin. The WordPress abilities it runs have their own rows, and the writing switch and the permissions of each person apply to them; what the plugin does in its own way is outside Synenia."
+msgstr "Una richiesta sul server MCP di un altro plugin. Le abilità di WordPress che esegue hanno le loro righe, e per loro valgono l'interruttore della scrittura e i permessi di ogni persona; quello che il plugin fa a modo suo è fuori da Synenia."
+
+#: src/Admin/Pages/Journal_Page.php:477
+msgid "other MCP server"
+msgstr "altro server MCP"
+
+#. translators: %s: id of the access.
+#: src/Admin/Pages/Journal_Page.php:571
+#, php-format, python-format
+msgid "Writing on, through a Pro access (#%s)"
+msgstr "Scrittura accesa, tramite un accesso Pro (#%s)"
+
+#. translators: 1: user login, 2: date and time.
+#: src/Admin/Pages/Journal_Page.php:577
+#, php-format
+msgid "The AI of %1$s turned writing on, until %2$s"
+msgstr "L'AI di %1$s ha acceso la scrittura, fino a %2$s"
+
+#: src/Admin/Pages/Journal_Page.php:580 src/Admin/Pages/Journal_Page.php:581
+msgid "An administrator, from the Synenia back end"
+msgstr "Un amministratore, dal back end di Synenia"
+
+#: src/Admin/Pages/Journal_Page.php:582
+msgid "The writing switch of the site"
+msgstr "L'interruttore della scrittura del sito"
+
+#: src/Admin/Pages/Journal_Page.php:583
+msgid "SYNENIA_WRITE_MODE in wp-config.php"
+msgstr "SYNENIA_WRITE_MODE in wp-config.php"
+
+#: src/Admin/Pages/Journal_Page.php:586
+msgid "A work session (before version 0.12)"
+msgstr "Una sessione di lavoro (prima della versione 0.12)"
+
+#: src/Admin/Pages/Journal_Page.php:588
+msgid "Nobody: read mode"
+msgstr "Nessuno: modalità di lettura"
+
+#: src/Admin/Pages/Levels_Section.php:30 src/Admin/Pages/Settings_Page.php:35
+msgid "Base and Pro"
+msgstr "Base e Pro"
+
+#: src/Admin/Pages/Levels_Section.php:31
+msgid "What is part of Synenia Pro on this site and what is Base. A feature that is not listed is Base."
+msgstr "Cosa fa parte di Synenia Pro su questo sito e cosa è Base. Una funzione che non è in elenco è Base."
+
+#: src/Admin/Pages/Levels_Section.php:32
+msgid "Feature"
+msgstr "Funzione"
+
+#: src/Admin/Pages/Levels_Section.php:32 src/Admin/Pages/Modules_Page.php:161
+msgid "Level"
+msgstr "Livello"
+
+#: src/Admin/Pages/Levels_Section.php:35 src/Admin/Pages/Levels_Section.php:38
+#: src/Admin/Pages/Modules_Page.php:214 src/Admin/Routine_View.php:616
+msgid "Pro"
+msgstr "Pro"
+
+#: src/Admin/Pages/Levels_Section.php:35 src/Admin/Pages/Levels_Section.php:38
+#: src/Admin/Pages/Modules_Page.php:212 src/Admin/Routine_View.php:616
+msgid "Base"
+msgstr "Base"
+
+#: src/Admin/Pages/Levels_Section.php:38
+msgid "Limit"
+msgstr "Limite"
+
+#: src/Admin/Pages/Log_Page.php:45 src/Admin/Pages/Log_Page.php:57
+msgid "About"
+msgstr "Informazioni"
+
+#: src/Admin/Pages/Log_Page.php:45
+msgid "Everything"
+msgstr "Tutto"
+
+#. translators: %d: number of entries.
+#: src/Admin/Pages/Log_Page.php:54
+msgid "What happened to Synenia on this site outside the agent calls: writing switched on or off, license, accesses, owner accounts, automatic restores. The calls of the agents are in MCP Activity."
+msgstr "Cosa è successo a Synenia su questo sito fuori dalle chiamate degli agenti: scrittura accesa o spenta, licenza, accessi, account dei proprietari, ripristini automatici. Le chiamate degli agenti sono in Attività MCP."
+
+#: src/Admin/Pages/Log_Page.php:57
+msgid "What happened"
+msgstr "Cosa è successo"
+
+#: src/Admin/Pages/Log_Page.php:57
+msgid "By"
+msgstr "Da"
+
+#: src/Admin/Pages/Log_Page.php:116
+msgid "License"
+msgstr "Licenza"
+
+#: src/Admin/Pages/Log_Page.php:117
+msgid "Accesses"
+msgstr "Accessi"
+
+#: src/Admin/Pages/Log_Page.php:118
+msgid "Owner accounts"
+msgstr "Account dei proprietari"
+
+#: src/Admin/Pages/Log_Page.php:119
+msgid "Safety"
+msgstr "Sicurezza"
+
+#. translators: 1: user login, 2: end time.
+#: src/Admin/Pages/Log_Page.php:140
+#, php-format
+msgid "Writing turned on by the AI of %1$s, until %2$s"
+msgstr "Scrittura accesa dall'AI di %1$s, fino a %2$s"
+
+#: src/Admin/Pages/Log_Page.php:142
+msgid "Writing turned on"
+msgstr "Scrittura accesa"
+
+#: src/Admin/Pages/Log_Page.php:144
+msgid "The AI may now turn writing on"
+msgstr "Ora l'AI può accendere la scrittura"
+
+#: src/Admin/Pages/Log_Page.php:144
+msgid "The AI may no longer turn writing on"
+msgstr "L'AI non può più accendere la scrittura"
+
+#: src/Admin/Pages/Log_Page.php:146
+msgid "Running PHP asks for confirmation again"
+msgstr "L'esecuzione di PHP chiede di nuovo conferma"
+
+#: src/Admin/Pages/Log_Page.php:146
+msgid "Running PHP no longer asks for confirmation"
+msgstr "L'esecuzione di PHP non chiede più conferma"
+
+#: src/Admin/Pages/Log_Page.php:148
+msgid "Writing PHP the site loads asks for confirmation again"
+msgstr "La scrittura di PHP caricato dal sito chiede di nuovo conferma"
+
+#: src/Admin/Pages/Log_Page.php:148
+msgid "Writing PHP the site loads no longer asks for confirmation"
+msgstr "La scrittura di PHP caricato dal sito non chiede più conferma"
+
+#: src/Admin/Pages/Log_Page.php:150
+msgid "An AI tried to change a protected setting: left as it was"
+msgstr "Un'AI ha provato a cambiare un'impostazione protetta: lasciata com'era"
+
+#. translators: 1: new procedures, 2: replaced, 3: site the file comes from.
+#: src/Admin/Pages/Log_Page.php:153
+#, php-format
+msgid "Procedures imported from a file: %1$d new, %2$d replaced (exported from %3$s)"
+msgstr "Procedure importate da un file: %1$d nuove, %2$d sostituite (esportate da %3$s)"
+
+#. translators: %s: file name.
+#: src/Admin/Pages/Log_Page.php:157
+#, php-format, python-format
+msgid "Snippet \"%s\" enabled from the back end"
+msgstr "Snippet \"%s\" attivato dal backend"
+
+#. translators: %s: file name.
+#: src/Admin/Pages/Log_Page.php:157
+#, php-format, python-format
+msgid "Snippet \"%s\" disabled from the back end"
+msgstr "Snippet \"%s\" disattivato dal backend"
+
+#: src/Admin/Pages/Log_Page.php:159
+msgid "Writing turned off"
+msgstr "Scrittura spenta"
+
+#: src/Admin/Pages/Log_Page.php:161
+msgid "License saved"
+msgstr "Licenza salvata"
+
+#: src/Admin/Pages/Log_Page.php:163
+msgid "License removed"
+msgstr "Licenza rimossa"
+
+#. translators: 1: access name, 2: user.
+#: src/Admin/Pages/Log_Page.php:166
+#, php-format
+msgid "Access \"%1$s\" created for %2$s"
+msgstr "Accesso \"%1$s\" creato per %2$s"
+
+#: src/Admin/Pages/Log_Page.php:168
+msgid "All accesses revoked"
+msgstr "Tutti gli accessi revocati"
+
+#. translators: %s: the accesses, as "user: name".
+#: src/Admin/Pages/Log_Page.php:171
+#, php-format, python-format
+msgid "Synenia deactivated: its accesses were revoked (%s)"
+msgstr "Synenia disattivato: i suoi accessi sono stati revocati (%s)"
+
+#. translators: 1: access name, 2: level.
+#: src/Admin/Pages/Log_Page.php:174
+#, php-format
+msgid "Access \"%1$s\" set to %2$s"
+msgstr "Accesso \"%1$s\" impostato su %2$s"
+
+#. translators: %s: access name.
+#: src/Admin/Pages/Log_Page.php:177
+#, php-format, python-format
+msgid "Access \"%s\" revoked"
+msgstr "Accesso \"%s\" revocato"
+
+#. translators: %s: user.
+#: src/Admin/Pages/Log_Page.php:180
+#, php-format, python-format
+msgid "Permissions of \"%s\" changed"
+msgstr "Permessi di \"%s\" modificati"
+
+#. translators: 1: client name, 2: user login.
+#: src/Admin/Pages/Log_Page.php:183
+#, php-format
+msgid "%1$s connected with OAuth as \"%2$s\""
+msgstr "%1$s connesso con OAuth come \"%2$s\""
+
+#: src/Admin/Pages/Log_Page.php:185
+msgid "Connections by signing in (OAuth) allowed"
+msgstr "Connessioni con l'accesso (OAuth) consentite"
+
+#: src/Admin/Pages/Log_Page.php:185
+msgid "Connections by signing in (OAuth) no longer allowed"
+msgstr "Connessioni con l'accesso (OAuth) non più consentite"
+
+#: src/Admin/Pages/Log_Page.php:187
+msgid "OAuth turned off for the whole site, other plugins included"
+msgstr "OAuth spento per tutto il sito, compresi gli altri plugin"
+
+#: src/Admin/Pages/Log_Page.php:187
+msgid "OAuth of other plugins no longer turned off"
+msgstr "OAuth degli altri plugin non più spento"
+
+#: src/Admin/Pages/Log_Page.php:189
+msgid "Per-user permissions switched on"
+msgstr "Permessi per utente accesi"
+
+#: src/Admin/Pages/Log_Page.php:189
+msgid "Per-user permissions switched off"
+msgstr "Permessi per utente spenti"
+
+#: src/Admin/Pages/Log_Page.php:191
+msgid "Shared user of the previous versions deleted"
+msgstr "Eliminato l'utente condiviso delle versioni precedenti"
+
+#. translators: 1: user login, 2: who did it.
+#: src/Admin/Pages/Log_Page.php:194
+#, php-format
+msgid "Owner account \"%1$s\" created by %2$s"
+msgstr "Account del proprietario \"%1$s\" creato da %2$s"
+
+#. translators: 1: user login, 2: who did it.
+#: src/Admin/Pages/Log_Page.php:197
+#, php-format
+msgid "Owner account \"%1$s\" changed by %2$s"
+msgstr "Account del proprietario \"%1$s\" modificato da %2$s"
+
+#. translators: %s: ability name.
+#: src/Admin/Pages/Log_Page.php:200
+#, php-format, python-format
+msgid "Fatal error during %s: the call stopped and its work may be half done"
+msgstr "Errore fatale durante %s: la chiamata si è fermata e il suo lavoro potrebbe essere fatto a metà"
+
+#: src/Admin/Pages/Log_Page.php:232
+msgid "See the call in MCP Activity"
+msgstr "Vedi la chiamata in Attività MCP"
+
+#: src/Admin/Pages/Modules_Page.php:95
+msgid "Integrations"
+msgstr "Integrazioni"
+
+#: src/Admin/Pages/Modules_Page.php:97
+msgid "No supported plugin found on this site yet."
+msgstr "Nessun plugin supportato trovato su questo sito, per ora."
+
+#: src/Admin/Pages/Modules_Page.php:101
+msgid "Core"
+msgstr "Core"
+
+#: src/Admin/Pages/Modules_Page.php:117 src/Admin/Pages/Modules_Page.php:122
+#: src/Admin/Pages/Modules_Page.php:143 src/Admin/Pages/Modules_Page.php:170
+#: src/Admin/Pages/Modules_Page.php:214 src/Admin/Pages/Procedures_Page.php:68
+#: src/Admin/Pages/Settings_Page.php:127
+msgid "Part of Synenia Pro."
+msgstr "Fa parte di Synenia Pro."
+
+#. translators: %d: number of abilities.
+#: src/Admin/Pages/Modules_Page.php:126
+#, php-format, python-format
+msgid "%d ability of the plugin kept in the journal"
+msgid_plural "%d abilities of the plugin kept in the journal"
+msgstr[0] "%d abilità del plugin conservata nel diario"
+msgstr[1] "%d abilità del plugin conservate nel diario"
+
+#. translators: %d: number of abilities.
+#: src/Admin/Pages/Modules_Page.php:126
+msgid "Off: nothing is kept in the journal"
+msgstr "Spento: nel diario non viene conservato nulla"
+
+#. translators: 1: open interfaces, 2: all interfaces.
+#: src/Admin/Pages/Modules_Page.php:129
+#, php-format
+msgid "%1$d of %2$d interfaces open"
+msgstr "%1$d interfacce aperte su %2$d"
+
+#: src/Admin/Pages/Modules_Page.php:131 src/Admin/Pages/Modules_Page.php:142
+msgid "Interfaces"
+msgstr "Interfacce"
+
+#: src/Admin/Pages/Modules_Page.php:143
+msgid "Whole module"
+msgstr "Modulo intero"
+
+#: src/Admin/Pages/Modules_Page.php:150 src/Admin/Pages/Modules_Page.php:200
+msgid "Added by Synenia"
+msgstr "Aggiunta da Synenia"
+
+#: src/Admin/Pages/Modules_Page.php:153
+msgid "The module is off: none of these interfaces is open."
+msgstr "Il modulo è spento: nessuna di queste interfacce è aperta."
+
+#: src/Admin/Pages/Modules_Page.php:158
+msgid "Tool"
+msgstr "Strumento"
+
+#: src/Admin/Pages/Modules_Page.php:159
+msgid "read: changes nothing. write: changes the site. power: runs free code. external: acts outside the site (an email, a paid service)."
+msgstr "read: non cambia nulla. write: modifica il sito. power: esegue codice libero. external: agisce fuori dal sito (un'email, un servizio a pagamento)."
+
+#: src/Admin/Pages/Modules_Page.php:160
+msgid "Routines it runs"
+msgstr "Routine che esegue"
+
+#: src/Admin/Pages/Modules_Page.php:160
+msgid "What Synenia does by itself around this tool. A full label runs every time, an outlined one only in some cases: point at it to read which. Every tool also runs Permissions and Record. Click a label to open the routine."
+msgstr "Cosa fa Synenia da solo intorno a questo strumento. Un'etichetta piena si esegue ogni volta, una contornata solo in alcuni casi: passaci sopra per leggere quali. Ogni strumento esegue anche Permessi e Registrazione. Fai clic su un'etichetta per aprire la routine."
+
+#: src/Admin/Pages/Modules_Page.php:161
+msgid "Base tools work on every site. A tool marked Pro is part of Synenia Pro."
+msgstr "Gli strumenti Base funzionano su ogni sito. Uno strumento segnato Pro fa parte di Synenia Pro."
+
+#: src/Admin/Pages/Modules_Page.php:162
+msgid "Open to the AI"
+msgstr "Aperto all'AI"
+
+#: src/Admin/Pages/Modules_Page.php:170
+msgid "The module is off"
+msgstr "Il modulo è spento"
+
+#: src/Admin/Pages/Modules_Page.php:178
+msgid "Synenia adds no interface here: the AI uses the abilities of the plugin itself."
+msgstr "Qui Synenia non aggiunge interfacce: l'AI usa le abilità del plugin stesso."
+
+#: src/Admin/Pages/Modules_Page.php:178
+msgid "The AI uses the abilities of the plugin itself, on any MCP server of this site. For the ones below Synenia keeps the state before each change in the change journal, so the change can be undone from MCP Activity. Who may use them is decided by the plugin, by the writing switch and by the permissions of each person (Access)."
+msgstr "L'AI usa le abilità del plugin stesso, su qualsiasi server MCP di questo sito. Per quelle qui sotto Synenia conserva lo stato prima di ogni modifica nel diario delle modifiche, così la modifica si può annullare da Attività MCP. Chi può usarle lo decidono il plugin, l'interruttore della scrittura e i permessi di ogni persona (Accesso)."
+
+#: src/Admin/Pages/Modules_Page.php:180
+msgid "The module is off: the abilities still work, but nothing is kept in the journal."
+msgstr "Il modulo è spento: le abilità funzionano ancora, ma nel diario non viene conservato nulla."
+
+#: src/Admin/Pages/Modules_Page.php:187
+msgid "kept in the journal: undoable"
+msgstr "conservata nel diario: annullabile"
+
+#: src/Admin/Pages/Modules_Page.php:187
+msgid "recorded only: not undoable"
+msgstr "solo registrata: non annullabile"
+
+#. translators: %s: name of the plugin's original ability, e.g.
+#. security-ninja/get-test-summary.
+#: src/Admin/Pages/Modules_Page.php:196
+#, php-format, python-format
+msgid "Native to the plugin (%s), run through Synenia"
+msgstr "Nativa del plugin (%s), eseguita tramite Synenia"
+
+#: src/Admin/Pages/Modules_Page.php:197
+msgid "Native to the plugin"
+msgstr "Nativa del plugin"
+
+#: src/Admin/Pages/Modules_Page.php:206
+msgid "Around each tool Synenia runs some routines by itself: a copy before a change, a check of the site after, and others."
+msgstr "Intorno a ogni strumento Synenia esegue da solo alcune routine: una copia prima di una modifica, un controllo del sito dopo, e altre."
+
+#: src/Admin/Pages/Modules_Page.php:206
+msgid "Routine"
+msgstr "Routine"
+
+#: src/Admin/Pages/Modules_Page.php:206
+msgid "runs every time,"
+msgstr "si esegue ogni volta,"
+
+#: src/Admin/Pages/Modules_Page.php:206
+msgid "only in some cases."
+msgstr "solo in alcuni casi."
+
+#: src/Admin/Pages/Modules_Page.php:206
+msgid "What the routines do"
+msgstr "Cosa fanno le routine"
+
+#: src/Admin/Pages/Modules_Page.php:214
+msgid "Pro · locked"
+msgstr "Pro · bloccato"
+
+#: src/Admin/Pages/Modules_Page.php:220
+msgid "read"
+msgstr "read"
+
+#: src/Admin/Pages/Modules_Page.php:222
+msgid "power"
+msgstr "power"
+
+#: src/Admin/Pages/Modules_Page.php:224
+msgid "write"
+msgstr "write"
+
+#: src/Admin/Pages/Modules_Page.php:227
+msgid "external"
+msgstr "external"
+
+#: src/Admin/Pages/Procedures_Page.php:25
+#: src/Admin/Pages/Procedures_Page.php:48
+msgid "Included"
+msgstr "Incluse"
+
+#: src/Admin/Pages/Procedures_Page.php:26
+msgid "Downloaded"
+msgstr "Scaricate"
+
+#: src/Admin/Pages/Procedures_Page.php:46
+msgid "The steps an agent follows for a common job, built for the plugins of this site."
+msgstr "I passi che un agente segue per un lavoro comune, costruiti per i plugin di questo sito."
+
+#: src/Admin/Pages/Procedures_Page.php:46
+msgid "An agent asked for one of these jobs reads the procedure first (synenia/get-procedure) and does its steps in order. Each procedure takes the steps of the plugins the site has. A procedure is text: it does nothing by itself."
+msgstr "Un agente a cui si chiede uno di questi lavori legge prima la procedura (synenia/get-procedure) e ne esegue i passi in ordine. Ogni procedura prende i passi dei plugin che il sito ha. Una procedura è testo: da sola non fa nulla."
+
+#: src/Admin/Pages/Procedures_Page.php:48
+msgid "They come with Synenia, or with the license (marked Downloaded). You can switch them off, not change their text."
+msgstr "Arrivano con Synenia, o con la licenza (segnate Scaricate). Puoi spegnerle, non cambiarne il testo."
+
+#: src/Admin/Pages/Procedures_Page.php:53
+msgid "Synenia Pro adds procedures you write for this site."
+msgstr "Synenia Pro aggiunge procedure che scrivi tu per questo sito."
+
+#: src/Admin/Pages/Procedures_Page.php:53
+msgid "The ones written here before are kept and come back with it."
+msgstr "Quelle scritte qui in precedenza sono conservate e tornano con Synenia Pro."
+
+#: src/Admin/Pages/Procedures_Page.php:86
+#: src/Admin/Pages/Procedures_Page.php:101
+msgid "The plugin it works with is not on this site"
+msgstr "Il plugin con cui funziona non è su questo sito"
+
+#: src/Admin/Pages/Procedures_Page.php:89
+msgid "Not available on this site."
+msgstr "Non disponibile su questo sito."
+
+#: src/Admin/Pages/Procedures_Page.php:90
+msgid "Steps"
+msgstr "Passi"
+
+#: src/Admin/Pages/Procedures_Page.php:99
+msgid "All procedures"
+msgstr "Tutte le procedure"
+
+#. translators: %s: names of abilities.
+#: src/Admin/Pages/Procedures_Page.php:105
+#, php-format, python-format
+msgid "Not available on this site: it needs %s."
+msgstr "Non disponibile su questo sito: richiede %s."
+
+#: src/Admin/Pages/Procedures_Page.php:107 src/Admin/Pages/Settings_Page.php:96
+msgid "What the agent receives"
+msgstr "Cosa riceve l'agente"
+
+#: src/Admin/Pages/Routines_Page.php:33
+msgid "There is no routine with this name on this site: here are all of them."
+msgstr "Su questo sito non c'è nessuna routine con questo nome: ecco tutte quelle presenti."
+
+#: src/Admin/Pages/Routines_Page.php:60
+msgid "Configurable"
+msgstr "Configurabile"
+
+#: src/Admin/Pages/Routines_Page.php:60
+msgid "Fixed"
+msgstr "Fissa"
+
+#: src/Admin/Pages/Routines_Page.php:64
+msgid "What Synenia does by itself around the tools an AI calls. Each tool runs the routines it needs: you do not turn them on or off, some you can configure for this site."
+msgstr "Cosa fa Synenia da solo intorno agli strumenti che un'AI chiama. Ogni strumento esegue le routine che gli servono: non le accendi né le spegni tu, alcune puoi configurarle per questo sito."
+
+#: src/Admin/Pages/Routines_Page.php:69
+msgid "Before the tool runs"
+msgstr "Prima che lo strumento venga eseguito"
+
+#: src/Admin/Pages/Routines_Page.php:70
+msgid "After the tool has run"
+msgstr "Dopo che lo strumento è stato eseguito"
+
+#. translators: %d: number of tools.
+#: src/Admin/Pages/Routines_Page.php:80
+msgid "all tools"
+msgstr "tutti gli strumenti"
+
+#. translators: %d: number of tools.
+#: src/Admin/Pages/Routines_Page.php:80
+#, php-format, python-format
+msgid "%d tool"
+msgid_plural "%d tools"
+msgstr[0] "%d strumento"
+msgstr[1] "%d strumenti"
+
+#: src/Admin/Pages/Routines_Page.php:230
+msgid "None: it only reads"
+msgstr "Nessuna: legge soltanto"
+
+#. translators: %s: names of the routines every tool runs, e.g. "Permissions
+#. and Record".
+#: src/Admin/Pages/Routines_Page.php:235
+#, php-format, python-format
+msgid "Only %s"
+msgstr "Solo %s"
+
+#. translators: 1: names but the last, separated by commas, 2: the last name.
+#: src/Admin/Pages/Routines_Page.php:246
+#, php-format
+msgid "%1$s and %2$s"
+msgstr "%1$s e %2$s"
+
+#: src/Admin/Pages/Settings_Page.php:30
+msgid "Site rules"
+msgstr "Regole del sito"
+
+#: src/Admin/Pages/Settings_Page.php:31
+msgid "Sign-in & writing"
+msgstr "Accesso e scrittura"
+
+#: src/Admin/Pages/Settings_Page.php:32 src/Admin/Pages/Settings_Page.php:222
+msgid "Content types"
+msgstr "Tipi di contenuto"
+
+#: src/Admin/Pages/Settings_Page.php:34
+msgid "Kit"
+msgstr "Kit"
+
+#: src/Admin/Pages/Settings_Page.php:36
+msgid "Uninstall"
+msgstr "Disinstallazione"
+
+#: src/Admin/Pages/Settings_Page.php:59
+msgid "Settings sections"
+msgstr "Sezioni delle impostazioni"
+
+#: src/Admin/Pages/Settings_Page.php:90 src/Admin/Pages/Settings_Page.php:105
+msgid "Rules of this site"
+msgstr "Regole di questo sito"
+
+#: src/Admin/Pages/Settings_Page.php:90
+msgid "The agent receives these rules when it connects or, with clients that skip that step, from synenia/agent-context, after the rules of Synenia. They add to the rules of Synenia and cannot replace them. The agent cannot change them through the option abilities of Synenia; PHP code it runs at the Pro level still could. Other logged-in users of the site who query the MCP server get the rules of Synenia without the rules of this site."
+msgstr "L'agente riceve queste regole quando si connette o, con i client che saltano quel passo, da synenia/agent-context, dopo le regole di Synenia. Si aggiungono alle regole di Synenia e non possono sostituirle. L'agente non può cambiarle con le abilità sulle opzioni di Synenia; il codice PHP che esegue al livello Pro potrebbe ancora farlo. Gli altri utenti del sito che hanno effettuato l'accesso e interrogano il server MCP ricevono le regole di Synenia senza quelle di questo sito."
+
+#. translators: 1: maximum number of rules, 2: maximum length of a rule.
+#: src/Admin/Pages/Settings_Page.php:92
+#, php-format
+msgid "What an agent must know about this site. One rule per line, up to %1$d rules of %2$d characters."
+msgstr "Cosa deve sapere un agente su questo sito. Una regola per riga, fino a %1$d regole di %2$d caratteri."
+
+#: src/Admin/Pages/Settings_Page.php:94
+msgid "Never change the footer: another agency manages it."
+msgstr "Non modificare mai il footer: lo gestisce un'altra agenzia."
+
+#: src/Admin/Pages/Settings_Page.php:95 src/Admin/Pages/Settings_Page.php:212
+#: src/Admin/Pages/Settings_Page.php:235 src/Admin/Pages/Settings_Page.php:250
+#: src/Admin/Pages/Settings_Page.php:266 src/Admin/Routine_View.php:582
+msgid "Save"
+msgstr "Salva"
+
+#: src/Admin/Pages/Settings_Page.php:96
+msgid "The full text, with the rules of Synenia, of the active modules and of this site."
+msgstr "Il testo completo, con le regole di Synenia, dei moduli attivi e di questo sito."
+
+#: src/Admin/Pages/Settings_Page.php:104
+msgid "Procedures written on this site"
+msgstr "Procedure scritte su questo sito"
+
+#: src/Admin/Pages/Settings_Page.php:106
+msgid "Snippets"
+msgstr "Snippet"
+
+#: src/Admin/Pages/Settings_Page.php:107
+msgid "GTM4WP settings"
+msgstr "Impostazioni di GTM4WP"
+
+#: src/Admin/Pages/Settings_Page.php:121
+msgid "Export a kit"
+msgstr "Esporta un kit"
+
+#: src/Admin/Pages/Settings_Page.php:121
+msgid "One file with what you set up on this site, to bring it to another one. GTM4WP settings travel without the container id, the environment and the keys of other services: those belong to one site. No password, license or access is ever in a kit."
+msgstr "Un file con quello che hai impostato su questo sito, per portarlo su un altro. Le impostazioni di GTM4WP viaggiano senza l'ID del container, l'ambiente e le chiavi di altri servizi: quelli appartengono a un solo sito. In un kit non ci sono mai password, licenze o accessi."
+
+#: src/Admin/Pages/Settings_Page.php:123
+msgid "Export"
+msgstr "Esporta"
+
+#: src/Admin/Pages/Settings_Page.php:125
+msgid "Import a kit"
+msgstr "Importa un kit"
+
+#: src/Admin/Pages/Settings_Page.php:125
+msgid "Adds to what this site has and replaces nothing, except a procedure of this site with the same name. Rules already here stay first. GTM4WP settings are applied only if GTM4WP is active. Procedures and snippets travel with Synenia Pro: a snippet arrives switched off."
+msgstr "Aggiunge a quello che questo sito ha e non sostituisce nulla, tranne una procedura di questo sito con lo stesso nome. Le regole già presenti restano per prime. Le impostazioni di GTM4WP si applicano solo se GTM4WP è attivo. Procedure e snippet viaggiano con Synenia Pro: uno snippet arriva disattivato."
+
+#: src/Admin/Pages/Settings_Page.php:132
+msgid "Import"
+msgstr "Importa"
+
+#: src/Admin/Pages/Settings_Page.php:147
+msgid "Not available"
+msgstr "Non disponibile"
+
+#: src/Admin/Pages/Settings_Page.php:150
+msgid "Off for the whole site"
+msgstr "Spento per tutto il sito"
+
+#: src/Admin/Pages/Settings_Page.php:156
+msgid "On from another plugin"
+msgstr "Acceso da un altro plugin"
+
+#: src/Admin/Pages/Settings_Page.php:171
+msgid "For who works from the phone or by voice."
+msgstr "Per chi lavora dal telefono o a voce."
+
+#: src/Admin/Pages/Settings_Page.php:171
+msgid "Everything here is off until you turn it on, site by site, and an AI cannot change it."
+msgstr "Qui è tutto spento finché non lo accendi tu, sito per sito, e un'AI non può cambiarlo."
+
+#: src/Admin/Pages/Settings_Page.php:179
+msgid "The AI of an administrator turns writing on when asked, for 60 minutes."
+msgstr "L'AI di un amministratore accende la scrittura quando glielo si chiede, per 60 minuti."
+
+#: src/Admin/Pages/Settings_Page.php:180
+msgid "For who works by voice or from the phone: the AI of an administrator turns writing on when asked, after an explicit yes, for 60 minutes. Then it goes off by itself. Every time is recorded in the Log."
+msgstr "Per chi lavora a voce o dal telefono: l'AI di un amministratore accende la scrittura quando glielo si chiede, dopo un sì esplicito, per 60 minuti. Poi si spegne da sola. Ogni volta viene annotata nel Registro."
+
+#: src/Admin/Pages/Settings_Page.php:186
+msgid "Deletions and changes that cannot be undone need a yes in a dialog of the program of the person."
+msgstr "Le eliminazioni e le modifiche che non si possono annullare richiedono un sì in una finestra del programma della persona."
+
+#: src/Admin/Pages/Settings_Page.php:187
+msgid "Normally the AI passes confirm=true after asking in the chat, and Synenia trusts that it asked. With this on, that is refused: the AI must use the tool synenia-confirm, and the program shows the person a dialog with what would happen. It needs a program that supports it (MCP 2026-07-28 with elicitation): with one that does not, these changes cannot be made by the AI and stay possible from wp-admin."
+msgstr "Di solito l'AI passa confirm=true dopo aver chiesto in chat, e Synenia si fida che l'abbia chiesto. Con questa opzione accesa viene rifiutato: l'AI deve usare lo strumento synenia-confirm, e il programma mostra alla persona una finestra con quello che succederebbe. Serve un programma che lo supporti (MCP 2026-07-28 con elicitation): con uno che non lo supporta, l'AI non può fare queste modifiche, che restano possibili da wp-admin."
+
+#: src/Admin/Pages/Settings_Page.php:191
+msgid "Connections by signing in (Claude, ChatGPT)"
+msgstr "Connessioni con l'accesso (Claude, ChatGPT)"
+
+#: src/Admin/Pages/Settings_Page.php:195
+msgid "Allow AI apps to connect by signing in (OAuth)"
+msgstr "Consenti alle app AI di collegarsi con l'accesso (OAuth)"
+
+#: src/Admin/Pages/Settings_Page.php:196
+msgid "Claude, on the web and on the phone, can connect to this site. ChatGPT also needs the box below."
+msgstr "Claude, sul web e sul telefono, può collegarsi a questo sito. ChatGPT vuole anche la casella qui sotto."
+
+#: src/Admin/Pages/Settings_Page.php:196
+msgid "Not available: this copy of Synenia was built without the OAuth library."
+msgstr "Non disponibile: questa copia di Synenia è stata compilata senza la libreria OAuth."
+
+#: src/Admin/Pages/Settings_Page.php:197
+msgid "For Claude and ChatGPT on the web and on the phone, which cannot use a password: each person adds this site as a connector, signs in to WordPress and approves. The connection is listed in Access under their user and works with their role and permissions. The site must be reachable from the internet over HTTPS."
+msgstr "Per Claude e ChatGPT sul web e sul telefono, che non possono usare una password: ogni persona aggiunge questo sito come connettore, accede a WordPress e approva. La connessione compare in Accesso sotto il suo utente e funziona con il suo ruolo e i suoi permessi. Il sito deve essere raggiungibile da internet in HTTPS."
+
+#: src/Admin/Pages/Settings_Page.php:201
+msgid "OAuth is already on: another plugin of this site starts it (Rank Math SEO does)."
+msgstr "OAuth è già acceso: lo avvia un altro plugin di questo sito (Rank Math SEO lo fa)."
+
+#: src/Admin/Pages/Settings_Page.php:201
+msgid "Whoever can sign in to WordPress can connect an AI, whatever is chosen above."
+msgstr "Chiunque può accedere a WordPress può connettere un'AI, qualunque cosa sia scelta sopra."
+
+#: src/Admin/Pages/Settings_Page.php:201
+msgid "The other plugin carries the same OAuth library. Synenia applies its rules to those connections too: they are listed in Access, limited to MCP, and follow roles, permissions and the writing switch. To have no OAuth at all, tick the box below."
+msgstr "L'altro plugin contiene la stessa libreria OAuth. Synenia applica le sue regole anche a quelle connessioni: compaiono in Accesso, sono limitate a MCP e seguono ruoli, permessi e l'interruttore della scrittura. Per non avere affatto OAuth, spunta la casella qui sotto."
+
+#: src/Admin/Pages/Settings_Page.php:208
+msgid "Nobody connects an AI with OAuth. It does nothing while the box above is ticked."
+msgstr "Nessuno connette un'AI con OAuth. Non fa nulla finché la casella sopra è spuntata."
+
+#: src/Admin/Pages/Settings_Page.php:209
+msgid "Turns off the OAuth server that another plugin starts: nobody connects an AI with OAuth, the connections already made stop working until this is unticked. Accesses with a password (Claude Code) are not touched."
+msgstr "Spegne il server OAuth che avvia un altro plugin: nessuno connette un'AI con OAuth, e le connessioni già fatte smettono di funzionare finché non togli la spunta. Gli accessi con una password (Claude Code) non vengono toccati."
+
+#: src/Admin/Pages/Settings_Page.php:223
+msgid "The AI always edits pages and posts. Tick the other content types it may edit too."
+msgstr "L'AI modifica sempre pagine e articoli. Spunta gli altri tipi di contenuto che può modificare."
+
+#: src/Admin/Pages/Settings_Page.php:223
+msgid "They work like pages: a published item is changed in a draft copy and goes live only with publish-draft, after a yes; every change is in the change journal and can be undone. Only content types of the theme and of other plugins that are public and use the editor are listed; templates of page builders are left out. An AI cannot change this list."
+msgstr "Funzionano come le pagine: un elemento pubblicato si modifica in una copia in bozza e va online solo con publish-draft, dopo un sì; ogni modifica è nel diario delle modifiche e si può annullare. Sono elencati solo i tipi di contenuto del tema e degli altri plugin che sono pubblici e usano l'editor; i template dei page builder sono esclusi. Un'AI non può cambiare questo elenco."
+
+#: src/Admin/Pages/Settings_Page.php:225
+msgid "This site has no other content types."
+msgstr "Questo sito non ha altri tipi di contenuto."
+
+#. translators: 1: content type name, 2: number of published items.
+#: src/Admin/Pages/Settings_Page.php:232
+#, php-format
+msgid "%1$s · %2$d published"
+msgid_plural "%1$s · %2$d published"
+msgstr[0] "%1$s · %2$d pubblicato"
+msgstr[1] "%1$s · %2$d pubblicati"
+
+#: src/Admin/Pages/Settings_Page.php:242 src/Kernel/Routines/Record.php:105
+msgid "Ask the AI what the user asked for"
+msgstr "Chiedi all'AI cosa ha chiesto l'utente"
+
+#: src/Admin/Pages/Settings_Page.php:242 src/Kernel/Routines/Record.php:106
+msgid "One short sentence, on its first call and when the request changes. It is shown under each block of work in MCP Activity, marked as stated by the AI."
+msgstr "Una frase breve, alla sua prima chiamata e quando la richiesta cambia. Compare sotto ogni blocco di lavoro in Attività MCP, segnata come dichiarata dall'AI."
+
+#: src/Admin/Pages/Settings_Page.php:243 src/Kernel/Routines/Record.php:97
+msgid "Ask the agent the reason for every change"
+msgstr "Chiedi all'agente il motivo di ogni modifica"
+
+#: src/Admin/Pages/Settings_Page.php:244 src/Kernel/Routines/Record.php:86
+msgid "Keep entries for"
+msgstr "Conserva le voci per"
+
+#: src/Admin/Pages/Settings_Page.php:244 src/Kernel/Routines/Record.php:91
+msgid "days"
+msgstr "giorni"
+
+#. translators: %d: number of days.
+#: src/Admin/Pages/Settings_Page.php:248
+#, php-format, python-format
+msgid "Synenia Base keeps the last %d days. With Synenia Pro the days set here apply."
+msgstr "Synenia Base conserva gli ultimi %d giorni. Con Synenia Pro valgono i giorni impostati qui."
+
+#: src/Admin/Pages/Settings_Page.php:256
+msgid "Change journal"
+msgstr "Diario delle modifiche"
+
+#: src/Admin/Pages/Settings_Page.php:257
+msgid "Call log"
+msgstr "Registro delle chiamate"
+
+#: src/Admin/Pages/Settings_Page.php:258
+msgid "Agent user and its passwords"
+msgstr "Utente dell'agente e le sue password"
+
+#: src/Admin/Pages/Settings_Page.php:259
+msgid "Snippets and backups"
+msgstr "Snippet e backup"
+
+#: src/Admin/Pages/Settings_Page.php:261
+msgid "When Synenia is deleted, also delete"
+msgstr "Quando Synenia viene eliminato, elimina anche"
+
+#: src/Admin/Pro_Notice.php:21
+msgid "This site has a Synenia Pro license, but the Synenia Pro plugin is not active. Download it from your account on synenia.com and activate it to keep the Pro features."
+msgstr "Questo sito ha una licenza di Synenia Pro, ma il plugin Synenia Pro non è attivo. Scaricalo dal tuo account su synenia.com e attivalo per mantenere le funzioni Pro."
+
+#: src/Admin/Pro_Notice.php:76
+msgid "Update Synenia Pro: this version of Synenia needs a newer one for the procedures you wrote and the pages Site check reads. Until then they are not used; nothing is lost."
+msgstr "Aggiorna Synenia Pro: questa versione di Synenia ne richiede una più recente per le procedure che hai scritto e le pagine che legge il Controllo del sito. Fino ad allora non vengono usate; non si perde nulla."
+
+#: src/Admin/Routine_View.php:152
+msgid "before the tool"
+msgstr "prima dello strumento"
+
+#: src/Admin/Routine_View.php:152
+msgid "all before the tool"
+msgstr "tutti prima dello strumento"
+
+#: src/Admin/Routine_View.php:154
+msgid "after the tool"
+msgstr "dopo lo strumento"
+
+#: src/Admin/Routine_View.php:154
+msgid "all after the tool"
+msgstr "tutti dopo lo strumento"
+
+#: src/Admin/Routine_View.php:156
+msgid "before and after the tool"
+msgstr "prima e dopo lo strumento"
+
+#. translators: 1: name of the routine, 2: number of points, 3: where they are,
+#. e.g. "all before the tool".
+#: src/Admin/Routine_View.php:159
+#, php-format
+msgid "Every call goes through these steps, left to right. %1$s works at the %2$d numbered point, %3$s."
+msgid_plural "Every call goes through these steps, left to right. %1$s works at the %2$d numbered points, %3$s."
+msgstr[0] "Ogni chiamata passa per questi passi, da sinistra a destra. %1$s lavora in %2$d punto numerato, %3$s."
+msgstr[1] "Ogni chiamata passa per questi passi, da sinistra a destra. %1$s lavora in %2$d punti numerati, %3$s."
+
+#: src/Admin/Routine_View.php:161
+msgid "Where it works in the pipeline"
+msgstr "Dove lavora nella pipeline"
+
+#: src/Admin/Routine_View.php:163
+msgid "The steps of a call"
+msgstr "I passi di una chiamata"
+
+#: src/Admin/Routine_View.php:178
+msgid "before"
+msgstr "prima dello"
+
+#: src/Admin/Routine_View.php:178
+msgid "after"
+msgstr "dopo lo"
+
+#. translators: 1: number of the point, 2: "before" or "after".
+#: src/Admin/Routine_View.php:180
+#, php-format
+msgid "Point %1$d, %2$s the tool"
+msgstr "Punto %1$d, %2$s strumento"
+
+#. translators: 1: number of the point, 2: names of the other routines.
+#: src/Admin/Routine_View.php:203
+#, php-format
+msgid "Also at point %1$d: %2$s."
+msgstr "Anche nel punto %1$d: %2$s."
+
+#. translators: 1: numbers of the points but the last, e.g. "1, 2", 2: number
+#. of the last point, 3: names of the other routines.
+#: src/Admin/Routine_View.php:207
+#, php-format
+msgid "Also at points %1$s and %2$d: %3$s."
+msgstr "Anche nei punti %1$s e %2$d: %3$s."
+
+#. translators: %s: names of the routines, in the order they run.
+#: src/Admin/Routine_View.php:212 src/Admin/Routine_View.php:218
+#, php-format, python-format
+msgid "They run in this order: %s."
+msgstr "Si eseguono in questo ordine: %s."
+
+#: src/Admin/Routine_View.php:220
+msgid "No other routine at these points for now."
+msgstr "Per ora nessun'altra routine in questi punti."
+
+#: src/Admin/Routine_View.php:232
+msgid "writing off"
+msgstr "scrittura spenta"
+
+#: src/Admin/Routine_View.php:233
+msgid "part of Synenia Pro"
+msgstr "fa parte di Synenia Pro"
+
+#: src/Admin/Routine_View.php:234
+msgid "the role does not allow it"
+msgstr "il ruolo non lo consente"
+
+#: src/Admin/Routine_View.php:235
+msgid "area switched off for this person"
+msgstr "area spenta per questa persona"
+
+#: src/Admin/Routine_View.php:236
+msgid "area read only for this person"
+msgstr "area in sola lettura per questa persona"
+
+#: src/Admin/Routine_View.php:237
+msgid "only through MCP"
+msgstr "solo tramite MCP"
+
+#: src/Admin/Routine_View.php:238
+msgid "waiting for the approval"
+msgstr "in attesa dell'approvazione"
+
+#: src/Admin/Routine_View.php:239
+msgid "waiting for the person to approve"
+msgstr "in attesa che la persona approvi"
+
+#: src/Admin/Routine_View.php:240
+msgid "the approval expired"
+msgstr "l'approvazione è scaduta"
+
+#: src/Admin/Routine_View.php:241
+msgid "the person could not be asked"
+msgstr "non è stato possibile chiedere alla persona"
+
+#: src/Admin/Routine_View.php:242
+msgid "site broken: the copy was put back"
+msgstr "sito rotto: la copia è stata ripristinata"
+
+#: src/Admin/Routine_View.php:243
+msgid "the copy could not be made"
+msgstr "non è stato possibile fare la copia"
+
+#: src/Admin/Routine_View.php:244
+msgid "the routine broke"
+msgstr "la routine si è rotta"
+
+#: src/Admin/Routine_View.php:245
+msgid "wrong input"
+msgstr "input non valido"
+
+#: src/Admin/Routine_View.php:292
+msgid "right before the tool"
+msgstr "subito prima dello strumento"
+
+#: src/Admin/Routine_View.php:300
+msgid "the tool"
+msgstr "lo strumento"
+
+#. translators: %s: name of the next step.
+#: src/Admin/Routine_View.php:305
+#, php-format, python-format
+msgid "the first step, before %s"
+msgstr "il primo passo, prima di %s"
+
+#. translators: %s: name of the step before.
+#: src/Admin/Routine_View.php:309
+#, php-format, python-format
+msgid "right after %s, the last step"
+msgstr "subito dopo %s, l'ultimo passo"
+
+#. translators: 1: name of the step before, 2: name of the next step.
+#: src/Admin/Routine_View.php:312
+#, php-format
+msgid "right after %1$s, before %2$s"
+msgstr "subito dopo %1$s, prima di %2$s"
+
+#: src/Admin/Routine_View.php:318
+msgid "Observes"
+msgstr "Osserva"
+
+#: src/Admin/Routine_View.php:319
+msgid "Can stop the call"
+msgstr "Può fermare la chiamata"
+
+#: src/Admin/Routine_View.php:320
+msgid "Can undo the change"
+msgstr "Può annullare la modifica"
+
+#: src/Admin/Routine_View.php:335
+msgid "Before the tool"
+msgstr "Prima dello strumento"
+
+#: src/Admin/Routine_View.php:335
+msgid "After the tool"
+msgstr "Dopo lo strumento"
+
+#: src/Admin/Routine_View.php:339
+msgid "Step"
+msgstr "Passo"
+
+#: src/Admin/Routine_View.php:341
+msgid "What it does here"
+msgstr "Cosa fa qui"
+
+#: src/Admin/Routine_View.php:350
+msgid "It does not describe what it does here."
+msgstr "Non descrive cosa fa qui."
+
+#: src/Admin/Routine_View.php:352
+msgid "Options at this point"
+msgstr "Opzioni in questo punto"
+
+#: src/Admin/Routine_View.php:353
+msgid "No options at this point."
+msgstr "Nessuna opzione in questo punto."
+
+#: src/Admin/Routine_View.php:381
+msgid "Opens access. Also in"
+msgstr "Apre l'accesso. Anche in"
+
+#: src/Admin/Routine_View.php:381
+msgid "Settings › Sign-in & writing"
+msgstr "Impostazioni › Accesso e scrittura"
+
+#. translators: %s: label of the option, e.g. "Areas and people".
+#: src/Admin/Routine_View.php:446
+#, php-format, python-format
+msgid "Open %s"
+msgstr "Apri %s"
+
+#: src/Admin/Routine_View.php:514
+msgid "yesterday"
+msgstr "ieri"
+
+#: src/Admin/Routine_View.php:564
+msgid "All routines"
+msgstr "Tutte le routine"
+
+#: src/Admin/Routine_View.php:566
+msgid "This routine is part of Synenia Pro: it runs on this site with an active license. Until then its page is read only."
+msgstr "Questa routine fa parte di Synenia Pro: funziona su questo sito con una licenza attiva. Fino ad allora la sua pagina è in solo lettura."
+
+#: src/Admin/Routine_View.php:573
+msgid "For the whole routine"
+msgstr "Per tutta la routine"
+
+#: src/Admin/Routine_View.php:574
+msgid "No options for the whole routine."
+msgstr "Nessuna opzione per tutta la routine."
+
+#: src/Admin/Routine_View.php:603
+msgid "On this site"
+msgstr "Su questo sito"
+
+#: src/Admin/Routine_View.php:607
+msgid "What it does not do"
+msgstr "Cosa non fa"
+
+#: src/Admin/Routine_View.php:626
+msgid "point of the pipeline"
+msgid_plural "points of the pipeline"
+msgstr[0] "punto della pipeline"
+msgstr[1] "punti della pipeline"
+
+#. translators: %d: number of calls read.
+#: src/Admin/Routine_View.php:629
+#, php-format, python-format
+msgid "worked in the last %d call"
+msgid_plural "worked in the last %d calls"
+msgstr[0] "ha funzionato in %d chiamata recente"
+msgstr[1] "ha funzionato nelle ultime %d chiamate"
+
+#: src/Admin/Routine_View.php:630
+msgid "stopped the call or failed"
+msgstr "ha fermato la chiamata o non è riuscita"
+
+#: src/Admin/Routine_View.php:637
+msgid "Last results"
+msgstr "Ultimi risultati"
+
+#: src/Admin/Routine_View.php:639
+msgid "No calls yet."
+msgstr "Ancora nessuna chiamata."
+
+#: src/Admin/Routine_View.php:653
+msgid "Open in MCP Activity"
+msgstr "Apri in Attività MCP"
+
+#: src/Admin/Routine_View.php:658
+msgid "Tools that run it"
+msgstr "Strumenti che la eseguono"
+
+#: src/Admin/Routine_View.php:660 src/Admin/Routine_View.php:673
+msgid "Always"
+msgstr "Sempre"
+
+#: src/Admin/Routine_View.php:660
+msgid "(every tool, the ones that only read too)"
+msgstr "(ogni strumento, anche quelli che leggono soltanto)"
+
+#: src/Admin/Routine_View.php:663
+msgid "No tool on this site runs it."
+msgstr "Nessuno strumento su questo sito la esegue."
+
+#: src/Admin/Routine_View.php:699
+msgid "not right"
+msgstr "non corretto"
+
+#: src/Admin/Routine_View.php:700
+msgid "not read"
+msgstr "non letto"
+
+#: src/Admin/Routine_View.php:702
+msgid "Last try"
+msgstr "Ultima prova"
+
+#: src/Admin/Routine_View.php:703
+msgid "What"
+msgstr "Cosa"
+
+#: src/Admin/Routine_View.php:703
+msgid "Result"
+msgstr "Risultato"
+
+#: src/Admin/Routine_View.php:703
+msgid "Time"
+msgstr "Ora"
+
+#. translators: %s: date and time.
+#: src/Admin/Routine_View.php:713
+#, php-format, python-format
+msgid "Tried on %s."
+msgstr "Provato il %s."
+
+#. translators: %s: plugin names.
+#: src/Connection/Blockers.php:35
+#, php-format, python-format
+msgid "A plugin turns them off. The security plugins active on this site are: %s. Look in their settings for \"application passwords\"."
+msgstr "Un plugin le disattiva. I plugin di sicurezza attivi su questo sito sono: %s. Cerca \"password per le applicazioni\" nelle loro impostazioni."
+
+#: src/Connection/Blockers.php:36
+msgid "A plugin turns them off, but Synenia could not tell which. Deactivate the plugins one at a time to find it."
+msgstr "Un plugin le disattiva, ma Synenia non è riuscita a capire quale. Disattiva i plugin uno alla volta per trovarlo."
+
+#: src/Connection/Blockers.php:39
+msgid "This site is not served over HTTPS: WordPress allows application passwords only on HTTPS."
+msgstr "Questo sito non è servito in HTTPS: WordPress consente le password per le applicazioni solo in HTTPS."
+
+#: src/Connection/Blockers.php:40
+msgid "Something on this site turns them off, but Synenia could not tell what. Check the security plugins."
+msgstr "Qualcosa su questo sito le disattiva, ma Synenia non è riuscita a capire cosa. Controlla i plugin di sicurezza."
+
+#. translators: %s: plugin name.
+#: src/Connection/Blockers.php:45
+#, php-format, python-format
+msgid "Turned off by %s."
+msgstr "Disattivate da %s."
+
+#: src/Connection/Blockers.php:46
+msgid "Look in its settings for \"application passwords\"."
+msgstr "Cerca \"password per le applicazioni\" nelle sue impostazioni."
+
+#: src/Connection/Doctor.php:72
+msgid "Application passwords are allowed on this site"
+msgstr "Le password per le applicazioni sono consentite su questo sito"
+
+#: src/Connection/Doctor.php:82
+msgid "Your user may use them"
+msgstr "Il tuo utente può usarle"
+
+#: src/Connection/Doctor.php:85
+msgid "See the row above."
+msgstr "Vedi la riga sopra."
+
+#: src/Connection/Doctor.php:93
+msgid "The Authorization header reaches WordPress"
+msgstr "L'header Authorization arriva a WordPress"
+
+#: src/Connection/Doctor.php:94
+msgid "WordPress accepts the password of the access"
+msgstr "WordPress accetta la password dell'accesso"
+
+#: src/Connection/Doctor.php:95
+msgid "The MCP server answers that access"
+msgstr "Il server MCP risponde a quell'accesso"
+
+#: src/Connection/Doctor.php:101
+msgid "Checked when an access is created (Connect Claude)."
+msgstr "Controllato quando si crea un accesso (Collega Claude)."
+
+#: src/Connection/Doctor.php:158
+msgid "AI apps can reach this address (HTTPS, standard port)"
+msgstr "Le app AI raggiungono questo indirizzo (HTTPS, porta standard)"
+
+#: src/Connection/Doctor.php:162
+msgid "Claude and ChatGPT call from the servers of Anthropic and OpenAI: the site must also be reachable from the internet (not a local site, a VPN, or a password in front of the whole site)."
+msgstr "Claude e ChatGPT chiamano dai server di Anthropic e di OpenAI: il sito deve essere raggiungibile anche da internet (non un sito locale, una VPN o una password davanti a tutto il sito)."
+
+#: src/Connection/Doctor.php:163
+msgid "The site address is not HTTPS: AI apps that sign in connect only over HTTPS."
+msgstr "L'indirizzo del sito non è HTTPS: le app AI che accedono con WordPress si collegano solo in HTTPS."
+
+#: src/Connection/Doctor.php:163
+msgid "The site address has a port: AI apps that sign in connect only on the standard HTTPS port (443)."
+msgstr "L'indirizzo del sito ha una porta: le app AI che accedono con WordPress si collegano solo sulla porta HTTPS standard (443)."
+
+#: src/Connection/Doctor.php:178
+msgid "AI apps find how to sign in (OAuth discovery documents, /.well-known/oauth-…)"
+msgstr "Le app AI trovano come accedere (documenti di scoperta OAuth, /.well-known/oauth-…)"
+
+#: src/Connection/Doctor.php:183
+msgid "Checked from the site itself: also open them from outside, a cache or a firewall can still hide them."
+msgstr "Controllati dal sito stesso: aprili anche dall'esterno, una cache o un firewall possono comunque nasconderli."
+
+#: src/Connection/Doctor.php:185
+msgid "They do not answer: the web server keeps the /.well-known/ folder for itself (common on cPanel, Plesk, SiteGround, OVH and managed hosting) and the request never reaches WordPress. Claude connects all the same: it then falls back on /register, /authorize and /token at the root of the site, which Synenia answers. ChatGPT needs these documents: ask the host to let /.well-known/oauth-… reach WordPress. If you just turned OAuth on, reload this page once."
+msgstr "Non rispondono: il server web tiene per sé la cartella /.well-known/ (succede spesso con cPanel, Plesk, SiteGround, OVH e gli hosting gestiti) e la richiesta non arriva a WordPress. Claude si collega lo stesso: ripiega su /register, /authorize e /token nella radice del sito, a cui risponde Synenia. ChatGPT ha bisogno di questi documenti: chiedi all'hosting di far arrivare /.well-known/oauth-… a WordPress. Se hai appena acceso OAuth, ricarica questa pagina una volta."
+
+#: src/Connection/Doctor.php:186
+msgid "The site could not call itself to check them: open /.well-known/oauth-protected-resource from a browser."
+msgstr "Il sito non è riuscito a chiamare sé stesso per controllarli: apri /.well-known/oauth-protected-resource da un browser."
+
+#. translators: %s: error message.
+#: src/Connection/Doctor.php:208
+#, php-format, python-format
+msgid "Could not be checked from here: the site cannot call itself (%s). Try the connection from Claude."
+msgstr "Non è stato possibile controllarlo da qui: il sito non riesce a chiamare sé stesso (%s). Prova la connessione da Claude."
+
+#: src/Connection/Doctor.php:220
+msgid "The server drops the Authorization header before PHP sees it. On Apache add to .htaccess, before the WordPress rules: SetEnvIf Authorization \"(.*)\" HTTP_AUTHORIZATION=$1"
+msgstr "Il server scarta l'header Authorization prima che PHP lo veda. Su Apache aggiungi al file .htaccess, prima delle regole di WordPress: SetEnvIf Authorization \"(.*)\" HTTP_AUTHORIZATION=$1"
+
+#: src/Connection/Doctor.php:224
+msgid "WordPress did not sign the access in"
+msgstr "WordPress non ha autenticato l'accesso"
+
+#: src/Connection/Doctor.php:250
+msgid "The MCP server refused the access"
+msgstr "Il server MCP ha rifiutato l'accesso"
+
+#: src/Connection/OAuth.php:336
+msgid "Your user on this site cannot connect an AI: it needs a role that can edit content. Ask an administrator."
+msgstr "Il tuo utente su questo sito non può collegare un'AI: serve un ruolo che possa modificare i contenuti. Chiedi a un amministratore."
+
+#: src/Connection/OAuth.php:337
+msgid "Not allowed"
+msgstr "Non consentito"
+
+#: src/Kernel/Nodes.php:60
+msgid "reads who is calling and from where"
+msgstr "legge chi chiama e da dove"
+
+#: src/Kernel/Nodes.php:66
+msgid "Who is calling"
+msgstr "Chi chiama"
+
+#: src/Kernel/Nodes.php:67
+msgid "Rules"
+msgstr "Regole"
+
+#: src/Kernel/Nodes.php:69
+msgid "Approval"
+msgstr "Approvazione"
+
+#: src/Kernel/Nodes.php:70 src/Kernel/Routines/Site_Check.php:112
+msgid "Site check"
+msgstr "Controllo del sito"
+
+#: src/Kernel/Nodes.php:72 src/Kernel/Routines/Read_Back.php:40
+msgid "Read-back"
+msgstr "Rilettura"
+
+#: src/Kernel/Nodes.php:73
+msgid "Caches"
+msgstr "Cache"
+
+#: src/Kernel/Nodes.php:74
+msgid "Clean-up"
+msgstr "Pulizia"
+
+#: src/Kernel/Routines/Cache.php:70 src/Kernel/Routines/Error_Log.php:99
+#: src/Kernel/Routines/Site_Check.php:172
+msgid "Works here"
+msgstr "Funziona qui"
+
+#. translators: %s: names of cache plugins.
+#: src/Kernel/Routines/Cache.php:73
+#, php-format, python-format
+msgid "Found on this site: %s."
+msgstr "Trovati su questo sito: %s."
+
+#: src/Kernel/Routines/Cache.php:77
+msgid "Nothing to empty"
+msgstr "Niente da svuotare"
+
+#: src/Kernel/Routines/Cache.php:79
+msgid "No cache plugin Synenia knows is active: only the object cache is emptied. A page cache is installed (advanced-cache.php) that Synenia does not know: it is not emptied."
+msgstr "Non è attivo nessun plugin di cache che Synenia conosce: viene svuotata solo la cache degli oggetti. È installata una cache delle pagine (advanced-cache.php) che Synenia non conosce: non viene svuotata."
+
+#: src/Kernel/Routines/Cache.php:79
+msgid "No cache plugin Synenia knows is active: only the object cache is emptied."
+msgstr "Non è attivo nessun plugin di cache che Synenia conosce: viene svuotata solo la cache degli oggetti."
+
+#: src/Kernel/Routines/Cache.php:93
+msgid "Cache"
+msgstr "Cache"
+
+#: src/Kernel/Routines/Cache.php:95
+msgid "Empties the caches, so visitors see the change."
+msgstr "Svuota le cache, così i visitatori vedono la modifica."
+
+#: src/Kernel/Routines/Cache.php:96
+msgid "Caches of the server or of a CDN (Cloudflare, Varnish, the hosting) are not emptied unless a cache plugin manages them (Synenia Pro purges Cloudflare with its CDN routine)."
+msgstr "Le cache del server o di una CDN (Cloudflare, Varnish, l'hosting) non vengono svuotate, a meno che non le gestisca un plugin di cache (Synenia Pro svuota Cloudflare con la sua routine CDN)."
+
+#: src/Kernel/Routines/Cache.php:106
+msgid "The object cache is emptied."
+msgstr "Viene svuotata la cache degli oggetti."
+
+#: src/Kernel/Routines/Cache.php:107
+msgid "The CSS files of Elementor are emptied first, then the page caches of the cache plugins Synenia knows."
+msgstr "Prima vengono svuotati i file CSS di Elementor, poi le cache delle pagine dei plugin di cache che Synenia conosce."
+
+#: src/Kernel/Routines/Cache.php:108
+msgid "When Elementor empties its CSS files by itself, the page caches are emptied too."
+msgstr "Quando Elementor svuota da solo i suoi file CSS, vengono svuotate anche le cache delle pagine."
+
+#: src/Kernel/Routines/Confirmation.php:117
+msgid "Confirmation"
+msgstr "Conferma"
+
+#: src/Kernel/Routines/Confirmation.php:119
+msgid "Stops a change that hits the live site until the person approves it."
+msgstr "Ferma una modifica che tocca subito il sito online finché la persona non la approva."
+
+#: src/Kernel/Routines/Confirmation.php:120
+msgid "By default the approval is passed on by the AI. With \"the person confirms\" on, it is asked to the person in their program."
+msgstr "Di norma l'approvazione la trasmette l'AI. Con \"la persona conferma\" acceso, viene chiesta alla persona nel suo programma."
+
+#: src/Kernel/Routines/Confirmation.php:130
+msgid "The first call is refused, with the plan of what would happen."
+msgstr "La prima chiamata viene rifiutata, con il piano di cosa succederebbe."
+
+#: src/Kernel/Routines/Confirmation.php:131
+msgid "The AI describes the change to the person and asks."
+msgstr "L'AI descrive la modifica alla persona e le chiede."
+
+#: src/Kernel/Routines/Confirmation.php:132
+msgid "Only a second call that carries the approval goes on."
+msgstr "Va avanti solo una seconda chiamata che porta l'approvazione."
+
+#: src/Kernel/Routines/Confirmation.php:145
+msgid "The person confirms"
+msgstr "La persona conferma"
+
+#: src/Kernel/Routines/Confirmation.php:146
+msgid "With this on, confirm=true from an AI is not enough: the person approves the change in a dialog of their program."
+msgstr "Con questo acceso, confirm=true da un'AI non basta: la persona approva la modifica in una finestra del suo programma."
+
+#: src/Kernel/Routines/Copy.php:58
+msgid "Keeps what is about to change, so it can be undone."
+msgstr "Conserva ciò che sta per cambiare, così si può annullare."
+
+#: src/Kernel/Routines/Copy.php:59
+msgid "The database is never copied: after an update the way back is the backup of the hosting. Code run once (with Synenia Pro) leaves no copy."
+msgstr "Il database non viene mai copiato: dopo un aggiornamento la via del ritorno è il backup dell'hosting. Il codice eseguito una tantum (con Synenia Pro) non lascia copie."
+
+#: src/Kernel/Routines/Copy.php:68
+msgid "The file, setting, content or plugin folder the tool names is copied."
+msgstr "Viene copiato il file, l'impostazione, il contenuto o la cartella del plugin che lo strumento indica."
+
+#: src/Kernel/Routines/Copy.php:75
+msgid "The copy is listed in MCP Activity, with an Undo button."
+msgstr "La copia compare in Attività MCP, con un pulsante Annulla."
+
+#: src/Kernel/Routines/Copy.php:75
+msgid "If the site breaks, the Site check routine puts this copy back."
+msgstr "Se il sito si rompe, la routine Controllo del sito rimette questa copia."
+
+#: src/Kernel/Routines/Error_Log.php:67
+msgid "Notes how long each PHP error log of the site is."
+msgstr "Annota quanto è lungo ogni registro degli errori PHP del sito."
+
+#: src/Kernel/Routines/Error_Log.php:76
+msgid "After the site check, reads only what was added, at most the last 64 KB of each log."
+msgstr "Dopo il controllo del sito, legge solo ciò che è stato aggiunto, al massimo gli ultimi 64 KB di ogni registro."
+
+#: src/Kernel/Routines/Error_Log.php:77
+msgid "Fatal errors, parse errors and warnings that appeared are listed by type, file and line, and the AI is told. One that was already in the log before the change (a theme or plugin that writes it on every request) is counted apart, not as new, unless it is in a file the change touched."
+msgstr "Gli errori fatali, gli errori di sintassi e gli avvisi comparsi vengono elencati per tipo, file e riga, e l'AI viene avvisata. Uno che era già nel registro prima della modifica (un tema o un plugin che lo scrive a ogni richiesta) viene contato a parte, non come nuovo, a meno che non sia in un file toccato dalla modifica."
+
+#: src/Kernel/Routines/Error_Log.php:87
+msgid "Error log"
+msgstr "Registro degli errori"
+
+#: src/Kernel/Routines/Error_Log.php:89
+msgid "Reads the PHP error log before and after a change and reports the new errors."
+msgstr "Legge il registro degli errori PHP prima e dopo una modifica e segnala gli errori nuovi."
+
+#: src/Kernel/Routines/Error_Log.php:90
+msgid "It sees only what PHP writes to the log of this site; with logging off it has nothing to read."
+msgstr "Vede solo ciò che PHP scrive nel registro di questo sito; con la registrazione spenta non ha niente da leggere."
+
+#. translators: %d: number of log files.
+#: src/Kernel/Routines/Error_Log.php:102
+#, php-format, python-format
+msgid "Reads %d PHP error log of this site."
+msgid_plural "Reads %d PHP error logs of this site."
+msgstr[0] "Legge %d registro degli errori PHP di questo sito."
+msgstr[1] "Legge %d registri degli errori PHP di questo sito."
+
+#: src/Kernel/Routines/Error_Log.php:106
+msgid "Nothing to read here"
+msgstr "Niente da leggere qui"
+
+#: src/Kernel/Routines/Error_Log.php:108
+msgid "No PHP error log found on this site: PHP error logging is off, or the log is elsewhere. The routine is skipped until there is one."
+msgstr "Nessun registro degli errori PHP trovato su questo sito: la registrazione degli errori PHP è spenta, oppure il registro è altrove. La routine viene saltata finché non ce n'è uno."
+
+#: src/Kernel/Routines/Migration_Guard.php:67
+msgid "Notes the tables of the site (the names and types of their columns) and the version options that end in \"db_version\" or \"_version\"."
+msgstr "Annota le tabelle del sito (i nomi e i tipi delle loro colonne) e le opzioni di versione che finiscono in \"db_version\" o \"_version\"."
+
+#: src/Kernel/Routines/Migration_Guard.php:76
+msgid "Reads the same again and compares, also when the tool failed: an update can migrate the database before it fails."
+msgstr "Rilegge le stesse cose e confronta, anche quando lo strumento non è riuscito: un aggiornamento può migrare il database prima di fallire."
+
+#: src/Kernel/Routines/Migration_Guard.php:77
+msgid "A table created, removed or changed and a version that moved are listed, and the AI is told to warn the user."
+msgstr "Una tabella creata, rimossa o cambiata e una versione che si è spostata vengono elencate, e all'AI viene detto di avvisare l'utente."
+
+#: src/Kernel/Routines/Migration_Guard.php:87
+msgid "Migration guard"
+msgstr "Guardia delle migrazioni"
+
+#: src/Kernel/Routines/Migration_Guard.php:89
+msgid "Notes the database tables and versions before an update, a plugin activation, a deletion of a plugin or theme or snippets switched on or off, and says when they changed."
+msgstr "Annota le tabelle e le versioni del database prima di un aggiornamento, dell'attivazione di un plugin, dell'eliminazione di un plugin o di un tema o di snippet accesi o spenti, e dice quando sono cambiate."
+
+#: src/Kernel/Routines/Migration_Guard.php:90
+msgid "Undo puts the files back, not the tables: when the database changed, going back to the previous version needs a backup of the database."
+msgstr "L'annullamento rimette i file, non le tabelle: quando il database è cambiato, per tornare alla versione precedente serve un backup del database."
+
+#: src/Kernel/Routines/Permissions.php:81
+msgid "Checks that writing is on and that the person may use this tool."
+msgstr "Controlla che la scrittura sia accesa e che la persona possa usare questo strumento."
+
+#: src/Kernel/Routines/Permissions.php:82
+msgid "It does not judge whether the change is a good idea: it checks who may do what."
+msgstr "Non giudica se la modifica è una buona idea: controlla chi può fare cosa."
+
+#: src/Kernel/Routines/Permissions.php:91
+msgid "Reads who is calling: the person, their role and the access they use."
+msgstr "Legge chi chiama: la persona, il suo ruolo e l'accesso che usa."
+
+#: src/Kernel/Routines/Permissions.php:98
+msgid "A tool that changes the site is refused while writing is off."
+msgstr "Uno strumento che modifica il sito viene rifiutato finché la scrittura è spenta."
+
+#: src/Kernel/Routines/Permissions.php:98
+msgid "A tool of an area switched off for that person, or that this site does not have (the part of Synenia that is Pro), is refused."
+msgstr "Uno strumento di un'area spenta per quella persona, o che questo sito non ha (la parte di Synenia che è Pro), viene rifiutato."
+
+#: src/Kernel/Routines/Permissions.php:104
+msgid "Areas and people"
+msgstr "Aree e persone"
+
+#: src/Kernel/Routines/Permissions.php:105
+msgid "Who may connect an AI and which areas each person may use."
+msgstr "Chi può collegare un'AI e quali aree può usare ogni persona."
+
+#: src/Kernel/Routines/Permissions.php:113
+msgid "With dry_run the tool only says what it would do."
+msgstr "Con dry_run lo strumento dice solo cosa farebbe."
+
+#: src/Kernel/Routines/Permissions.php:125
+msgid "An AI may turn writing on"
+msgstr "Un'AI può accendere la scrittura"
+
+#: src/Kernel/Routines/Permissions.php:126
+msgid "With this on, an AI can turn writing on by itself for 60 minutes, when the person asks for it."
+msgstr "Con questo acceso, un'AI può accendere da sola la scrittura per 60 minuti, quando la persona lo chiede."
+
+#: src/Kernel/Routines/Read_Back.php:42
+msgid "Reads what was written, to be sure it arrived."
+msgstr "Legge ciò che è stato scritto, per essere sicura che sia arrivato."
+
+#: src/Kernel/Routines/Read_Back.php:43
+msgid "It proves the value was saved, not that the site shows it as expected."
+msgstr "Dimostra che il valore è stato salvato, non che il sito lo mostri come previsto."
+
+#: src/Kernel/Routines/Read_Back.php:53
+msgid "Synenia reads back what the tool wrote."
+msgstr "Synenia rilegge ciò che lo strumento ha scritto."
+
+#: src/Kernel/Routines/Read_Back.php:54
+msgid "If it is not what was written (another plugin, a filter or the disk changed it), the AI gets an error instead of \"done\"."
+msgstr "Se non è ciò che è stato scritto (lo ha cambiato un altro plugin, un filtro o il disco), l'AI riceve un errore invece di \"fatto\"."
+
+#: src/Kernel/Routines/Record.php:55
+msgid "Record"
+msgstr "Registrazione"
+
+#: src/Kernel/Routines/Record.php:57
+msgid "Writes the call in MCP Activity, with the routines that ran."
+msgstr "Scrive la chiamata in Attività MCP, con le routine che sono state eseguite."
+
+#: src/Kernel/Routines/Record.php:58
+msgid "Old entries are deleted after the days set for this site."
+msgstr "Le voci vecchie vengono eliminate dopo i giorni impostati per questo sito."
+
+#: src/Kernel/Routines/Record.php:67
+msgid "Passwords, keys and tokens are taken out of what the AI gets back and of what is stored."
+msgstr "Password, chiavi e token vengono tolti da ciò che l'AI riceve e da ciò che viene conservato."
+
+#: src/Kernel/Routines/Record.php:74
+msgid "The call is written with who made it, what it asked, how it ended and how long it took."
+msgstr "La chiamata viene scritta con chi l'ha fatta, cosa ha chiesto, come è finita e quanto è durata."
+
+#: src/Kernel/Routines/Record.php:74
+msgid "The details of a call list the routines that ran and the ones that did not, with the reason."
+msgstr "I dettagli di una chiamata elencano le routine eseguite e quelle non eseguite, con il motivo."
+
+#: src/Kernel/Routines/Record.php:87
+msgid "Older entries of MCP Activity are deleted."
+msgstr "Le voci più vecchie di Attività MCP vengono eliminate."
+
+#: src/Kernel/Routines/Record.php:98
+msgid "The reason is kept with the change in MCP Activity."
+msgstr "Il motivo viene conservato con la modifica in Attività MCP."
+
+#: src/Kernel/Routines/Seo_Guard.php:84
+msgid "Notes the \"Discourage search engines\" setting and, for each published page the call touches, its title, description, canonical address and noindex."
+msgstr "Annota l'impostazione \"Scoraggia i motori di ricerca\" e, per ogni pagina pubblicata toccata dalla chiamata, il titolo, la descrizione, l'indirizzo canonico e il noindex."
+
+#: src/Kernel/Routines/Seo_Guard.php:93
+msgid "Reads the same again and compares."
+msgstr "Rilegge le stesse cose e confronta."
+
+#: src/Kernel/Routines/Seo_Guard.php:94
+msgid "A site turned invisible, a page turned noindex, a title or description emptied, a canonical address changed: the AI is told, with the path of the page."
+msgstr "Un sito diventato invisibile, una pagina diventata noindex, un titolo o una descrizione svuotati, un indirizzo canonico cambiato: l'AI viene avvisata, con il percorso della pagina."
+
+#: src/Kernel/Routines/Seo_Guard.php:104
+msgid "SEO guard"
+msgstr "Guardia SEO"
+
+#: src/Kernel/Routines/Seo_Guard.php:106
+msgid "Compares what search engines see before and after a change and warns when something that costs traffic changed."
+msgstr "Confronta ciò che vedono i motori di ricerca prima e dopo una modifica e avvisa quando è cambiato qualcosa che costa traffico."
+
+#: src/Kernel/Routines/Seo_Guard.php:107
+msgid "It warns, it never undoes: a change may be wanted. It looks at the pages the change touched and at the setting that hides the whole site. For description and canonical it compares only the fields of the SEO plugin."
+msgstr "Avvisa, non annulla mai: una modifica può essere voluta. Guarda le pagine toccate dalla modifica e l'impostazione che nasconde tutto il sito. Per descrizione e canonico confronta solo i campi del plugin SEO."
+
+#: src/Kernel/Routines/Site_Check.php:114
+msgid "Loads the site before and after a change. If it worked and now fails, puts the copy back."
+msgstr "Carica il sito prima e dopo una modifica. Se funzionava e ora non funziona, rimette la copia."
+
+#: src/Kernel/Routines/Site_Check.php:115
+msgid "It does not see a fault that is not an error: a form that does not send, a cart that does not add."
+msgstr "Non vede un guasto che non è un errore: un modulo che non invia, un carrello che non aggiunge."
+
+#: src/Kernel/Routines/Site_Check.php:124
+msgid "Loads the home page and the REST API."
+msgstr "Carica la home page e la REST API."
+
+#: src/Kernel/Routines/Site_Check.php:132
+msgid "Resets OPcache for the PHP files the tool wrote, then loads them again."
+msgstr "Azzera OPcache per i file PHP scritti dallo strumento, poi li carica di nuovo."
+
+#: src/Kernel/Routines/Site_Check.php:133
+msgid "A home page that comes back blank (empty or cut off) counts as a fatal error, unless it was already blank before."
+msgstr "Una home page che torna vuota (vuota o troncata) conta come errore fatale, a meno che non fosse già vuota prima."
+
+#: src/Kernel/Routines/Site_Check.php:134
+msgid "A home page in maintenance (503, .maintenance in the root): nothing is removed, the AI is told an update is running or was interrupted."
+msgstr "Una home page in manutenzione (503, .maintenance nella radice): non viene rimosso niente, all'AI viene detto che un aggiornamento è in corso o è stato interrotto."
+
+#: src/Kernel/Routines/Site_Check.php:135
+msgid "A fatal error that was not there before: the copy is put back and the AI is told."
+msgstr "Un errore fatale che prima non c'era: la copia viene rimessa e l'AI viene avvisata."
+
+#: src/Kernel/Routines/Site_Check.php:136
+msgid "Then reads the styles of the home page, and any pages chosen for this site: a fault there is a warning, nothing is undone."
+msgstr "Poi legge gli stili della home page e delle eventuali pagine scelte per questo sito: un guasto lì è un avviso, non viene annullato niente."
+
+#: src/Kernel/Routines/Site_Check.php:151
+msgid "Try it now"
+msgstr "Prova ora"
+
+#: src/Kernel/Routines/Site_Check.php:165
+msgid "Try it now not run yet"
+msgstr "Prova ora non ancora eseguito"
+
+#: src/Kernel/Routines/Site_Check.php:167
+msgid "Try it now has not been run on this site: it makes the same requests the routine makes after a change, and changes nothing."
+msgstr "Prova ora non è stato eseguito su questo sito: fa le stesse richieste che la routine fa dopo una modifica, e non cambia niente."
+
+#: src/Kernel/Routines/Site_Check.php:174
+msgid "Synenia can load the site: a change that breaks it is put back by itself."
+msgstr "Synenia può caricare il sito: una modifica che lo rompe viene rimessa a posto da sola."
+
+#: src/Kernel/Routines/Site_Check.php:179
+msgid "Site failing"
+msgstr "Sito con errori"
+
+#: src/Kernel/Routines/Site_Check.php:181
+msgid "The site answers with an error right now. Until it works again the routine has nothing to compare with, and puts nothing back."
+msgstr "Il sito risponde con un errore in questo momento. Finché non funziona di nuovo la routine non ha niente con cui confrontare, e non rimette niente."
+
+#: src/Kernel/Routines/Site_Check.php:185
+msgid "Cannot run here"
+msgstr "Non può funzionare qui"
+
+#: src/Kernel/Routines/Site_Check.php:187
+msgid "Automatic restore is off on this site. Synenia cannot load the site, so after a change it cannot tell whether it still works and puts nothing back by itself. Open the site after every change, or undo from MCP Activity."
+msgstr "Il ripristino automatico è spento su questo sito. Synenia non riesce a caricare il sito, quindi dopo una modifica non può capire se funziona ancora e non rimette niente da sola. Apri il sito dopo ogni modifica, oppure annulla da Attività MCP."
+
+#: src/Plugin.php:222
+msgid "Synenia needs WordPress 6.9 or later (Abilities API)."
+msgstr "Synenia richiede WordPress 6.9 o successivo (Abilities API)."
+
+#. translators: %d: number of snippets.
+#: src/Safety/Snippets_Move.php:67
+#, php-format, python-format
+msgid "%d snippet is no longer loaded."
+msgid_plural "%d snippets are no longer loaded."
+msgstr[0] "%d snippet non viene più caricato."
+msgstr[1] "%d snippet non vengono più caricati."
+
+#: src/Safety/Snippets_Move.php:69
+msgid "They are still in wp-content/synenia/snippets/. Update Synenia Pro: the new version loads them again as before."
+msgstr "Sono ancora in wp-content/synenia/snippets/. Aggiorna Synenia Pro: la nuova versione li carica di nuovo come prima."
+
+#: src/Safety/Snippets_Move.php:71
+msgid "They are still in wp-content/synenia/snippets/. With Synenia Pro they start again as before; or move them into a mu-plugin."
+msgstr "Sono ancora in wp-content/synenia/snippets/. Con Synenia Pro ripartono come prima; oppure spostali in un mu-plugin."
+
+#: src/Safety/Snippets_Move.php:95
+msgid "Download the snippets"
+msgstr "Scarica gli snippet"
+
+#: src/Safety/Snippets_Move.php:95
+msgid "Close"
+msgstr "Chiudi"
+
+#: src/Update/Updater.php:109
+msgid "This Synenia package is not the one synenia.com announces: the update was stopped."
+msgstr "Questo pacchetto di Synenia non è quello che annuncia synenia.com: l'aggiornamento è stato fermato."
+
+#: src/Update/Updater.php:120
+msgid "The downloaded Synenia package does not match the signed release of synenia.com: the update was stopped and nothing was installed."
+msgstr "Il pacchetto di Synenia scaricato non corrisponde al rilascio firmato di synenia.com: l'aggiornamento è stato fermato e non è stato installato niente."
+
+msgid "Send feedback"
+msgstr "Invia un riscontro"
+
+msgid "(opens in a new tab)"
+msgstr "(si apre in una nuova scheda)"
+
+msgid "Dismiss this notice"
+msgstr "Chiudi questo avviso"
+
+msgid "Get started"
+msgstr "Inizia"
+
+msgid "Claude"
+msgstr "Claude"
+
+msgid "ChatGPT"
+msgstr "ChatGPT"
+
+msgid "Your AI app"
+msgstr "La tua app AI"
+
+msgid "Connect it"
+msgstr "Collegala"
+
+msgid "First job"
+msgstr "Primo lavoro"
+
+msgid "Which AI app will work on this site?"
+msgstr "Quale app AI lavorerà su questo sito?"
+
+msgid "Synenia lets your AI app read this site and, when you allow it, change it. Each person connects their own app, on their own WordPress user."
+msgstr "Synenia permette alla tua app AI di leggere questo sito e, quando lo consenti, di modificarlo. Ogni persona collega la propria app, con il proprio utente WordPress."
+
+msgid "claude.ai and the Claude apps for computer and phone. You sign in with WordPress."
+msgstr "claude.ai e le app Claude per computer e telefono. Accedi con WordPress."
+
+msgid "ChatGPT on the web, as a custom MCP server. You sign in with WordPress."
+msgstr "ChatGPT sul web, come server MCP personalizzato. Accedi con WordPress."
+
+msgid "In a terminal or a code editor. Synenia makes a key for you."
+msgstr "In un terminale o in un editor di codice. Synenia crea una chiave per te."
+
+msgid "Any app that adds MCP servers: with a key, or by signing in if it can."
+msgstr "Qualsiasi app che aggiunge server MCP: con una chiave, oppure con l'accesso se lo supporta."
+
+msgid "Skip, I know how to connect"
+msgstr "Salta, so già come collegarmi"
+
+msgid "Choose another app"
+msgstr "Scegli un'altra app"
+
+msgid "Connect %s"
+msgstr "Collega %s"
+
+msgid "In ChatGPT: open Plugins (chatgpt.com/plugins), press + and choose Add custom MCP server. Paste the address, choose OAuth as authentication, then confirm and press Create as a plugin."
+msgstr "In ChatGPT: apri Plugins (chatgpt.com/plugins), premi + e scegli Add custom MCP server. Incolla l'indirizzo, scegli OAuth come autenticazione, poi conferma e premi Create as a plugin."
+
+msgid "In claude.ai: Settings › Connectors › Add custom connector. Paste the address and give it a name, like the name of this site. The Claude apps for computer and phone then have it too."
+msgstr "In claude.ai: Impostazioni › Connettori › Aggiungi connettore personalizzato. Incolla l'indirizzo e dagli un nome, per esempio il nome di questo sito. Poi lo avranno anche le app Claude per computer e telefono."
+
+msgid "Add it to your AI app"
+msgstr "Aggiungilo alla tua app AI"
+
+msgid "Your AI app opens the login page of this site. Sign in with your WordPress user and press Approve: the AI gets the role of that user."
+msgstr "La tua app AI apre la pagina di accesso di questo sito. Accedi con il tuo utente WordPress e premi Approva: l'AI ottiene il ruolo di quell'utente."
+
+msgid "Name the key"
+msgstr "Dai un nome alla chiave"
+
+msgid "After the app or the computer, so you recognise it later. The key works with your user and your role."
+msgstr "Come l'app o il computer, così la riconosci dopo. La chiave funziona con il tuo utente e il tuo ruolo."
+
+msgid "%s on my computer"
+msgstr "%s sul mio computer"
+
+msgid "You see it once, with the command or the details to paste in your app."
+msgstr "La vedi una volta sola, con il comando o i dati da incollare nella tua app."
+
+msgid "If your app can sign in with OAuth, you can add this address instead of a key, and sign in here:"
+msgstr "Se la tua app può accedere con OAuth, puoi aggiungere questo indirizzo al posto di una chiave, e accedere qui:"
+
+msgid "Waiting for the first call from your AI app. When it is connected, ask it: “What can you do on this site?”"
+msgstr "In attesa della prima chiamata dalla tua app AI. Quando è collegata, chiedile: “Cosa puoi fare su questo sito?”"
+
+msgid "Next: your first job"
+msgstr "Avanti: il primo lavoro"
+
+msgid "Use Synenia to check this site and tell me what needs attention."
+msgstr "Usa Synenia per controllare questo sito e dimmi cosa va sistemato."
+
+msgid "Use Synenia to tell me what is on this site: theme, builder, plugins and main pages."
+msgstr "Usa Synenia per dirmi cosa c'è su questo sito: tema, builder, plugin e pagine principali."
+
+msgid "Use Synenia to write a draft page about our services, and leave it as a draft for me to read."
+msgstr "Usa Synenia per scrivere una bozza di pagina sui nostri servizi, e lasciala in bozza perché la legga io."
+
+msgid "Your first job"
+msgstr "Il tuo primo lavoro"
+
+msgid "Write one of these in your AI app. The first two only read the site."
+msgstr "Scrivi una di queste nella tua app AI. Le prime due leggono soltanto il sito."
+
+msgid "Before it changes anything"
+msgstr "Prima che cambi qualcosa"
+
+msgid "Writing is on: the AI can change the site."
+msgstr "La scrittura è accesa: l'AI può modificare il sito."
+
+msgid "Writing is off: the AI reads the site and changes nothing."
+msgstr "La scrittura è spenta: l'AI legge il sito e non cambia niente."
+
+msgid "You turn it on and off with the Writing switch in the bar above. A draft page, the third job, needs it on."
+msgstr "La accendi e la spegni con l'interruttore Scrittura nella barra qui sopra. Per la bozza di pagina, il terzo lavoro, deve essere accesa."
+
+msgid "Every change the AI makes is saved in MCP Activity, with what was there before, and can be undone from there."
+msgstr "Ogni modifica dell'AI viene salvata in MCP Activity, con quello che c'era prima, e da lì si può annullare."
+
+msgid "Open MCP Activity"
+msgstr "Apri MCP Activity"
+
+msgid "Back to Access"
+msgstr "Torna ad Accesso"
+
+msgid "Tell us how it went"
+msgstr "Raccontaci com'è andata"
+
+msgid "Connected, as %s."
+msgstr "Collegata, come %s."
+
+msgid "Connected: %1$s, as %2$s."
+msgstr "Collegata: %1$s, come %2$s."
+
+msgid "Synenia is active."
+msgstr "Synenia è attivo."
+
+msgid "Connect your AI app to this site in three steps: it reads the site first, and changes it only when you turn on writing."
+msgstr "Collega la tua app AI a questo sito in tre passi: prima legge il sito, e lo modifica solo quando accendi la scrittura."
+
+msgid "Not now"
+msgstr "Non ora"
+
+msgid "Don't show again"
+msgstr "Non mostrare più"
+
+msgid "Get started guide"
+msgstr "Guida per iniziare"
+
+msgid "Allow ChatGPT too"
+msgstr "Consenti anche ChatGPT"
+
+msgid "ChatGPT can connect by signing in, like Claude. It needs the box above. Switching it off disconnects the ChatGPT connections already made."
+msgstr "ChatGPT può collegarsi con l'accesso, come Claude. Serve la casella qui sopra. Spegnendola si staccano i collegamenti di ChatGPT già fatti."
+
+msgid "Off by default, so a site that turned sign-in on for Claude does not start accepting ChatGPT with an update. ChatGPT connects with the same rules: each person signs in and approves, and the AI gets their role and permissions. It needs the OAuth documents in /.well-known/ to reach WordPress (see the checks in Access)."
+msgstr "Spenta di serie, così un sito che ha acceso l'accesso per Claude non comincia ad accettare ChatGPT con un aggiornamento. ChatGPT si collega con le stesse regole: ogni persona accede e approva, e l'AI ottiene il suo ruolo e i suoi permessi. Servono i documenti OAuth in /.well-known/ che arrivano a WordPress (vedi i controlli in Accesso)."
+
+msgid "ChatGPT allowed to connect by signing in"
+msgstr "ChatGPT può collegarsi con l'accesso"
+
+msgid "ChatGPT no longer allowed to connect by signing in"
+msgstr "ChatGPT non può più collegarsi con l'accesso"
+
+msgid "ChatGPT is not allowed on this site yet."
+msgstr "ChatGPT non è ancora consentito su questo sito."
+
+msgid "An administrator turns on \"Allow ChatGPT too\" in Settings, then ChatGPT connects like Claude."
+msgstr "Un amministratore accende \"Consenti anche ChatGPT\" nelle Impostazioni, poi ChatGPT si collega come Claude."
+
+msgid "Open Settings"
+msgstr "Apri le Impostazioni"
+
+msgid "An AI tried to save the Elementor data of post %s cut short or with redacted keys: not saved"
+msgstr "Un'AI ha provato a salvare i dati Elementor del post %s tagliati o con chiavi oscurate: non salvati"

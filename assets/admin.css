@@ -1,0 +1,987 @@
+/* Synenia back end. Colours from the Synenia design system ("Indaco quieto"): primary #4a4fa8, primary-strong #3730a3, tint #eeeef7, ink #1b1d2a, muted #565a6b, border #e2e2e8. */
+.synenia-app { max-width: 1200px; color: #1b1d2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
+.synenia-app h2 { font-size: 14px; margin: 0 0 8px; }
+.synenia-app h3 { font-size: 13px; margin: 12px 0 6px; }
+.synenia-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 16px 0; padding: 12px 18px; border-radius: 12px; color: #fff; background: #4a4fa8; font-size: 13px; }
+.synenia-logo { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; }
+.synenia-logo img { display: block; height: 26px; width: auto; }
+.synenia-pill { background: rgba(255, 255, 255, .18); border-radius: 999px; padding: 2px 10px; }
+.synenia-bar .synenia-inline { margin-left: auto; }
+.synenia-bar-writing { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
+.synenia-bar-detail { font-weight: 400; opacity: .85; }
+.synenia-bar-feedback { margin-left: auto; color: #fff; opacity: .9; text-decoration: underline; text-underline-offset: 3px; }
+.synenia-bar-feedback:hover, .synenia-bar-feedback:focus { color: #fff; opacity: 1; }
+.synenia-bar-feedback + .synenia-bar-writing { margin-left: 0; }
+.synenia-bar .synenia-switch { background: rgba(255, 255, 255, .3); }
+.synenia-bar .synenia-switch.is-on { background: #2e7d4f; }
+.synenia-bar .synenia-switch:focus-visible { outline-color: #fff; }
+.synenia-card { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.synenia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.synenia-grid .synenia-card { margin: 0; }
+.synenia-muted { color: #565a6b; }
+.synenia-error { color: #b42318; }
+.synenia-inline { display: inline-block; margin: 4px 6px 4px 0; }
+.synenia-app .button.synenia-danger { color: #b42318; border-color: #f1c4bf; background: #fbeae8; }
+.synenia-notice { border-radius: 10px; padding: 2px 12px; margin-bottom: 12px; }
+.synenia-notice.is-ok { background: #e6f2ea; border: 1px solid #bfe0ca; }
+.synenia-notice.is-error { background: #fbeae8; border: 1px solid #f1c4bf; }
+.synenia-notice.is-info { background: #eeeef7; border: 1px solid #c9cae6; }
+.synenia-notice.is-info a { font-weight: 600; }
+.synenia-notice.is-warn { background: #fbf1da; border: 1px solid #e8c77a; }
+.synenia-notice.is-closable { position: relative; padding-right: 40px; }
+.synenia-notice.is-closable form { margin: 0; }
+.synenia-path { font-weight: 600; white-space: nowrap; }
+.synenia-path.is-pipeline { color: #1b1d2a; }
+.synenia-errcode { font-family: ui-monospace, monospace; font-size: 11px; color: #565a6b; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.synenia-log .synenia-ability { max-width: 340px; }
+.synenia-path.is-outside { color: #7a5200; }
+.synenia-path.is-outside .synenia-step-dot { background: #9a6700; }
+.synenia-path.is-transport, .synenia-path.is-event { color: #565a6b; }
+.synenia-path.is-transport .synenia-step-dot, .synenia-path.is-event .synenia-step-dot { background: #fff; box-shadow: 0 0 0 1px #8a8fa3; }
+.synenia-cell-path, .synenia-cell-module, .synenia-cell-date, .synenia-cell-user { white-space: nowrap; }
+.synenia-log .synenia-target { max-width: 320px; }
+.synenia-path .synenia-step-dot { margin-right: 6px; }
+.synenia-module { font-weight: 600; }
+.synenia-badge { display: inline-block; border-radius: 4px; padding: 0 6px; font-size: 11px; font-weight: 600; line-height: 18px; vertical-align: middle; }
+.synenia-badge-base, .synenia-badge-ok { background: #e6f2ea; color: #256b42; }
+.synenia-badge-pro { background: #eeeef7; color: #3730a3; }
+.synenia-badge-read { background: #eeeef7; color: #3730a3; }
+.synenia-badge-write { background: #fbf1da; color: #7a5200; }
+.synenia-badge-danger, .synenia-badge-error { background: #fbeae8; color: #b42318; }
+.synenia-badge-muted { background: #ededf0; color: #565a6b; }
+.synenia-settings { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
+.synenia-sidenav { display: flex; flex-direction: column; gap: 2px; background: #fff; border-radius: 12px; padding: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); position: sticky; top: 46px; }
+.synenia-sidenav-item { display: block; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: #1b1d2a; border-left: 3px solid transparent; }
+.synenia-sidenav-item:hover { background: #ededf0; color: #1b1d2a; }
+.synenia-sidenav-item:focus { box-shadow: 0 0 0 2px #c9cae6; outline: none; }
+.synenia-sidenav-item.is-on { background: #eeeef7; border-left-color: #4a4fa8; color: #3730a3; font-weight: 600; }
+.synenia-settings-body > .synenia-card:first-child { margin-top: 0; }
+@media (max-width: 782px) {
+	.synenia-settings { grid-template-columns: 1fr; }
+	.synenia-sidenav { position: static; flex-direction: row; flex-wrap: wrap; }
+	.synenia-sidenav-item { border-left: 0; }
+}
+.synenia-section { font-size: 11px; font-weight: 600; color: #565a6b; letter-spacing: .05em; text-transform: uppercase; margin: 6px 0; }
+.synenia-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+.synenia-dl dt { color: #565a6b; }
+.synenia-dl dd { margin: 0; }
+.synenia-table { width: 100%; border-collapse: collapse; }
+.synenia-table th { text-align: left; color: #565a6b; font-weight: 600; padding: 6px 10px; border-bottom: 1px solid #ededf0; }
+.synenia-via { display: block; font-size: 11px; color: #565a6b; margin-top: 2px; }
+.synenia-cell-origin { width: 28px; text-align: center; }
+.synenia-origin { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; cursor: help; }
+.synenia-origin-native { background: #ededf0; color: #565a6b; }
+.synenia-origin-native .dashicons { font-size: 16px; width: 16px; height: 16px; }
+.synenia-origin-synenia { background: #eeeef7; color: #3730a3; font-size: 13px; }
+.synenia-origin-synenia img { display: block; }
+.synenia-table td { padding: 7px 10px; border-bottom: 1px solid #ededf0; vertical-align: top; }
+.synenia-table tr.is-problem td { background: #fbeae8; }
+.synenia-diff table.diff { width: 100%; font-family: ui-monospace, monospace; font-size: 12px; }
+.synenia-trace { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 2px solid #e2e2e8; }
+.synenia-trace li { position: relative; padding: 4px 0 4px 10px; }
+.synenia-trace li::before { content: ""; position: absolute; left: -19px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #2e7d4f; }
+.synenia-trace li.is-write::before { background: #9a6700; }
+.synenia-trace li.is-error::before { background: #b42318; }
+.synenia-trace-name { display: inline-block; min-width: 70px; font-weight: 600; }
+.synenia-pre { background: #1b1d2a; color: #e2e2e8; border-radius: 8px; padding: 10px; overflow: auto; max-height: 400px; font-size: 12px; }
+.synenia-pre.is-wrap { white-space: pre-wrap; max-height: 600px; }
+/* Modules: cards with a switch top right. */
+.synenia-module { display: flex; flex-direction: column; gap: 6px; transition: opacity .15s; }
+.synenia-module.is-off { opacity: .65; }
+.synenia-module-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.synenia-module-head h2 { margin: 2px 0 0; }
+.synenia-module-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; border-top: 1px solid #ededf0; font-size: 12px; }
+.synenia-link { color: #4a4fa8; font-weight: 600; text-decoration: none; }
+.synenia-link:hover { color: #4a4fa8; }
+.synenia-switch-form { margin: 0; display: inline-block; }
+.synenia-switch { position: relative; width: 40px; height: 22px; padding: 0; border: 0; border-radius: 999px; background: #c9cad3; cursor: pointer; transition: background .15s; flex-shrink: 0; }
+.synenia-switch.is-on { background: #4a4fa8; }
+.synenia-switch-knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); transition: left .15s; }
+.synenia-switch.is-on .synenia-switch-knob { left: 21px; }
+.synenia-switch:focus-visible { outline: 2px solid #4a4fa8; outline-offset: 2px; }
+.synenia-switch:disabled { cursor: not-allowed; opacity: .5; }
+.synenia-cell-switch { width: 84px; text-align: right; white-space: nowrap; }
+.synenia-cell-switch .synenia-inline { margin: 0 10px 0 0; vertical-align: middle; }
+.synenia-interfaces-head { align-items: center; margin-bottom: 14px; padding: 0 10px 14px 0; border-bottom: 1px solid #e2e2e8; }
+.synenia-switch-label { display: inline-flex; align-items: center; gap: 10px; color: #565a6b; font-size: 12px; }
+.synenia-table td.synenia-cell-switch { padding-right: 10px; vertical-align: middle; }
+.synenia-table td { vertical-align: middle; }
+.synenia-table code { background: #ededf0; border-radius: 4px; padding: 1px 6px; font-size: 12px; }
+/* Journal: filters, log table, request details (inspired by request trackers). */
+.synenia-count { margin-left: auto; align-self: center; }
+.synenia-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.synenia-filters fieldset { border: 1px solid #e2e2e8; border-radius: 10px; padding: 6px 10px 8px; margin: 0; }
+.synenia-filters fieldset.is-grow { flex: 1; min-width: 180px; }
+.synenia-filters fieldset.is-grow input { width: 100%; }
+.synenia-filters legend { font-size: 11px; font-weight: 600; color: #565a6b; padding: 0 4px; text-transform: uppercase; letter-spacing: .04em; }
+.synenia-filter-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; padding-bottom: 4px; }
+.synenia-card.synenia-flush { padding: 0; overflow: hidden; }
+.synenia-log th { background: #f7f7f5; text-transform: uppercase; font-size: 11px; letter-spacing: .05em; padding: 12px 14px; }
+.synenia-log td { padding: 12px 14px; }
+.synenia-log tbody tr:hover td { background: #f7f7f5; }
+.synenia-ability { display: inline-block; font-family: ui-monospace, monospace; font-size: 12px; color: #4a4fa8; background: #eeeef7; border: 1px solid #c9cae6; border-radius: 6px; padding: 3px 8px; text-decoration: none; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+.synenia-status { display: inline-block; min-width: 76px; text-align: center; border-radius: 8px; padding: 5px 10px; font-weight: 600; font-size: 12px; border: 1px solid; }
+.synenia-status-ok { background: #e6f2ea; color: #256b42; border-color: #a9d6b9; }
+.synenia-status-error { background: #fbeae8; color: #b42318; border-color: #e8a39b; }
+.synenia-status-write { background: #fbf1da; color: #7a5200; border-color: #e8c77a; }
+.synenia-status-muted { background: #ededf0; color: #565a6b; border-color: #c9cad3; }
+.synenia-target { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #565a6b; }
+.synenia-eye { color: #565a6b; text-decoration: none; }
+.synenia-eye:hover { color: #4a4fa8; }
+.synenia-pages { padding: 10px 14px; }
+.synenia-detail { padding: 0; overflow: hidden; }
+.synenia-detail > *:not(.synenia-detail-head):not(.synenia-tiles):not(.synenia-detail-body) { margin-left: 18px; margin-right: 18px; }
+.synenia-detail-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 18px 6px; }
+.synenia-detail-head h2 { font-size: 18px; margin: 0 0 4px; }
+.synenia-detail-head .dashicons { font-size: 16px; width: 16px; height: 16px; vertical-align: -3px; }
+.synenia-close { font-size: 24px; line-height: 1; text-decoration: none; color: #1b1d2a; }
+.synenia-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 14px 18px; background: #f7f7f5; border-top: 1px solid #e2e2e8; border-bottom: 1px solid #e2e2e8; text-align: center; }
+.synenia-tile-label { font-size: 11px; font-weight: 600; color: #565a6b; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+.synenia-h { display: flex; align-items: center; gap: 6px; font-size: 14px; padding-bottom: 8px; margin-top: 20px; border-bottom: 2px solid #4a4fa8; }
+.synenia-h .dashicons { color: #4a4fa8; }
+.synenia-copyline { display: inline-flex; align-items: center; gap: 6px; }
+.synenia-copy .dashicons { font-size: 15px; width: 15px; height: 15px; vertical-align: -3px; }
+.synenia-copy.is-copied { background: #e6f2ea; border-color: #a9d6b9; }
+.synenia-json-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 6px; }
+.synenia-detail .synenia-pre { margin-bottom: 14px; }
+.synenia-detail > *:last-child { margin-bottom: 18px; }
+.synenia-stepper { display: flex; flex-wrap: wrap; list-style: none; padding: 12px 0 4px; margin: 0; }
+.synenia-stepper li { position: relative; display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 70px; font-size: 11px; color: #565a6b; }
+.synenia-stepper li::before { content: ""; position: absolute; top: 7px; left: -50%; width: 100%; height: 2px; background: #e2e2e8; z-index: 0; }
+.synenia-stepper li:first-child::before { display: none; }
+.synenia-stepper li.is-run .synenia-step-name { font-weight: 700; color: #1b1d2a; }
+.synenia-step-dot { position: relative; z-index: 1; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #2e7d4f; border: 2px solid #fff; box-shadow: 0 0 0 1px #c9cad3; vertical-align: middle; }
+.is-write .synenia-step-dot { background: #9a6700; }
+.is-error .synenia-step-dot { background: #b42318; }
+.synenia-step-name { margin-top: 4px; }
+.synenia-trace-table { margin-top: 10px; }
+.synenia-trace-table tr.is-error td { background: #fbeae8; }
+.synenia-trace-table tr.is-write td { background: #fbf1da; }
+.synenia-change { border: 1px solid #e2e2e8; border-radius: 10px; padding: 10px 12px; margin: 10px 18px; }
+.synenia-change h4 { margin: 0 0 6px; }
+.synenia-agent { display: inline-flex; align-items: center; gap: 4px; color: #3730a3; font-weight: 600; }
+.synenia-agent .dashicons { color: #4a4fa8; }
+/* Interfaces: step badges and their legend. */
+.synenia-cell-steps .synenia-badge { margin: 1px 0; }
+.synenia-legend { margin: 4px 0 12px; }
+.synenia-legend summary { cursor: pointer; color: #4a4fa8; font-weight: 600; }
+.synenia-legend .synenia-table td:first-child { white-space: nowrap; width: 1%; }
+.synenia-tier-pro { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 6px; background: #eeeef7; color: #3730a3; vertical-align: middle; cursor: help; }
+.synenia-tier-pro .dashicons { font-size: 14px; width: 14px; height: 14px; }
+.synenia-tier-pro.is-locked { background: #ededf0; color: #565a6b; }
+.synenia-cell-switch .synenia-switch-form { vertical-align: middle; }
+/* Steps that did not apply: empty dot, muted name. Same look in request details and in Interfaces. */
+.is-skip .synenia-step-dot { background: #fff; box-shadow: 0 0 0 1px #8a8fa3; border-color: #fff; }
+.synenia-stepper li.is-skip .synenia-step-name { color: #8a8fa3; }
+.synenia-trace-table tr.is-skip td { color: #8a8fa3; }
+.synenia-trace-table tr.is-skip strong { font-weight: 500; }
+.synenia-stepper-hint { margin: 6px 0 0; font-size: 12px; }
+.synenia-cell-steps { white-space: nowrap; }
+.synenia-kind { display: inline-block; margin-left: 14px; vertical-align: middle; }
+.synenia-stepper.is-mini { display: inline-flex; flex-wrap: nowrap; padding: 0; vertical-align: middle; }
+.synenia-stepper.is-mini li { flex: 0 0 58px; min-width: 58px; font-size: 10px; cursor: help; }
+.synenia-stepper.is-mini .synenia-step-dot { width: 12px; height: 12px; }
+.synenia-stepper.is-mini li::before { top: 6px; }
+.synenia-stepper.is-mini .synenia-step-name { margin-top: 2px; }
+.synenia-legend .synenia-table td { vertical-align: top; }
+/* Connection check and accesses. */
+.synenia-check td:first-child { white-space: nowrap; }
+.synenia-check tr.is-error td { background: #fbeae8; }
+.synenia-table select { min-width: 80px; }
+.synenia-grid > .synenia-card.is-wide { grid-column: 1 / -1; }
+
+/* Detail of a call: same words as the list, room between the sections. */
+.synenia-back { margin: 0 0 10px; }
+.synenia-back a { text-decoration: none; font-weight: 600; }
+.synenia-detail .synenia-detail-head { padding: 22px 24px 16px; align-items: center; }
+.synenia-detail .synenia-detail-head h2 { margin: 0 0 8px; padding: 0; line-height: 1.3; }
+.synenia-detail .synenia-detail-head h2 .synenia-ability { font-size: 16px; font-weight: 600; padding: 6px 12px; max-width: 100%; }
+.synenia-detail .synenia-detail-head p { margin: 0; }
+.synenia-detail .synenia-tiles { padding: 18px 24px; gap: 16px; align-items: start; }
+.synenia-detail .synenia-tile-value { font-size: 14px; }
+.synenia-detail .synenia-tile-value .synenia-via { margin-top: 4px; }
+.synenia-detail .synenia-tiles .synenia-errcode { max-width: none; white-space: normal; }
+.synenia-detail > .synenia-detail-body { margin: 0; padding: 4px 24px 28px; }
+.synenia-errbox { margin: 20px 0 0; padding: 12px 16px; }
+.synenia-errbox p { margin: 0 0 4px; }
+.synenia-errbox strong { font-family: ui-monospace, monospace; color: #b42318; }
+.synenia-reason { margin: 20px 0 0; }
+.synenia-section { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 34px 0 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e2e8; }
+.synenia-section h3 { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; font-size: 15px; font-weight: 700; color: #1b1d2a; }
+.synenia-section h3 .dashicons { color: #4a4fa8; }
+.synenia-detail .synenia-pre { margin: 0; padding: 14px 16px; line-height: 1.6; }
+.synenia-detail .synenia-dl { gap: 10px 24px; align-items: center; margin: 0; }
+.synenia-detail .synenia-dl dt { font-weight: 600; }
+.synenia-detail .synenia-stepper { padding: 8px 0 10px; }
+.synenia-detail .synenia-stepper-hint { margin: 6px 0 14px; }
+.synenia-detail .synenia-trace-table { margin: 0; width: 100%; }
+.synenia-detail .synenia-trace-table th, .synenia-detail .synenia-trace-table td { padding: 9px 12px; }
+.synenia-detail .synenia-trace-table .synenia-step-dot { margin-right: 6px; }
+.synenia-detail .synenia-change { margin: 0 0 12px; padding: 14px 16px; }
+button.synenia-copy { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid #c9cad3; border-radius: 6px; padding: 4px 10px; font-size: 12px; line-height: 1.4; color: #3d4050; cursor: pointer; }
+button.synenia-copy:hover { border-color: #4a4fa8; color: #4a4fa8; }
+button.synenia-copy.is-icon { padding: 3px 5px; }
+
+/* Site without a key: banner and locked Pro cards. */
+.synenia-base-banner { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; background: #eeeef7; border: 1px solid #dcdcef; color: #2b2780; }
+.synenia-base-banner p { margin: 0; flex: 1; }
+.synenia-base-banner .dashicons { color: #3730a3; }
+.synenia-card.is-locked { background: #f7f7f5; }
+.synenia-card.is-locked > *:not(h2) { opacity: .7; }
+
+/* Settings › License. */
+.synenia-license { padding: 0; overflow: hidden; }
+.synenia-license-head { display: flex; align-items: center; gap: 16px; padding: 22px 24px; background: #eeeef7; border-bottom: 1px solid #e2e2e8; }
+.synenia-license.is-base .synenia-license-head { background: #f7f7f5; }
+.synenia-license.is-problem .synenia-license-head { background: #fbf1da; }
+.synenia-license-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 52px; height: 52px; border-radius: 14px; background: #4a4fa8; color: #fff; }
+.synenia-license.is-base .synenia-license-icon { background: #c9cad3; }
+.synenia-license.is-problem .synenia-license-icon { background: #9a6700; }
+.synenia-license-icon .dashicons { font-size: 28px; width: 28px; height: 28px; }
+.synenia-license-name { flex: 1; }
+.synenia-license-name h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.2; }
+.synenia-license-name p { margin: 0; color: #565a6b; }
+.synenia-license-head .synenia-badge { font-size: 12px; padding: 5px 12px; }
+.synenia-license .synenia-tiles { border-top: 0; padding: 18px 24px; }
+.synenia-license .synenia-tile-value { font-size: 14px; font-weight: 600; }
+.synenia-license .synenia-via.is-soon { color: #7a5200; font-weight: 600; }
+.synenia-license-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; }
+.synenia-license-level { padding: 22px 24px; }
+.synenia-license-level + .synenia-license-level { border-left: 1px solid #e2e2e8; }
+.synenia-license-level h3 { margin: 0 0 12px; font-size: 14px; }
+.synenia-license-level h3 .synenia-muted { font-weight: 400; font-size: 12px; margin-left: 6px; }
+.synenia-license-level ul { margin: 0; padding: 0; list-style: none; }
+.synenia-license-level li { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 9px; line-height: 1.4; }
+.synenia-license-level li .dashicons { flex: 0 0 18px; font-size: 18px; width: 18px; height: 18px; color: #2e7d4f; }
+.synenia-license-level.is-locked li { color: #565a6b; }
+.synenia-license-level.is-locked li .dashicons { color: #8a8fa3; }
+.synenia-license-form { padding: 20px 24px 22px; background: #f7f7f5; border-top: 1px solid #e2e2e8; }
+.synenia-license-form h3 { margin: 0 0 10px; font-size: 13px; }
+.synenia-license-form p { margin: 0; }
+.synenia-license-connect { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 18px; padding: 0 0 18px; border-bottom: 1px solid #e2e2e8; }
+.synenia-license-connect h3 { margin: 0 0 4px; }
+@media (max-width: 600px) { .synenia-license-connect { flex-direction: column; align-items: flex-start; } }
+.synenia-license-field { display: flex; gap: 8px; }
+.synenia-license-field input { flex: 1; min-height: 36px; }
+.synenia-license-field .button { min-height: 36px; padding: 0 18px; }
+.synenia-license-form .synenia-inline { display: block; margin-top: 10px; }
+.synenia-channel { margin-top: 20px; }
+.synenia-channel-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 12px 24px 0; }
+.synenia-channel-line .dashicons-yes-alt { color: #2e7d4f; }
+.synenia-channel-line .dashicons-warning { color: #9a6700; }
+.synenia-channel-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.synenia-channel-form input { flex: 1; min-width: 240px; min-height: 36px; }
+.synenia-danger-link { color: #b42318 !important; text-decoration: none; font-size: 12px; }
+.synenia-danger-link:hover { text-decoration: underline; }
+
+/* Access. */
+.synenia-badge-warn { background: #fbf1da; color: #7a5200; }
+.synenia-access-user { font-weight: 600; text-decoration: none; }
+.synenia-access-row { margin: 2px 0; }
+.synenia-access-row .synenia-inline { display: inline; margin-left: 6px; }
+.synenia-access-new select { min-height: 30px; vertical-align: middle; }
+.synenia-map td { vertical-align: middle; }
+.synenia-map-group th { text-align: left; padding: 16px 10px 6px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #565a6b; border-bottom: 1px solid #e2e2e8; }
+.synenia-map-levels { text-align: right; white-space: nowrap; }
+.synenia-map-level { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 4px 12px; border: 1px solid #e2e2e8; border-radius: 999px; background: #fff; color: #565a6b; cursor: pointer; }
+.synenia-map-level input { margin: 0; }
+.synenia-map-level.is-full:has(input:checked) { background: #e6f2ea; border-color: #a9d6b9; color: #256b42; font-weight: 600; }
+.synenia-map-level.is-read:has(input:checked) { background: #eeeef7; border-color: #c9cae6; color: #3730a3; font-weight: 600; }
+.synenia-map-level.is-off:has(input:checked) { background: #ededf0; border-color: #c9cad3; color: #3d4050; font-weight: 600; }
+.synenia-map tr.is-out td { opacity: .55; }
+
+/* Cards with an icon head, command of a new access, Connection page. */
+.synenia-app .synenia-card { padding: 20px 22px; }
+.synenia-app .synenia-card h2 { margin: 0 0 4px; font-size: 15px; line-height: 1.3; }
+.synenia-app .synenia-card.synenia-license, .synenia-app .synenia-card.synenia-flush, .synenia-app .synenia-card.synenia-detail { padding: 0; }
+.synenia-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.synenia-card-head > div { flex: 1; min-width: 0; }
+.synenia-card-head p { margin: 0; }
+.synenia-card-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 40px; height: 40px; border-radius: 11px; background: #eeeef7; color: #4a4fa8; }
+.synenia-card-icon .dashicons { font-size: 22px; width: 22px; height: 22px; }
+.synenia-card-icon.is-ok { background: #e6f2ea; color: #256b42; }
+.synenia-command { position: relative; background: #1b1d2a; border-radius: 10px; padding: 16px 96px 16px 18px; }
+.synenia-command pre { margin: 0; white-space: pre-wrap; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.6; color: #e2e2e8; background: none; }
+.synenia-command button.synenia-copy { position: absolute; top: 12px; right: 12px; background: #1b1d2a; border-color: #3d4050; color: #e2e2e8; }
+.synenia-command button.synenia-copy:hover { border-color: #8a8fd0; color: #fff; }
+.synenia-command button.synenia-copy.is-copied { background: #256b42; border-color: #2e7d4f; color: #fff; }
+.synenia-steps { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: synenia-step; color: #3d4050; }
+.synenia-steps li { counter-increment: synenia-step; display: flex; align-items: center; gap: 8px; margin: 0; }
+.synenia-steps li::before { content: counter(synenia-step); display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #eeeef7; color: #4a4fa8; font-weight: 700; font-size: 12px; }
+.synenia-app code { background: #ededf0; border-radius: 5px; padding: 2px 7px; font-size: 12px; }
+.synenia-access-new { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.synenia-access-new select, .synenia-access-new input[type="text"] { min-height: 36px; margin: 0; }
+.synenia-access-new input[type="text"] { flex: 1; min-width: 240px; }
+.synenia-access-new .button { min-height: 36px; padding: 0 18px; }
+.synenia-access td { padding-top: 12px; padding-bottom: 12px; }
+.synenia-endpoint { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #f7f7f5; border: 1px solid #e2e2e8; border-radius: 10px; }
+.synenia-endpoint code { flex: 1; background: none; padding: 0; font-size: 13px; color: #1b1d2a; word-break: break-all; }
+.synenia-check-title { margin: 22px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #565a6b; }
+.synenia-checklist { margin: 0; padding: 0; list-style: none; }
+.synenia-checklist li { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 10px 0; border-top: 1px solid #ededf0; }
+.synenia-checklist li > .dashicons { flex: 0 0 20px; color: #2e7d4f; }
+.synenia-checklist li.is-error > .dashicons { color: #b42318; }
+.synenia-checklist li.is-skip > .dashicons { color: #8a8fa3; }
+.synenia-check-text { flex: 1; }
+.synenia-check-text strong { font-weight: 500; }
+.synenia-check-text span { display: block; margin-top: 2px; color: #565a6b; font-size: 12px; }
+.synenia-checklist li.is-error .synenia-check-text span { color: #9a2016; }
+.synenia-connect .synenia-card h3 { font-size: 12px; margin: 14px 0 6px; }
+.synenia-connect .synenia-card ul:not(.synenia-checklist) { margin: 0; }
+.synenia-card-icon.is-warn { background: #fbf1da; color: #7a5200; }
+.synenia-connect { margin-top: 0; grid-template-columns: 2fr 1fr; }
+@media (max-width: 1100px) { .synenia-connect { grid-template-columns: 1fr; } }
+
+/* Filters that show and hide (MCP Activity, Log): closed until a filter is set. */
+.synenia-filter-box { margin-bottom: 14px; }
+.synenia-filter-box > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; background: #fff; border: 1px solid #e2e2e8; border-radius: 999px; padding: 4px 14px; font-weight: 600; color: #1b1d2a; user-select: none; }
+.synenia-filter-box > summary::-webkit-details-marker { display: none; }
+.synenia-filter-box > summary::before { content: "\25B8"; color: #565a6b; }
+.synenia-filter-box[open] > summary::before { content: "\25BE"; }
+.synenia-filter-box[open] > summary { margin-bottom: 10px; }
+.synenia-filter-box > .synenia-filters { margin-bottom: 0; }
+
+/* Settings: one option per row, the long explanation on request. */
+.synenia-option { border: 1px solid #e2e2e8; border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; }
+.synenia-option > label { display: flex; align-items: flex-start; gap: 10px; }
+.synenia-option > label > input { margin-top: 3px; }
+.synenia-option > label > span { display: flex; flex-direction: column; gap: 2px; }
+.synenia-more { margin: 6px 0 0 26px; }
+.synenia-card > .synenia-more, .synenia-notice > .synenia-more { margin-left: 0; margin-bottom: 10px; }
+.synenia-more > summary { cursor: pointer; color: #4a4fa8; font-size: 12px; }
+.synenia-more > p { margin: 6px 0 0; }
+.synenia-card h2 .synenia-badge { margin-left: 6px; }
+
+/* Help: a question mark with the explanation on hover or focus. */
+.synenia-help { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: #e2e2e8; color: #565a6b; font-size: 11px; font-weight: 700; line-height: 1; cursor: help; vertical-align: middle; user-select: none; }
+.synenia-help:hover, .synenia-help:focus { background: #4a4fa8; color: #fff; outline: none; }
+.synenia-help-text { display: none; position: absolute; top: 22px; left: -8px; z-index: 50; width: 320px; max-width: 80vw; padding: 10px 12px; border-radius: 8px; background: #1b1d2a; color: #f7f7f5; font-size: 12px; font-weight: 400; line-height: 1.5; text-align: left; text-transform: none; letter-spacing: 0; white-space: normal; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); cursor: default; }
+.synenia-help:hover .synenia-help-text, .synenia-help:focus .synenia-help-text, .synenia-help:focus-within .synenia-help-text { display: block; }
+.synenia-option { position: relative; }
+.synenia-option > .synenia-help { position: absolute; top: 12px; right: 12px; }
+.synenia-option > .synenia-help .synenia-help-text { left: auto; right: -8px; }
+
+/* Procedures: the form under the cards. */
+.synenia-grid + .synenia-card { margin-top: 14px; }
+.synenia-group-title { font-size: 15px !important; margin: 22px 0 10px !important; }
+.synenia-add-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 14px; }
+.synenia-add-row .synenia-inline { margin: 0; }
+.synenia-add-box[open] { flex: 1 0 100%; order: 2; }
+.synenia-add-box > summary { list-style: none; cursor: pointer; user-select: none; }
+.synenia-add-box > summary::-webkit-details-marker { display: none; }
+.synenia-add-box[open] > summary { display: none; }
+.synenia-add-box > .synenia-card { margin-top: 0; }
+.synenia-stats { display: flex; flex-wrap: wrap; gap: 12px 36px; align-items: flex-start; }
+.synenia-stats > div { display: flex; flex-direction: column; gap: 4px; }
+.synenia-stats strong { font-size: 18px; }
+.synenia-stats code { background: #ededf0; border-radius: 4px; padding: 2px 6px; font-size: 12px; }
+.synenia-stats-wide { margin-left: auto; }
+.synenia-hook { display: inline-block; margin: 1px 6px 1px 0; white-space: nowrap; }
+.synenia-editor-head { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.synenia-editor-head h3 { margin: 0 auto 0 0; }
+.synenia-editor-box { margin: 8px 0 18px; border: 1px solid #c9cad3; border-radius: 8px; overflow: hidden; }
+.synenia-editor { display: block; width: 100%; margin: 0; padding: 10px 12px; border: 0; border-radius: 0; box-shadow: none; background: #f7f7f5; color: #1b1d2a; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; resize: vertical; }
+.synenia-editor-box .CodeMirror { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 19px; }
+.synenia-editor-box .CodeMirror-gutters { background: #ededf0; border-right: 1px solid #e2e2e8; }
+.synenia-editor-box .synenia-editor-bad { background: #fbeae8; }
+@media (max-width: 782px) { .synenia-stats-wide { margin-left: 0; } }
+.synenia-nowrap { white-space: nowrap; }
+
+/* Snippets: one card per file, what it does first. */
+.synenia-snippets-list { display: grid; gap: 12px; }
+.synenia-snippets-list .synenia-card { margin: 0; }
+.synenia-snippets-item { display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; border-left: 4px solid #c9cad3; }
+.synenia-snippets-item.is-on { border-left-color: #4a4fa8; }
+.synenia-snippets-item.is-test { border-left-color: #9a6700; }
+.synenia-snippets-item.is-crashed { border-left-color: #b42318; background: #fdf6f5; }
+.synenia-snippets-item.is-off .synenia-snippets-title, .synenia-snippets-item.is-off .synenia-snippets-title a { color: #565a6b; }
+.synenia-snippets-main { min-width: 0; flex: 1; }
+.synenia-snippets-state { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #565a6b; }
+.is-on > .synenia-snippets-main > .synenia-snippets-state { color: #3730a3; }
+.is-test > .synenia-snippets-main > .synenia-snippets-state { color: #7a5200; }
+.is-crashed > .synenia-snippets-main > .synenia-snippets-state { color: #b42318; }
+.synenia-app .synenia-snippets-title { margin: 4px 0 6px; font-size: 17px; line-height: 1.35; font-weight: 600; color: #1b1d2a; }
+.synenia-snippets-title a { color: inherit; text-decoration: none; }
+.synenia-snippets-title a:hover { color: #4a4fa8; }
+.synenia-snippets-title.is-missing, .synenia-snippets-title.is-missing a { color: #8a8fa3; font-style: italic; font-weight: 500; }
+.synenia-snippets-details { margin: 0 0 10px; max-width: 78ch; color: #3d4050; font-size: 13.5px; line-height: 1.55; }
+.synenia-snippets-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin: 0; color: #565a6b; font-size: 12px; }
+.synenia-snippets-meta code { background: #ededf0; border-radius: 4px; padding: 2px 6px; font-size: 12px; color: #3d4050; }
+.synenia-snippets-hooks { margin: 8px 0 0; font-size: 12px; }
+.synenia-snippets-hooks .synenia-hook { background: #f7f7f5; border: 1px solid #e2e2e8; border-radius: 999px; padding: 1px 9px; }
+.synenia-snippets-hooks .synenia-hook code { background: none; padding: 0; font-size: 11.5px; }
+.synenia-snippets-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; white-space: nowrap; }
+.synenia-snippets-controls { display: flex; align-items: center; gap: 12px; }
+.synenia-snippets-controls .synenia-inline { margin: 0; }
+.synenia-snippets-actions .synenia-link { font-size: 12px; }
+.synenia-snippets-one { margin-bottom: 14px; }
+@media (max-width: 782px) {
+	.synenia-snippets-item { flex-direction: column; }
+	.synenia-snippets-actions { flex-direction: row; align-items: center; }
+}
+
+/* Parts that fold. */
+.synenia-fold > summary { display: flex; align-items: center; gap: 14px; cursor: pointer; list-style: none; }
+.synenia-fold > summary::-webkit-details-marker { display: none; }
+.synenia-fold > summary::after { content: "\f347"; font-family: dashicons; font-size: 20px; color: #8a8fa3; margin-left: auto; transition: transform .15s; }
+.synenia-fold[open] > summary::after { transform: rotate(180deg); }
+.synenia-fold[open] > summary { margin-bottom: 14px; }
+.synenia-fold > summary:focus-visible { outline: 2px solid #4a4fa8; outline-offset: 4px; border-radius: 8px; }
+.synenia-fold-title { font-size: 1.3em; font-weight: 600; color: #1d2327; }
+.synenia-fold h3 { font-size: 12px; margin: 14px 0 6px; }
+.synenia-fold ul:not(.synenia-checklist) { margin: 0; }
+.synenia-addresses { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.synenia-addresses > div > .synenia-muted { display: block; margin-bottom: 6px; font-size: 12px; }
+.synenia-addresses .synenia-endpoint-note { margin: 6px 0 0; font-size: 12px; }
+@media (max-width: 960px) {
+}
+}
+
+/* MCP Activity: by time or by task */
+.synenia-seg { display: inline-flex; margin: 0 0 12px; padding: 3px; border-radius: 9px; background: #e2e2e8; }
+.synenia-seg a { padding: 5px 14px; border-radius: 7px; color: #565a6b; font-weight: 600; text-decoration: none; }
+.synenia-seg a.is-on { background: #fff; color: #1b1d2a; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.synenia-seg a:focus { box-shadow: 0 0 0 2px #4a4fa8; outline: none; }
+.synenia-block-note { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: #eeeef7; color: #3730a3; }
+.synenia-blocks { display: grid; gap: 10px; }
+.synenia-app .synenia-blocks .synenia-block { margin: 0; padding: 0; border-left: 4px solid #c9cad3; overflow: hidden; }
+.synenia-block.has-changes { border-left-color: #4a4fa8; }
+.synenia-block.has-problems { border-left-color: #b42318; }
+.synenia-block > summary { display: flex; align-items: center; gap: 16px; padding: 14px 18px; list-style: none; cursor: pointer; }
+.synenia-block > summary::-webkit-details-marker { display: none; }
+.synenia-block-when { flex: 0 0 104px; white-space: nowrap; }
+.synenia-block-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.synenia-block-title { font-weight: 600; color: #1b1d2a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.synenia-block-title.is-derived { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 500; color: #3d4050; }
+.synenia-block.is-reading .synenia-block-title { color: #565a6b; font-family: inherit; font-size: inherit; }
+.synenia-block-who { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.synenia-block-counts { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 12px; }
+.synenia-block[open] > summary { border-bottom: 1px solid #e2e2e8; }
+.synenia-block[open] > summary .synenia-fold-arrow { transform: rotate(180deg); }
+.synenia-block-rows td { padding-top: 7px; padding-bottom: 7px; }
+.synenia-block-rows td:first-child { padding-left: 18px; width: 80px; }
+.synenia-block-foot { margin: 0; padding: 10px 18px; background: #f7f7f5; }
+@media (max-width: 782px) {
+	.synenia-block > summary { flex-wrap: wrap; gap: 6px 12px; }
+	.synenia-block-main { flex-basis: 100%; order: 3; }
+}
+
+/* Access: numbered steps (the two ways to connect, the key just created) */
+.synenia-steps { list-style: none; margin: 0; padding: 14px 16px 16px; display: grid; gap: 14px; counter-reset: synenia-step; }
+.synenia-steps > li { counter-increment: synenia-step; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; margin: 0; align-items: start; }
+.synenia-steps > li::before { content: counter(synenia-step); width: 26px; height: 26px; border-radius: 50%; background: #eeeef7; color: #4a4fa8; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.synenia-steps > li > div { display: grid; gap: 6px; min-width: 0; justify-items: start; }
+.synenia-steps > li > div > .synenia-access-new, .synenia-steps > li > div > .synenia-endpoint { justify-self: stretch; }
+.synenia-steps .synenia-muted { font-size: 12.5px; }
+
+/* Routines */
+.synenia-page-lead { max-width: 760px; margin: 0 0 6px; color: #565a6b; font-size: 14px; }
+.synenia-routine-when { margin: 20px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #565a6b; }
+.synenia-app .synenia-routines { padding: 0; overflow: hidden; }
+.synenia-routine { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 90px; gap: 14px; align-items: center; padding: 14px 18px; border-top: 1px solid #ededf0; text-decoration: none; color: #1b1d2a; }
+.synenia-routine:first-child { border-top: 0; }
+.synenia-routine:hover { background: #f7f7f5; }
+.synenia-routine:focus { box-shadow: inset 0 0 0 2px #4a4fa8; outline: none; }
+.synenia-routine-icon { width: 40px; height: 40px; border-radius: 10px; background: #eeeef7; color: #4a4fa8; display: grid; place-items: center; flex: 0 0 auto; }
+.synenia-routine-icon .dashicons { font-size: 20px; width: 20px; height: 20px; }
+.synenia-routine-text { display: grid; gap: 1px; min-width: 0; }
+.synenia-routine-text strong { font-size: 14.5px; }
+.synenia-routine-text .synenia-muted { font-size: 13px; }
+.synenia-routine-used { font-size: 13px; text-align: right; white-space: nowrap; }
+.synenia-chips { display: inline-flex; flex-wrap: wrap; gap: 5px; vertical-align: middle; margin-left: 8px; }
+.synenia-chip { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.5; color: #4a4fa8; background: #eeeef7; padding: 1px 9px; border-radius: 99px; text-decoration: none; white-space: nowrap; }
+.synenia-chip.is-cond { background: #fff; box-shadow: inset 0 0 0 1px #c9cae6; }
+a.synenia-chip:hover { background: #dcdcef; color: #3730a3; }
+a.synenia-chip:focus { box-shadow: 0 0 0 2px #4a4fa8; outline: none; }
+.synenia-chips-none { margin-left: 8px; font-size: 12.5px; }
+.synenia-chips-legend .synenia-chip { vertical-align: middle; }
+@media (max-width: 782px) {
+	.synenia-routine { grid-template-columns: 40px minmax(0, 1fr); }
+	.synenia-routine .synenia-badge, .synenia-routine-used { grid-column: 2; justify-self: start; text-align: left; }
+}
+
+/* Modules: the table of the tools of a module */
+.synenia-tools-lead { margin: 0 0 14px; padding: 10px 14px; border-radius: 8px; background: #f7f7f5; color: #565a6b; }
+.synenia-tools-lead .synenia-chip { vertical-align: baseline; }
+.synenia-table.synenia-tools thead th { padding: 8px 12px 8px 0; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #565a6b; text-align: left; white-space: nowrap; border-bottom: 2px solid #e2e2e8; }
+.synenia-table.synenia-tools thead th.synenia-cell-switch, .synenia-table.synenia-tools td.synenia-cell-switch { text-align: right; padding-right: 10px; width: 140px; }
+.synenia-table.synenia-tools td { padding: 12px 12px 12px 0; vertical-align: middle; }
+.synenia-tool { display: flex; align-items: center; gap: 12px; }
+.synenia-tool > span:last-child { display: grid; gap: 2px; min-width: 0; }
+.synenia-tool code { justify-self: start; font-size: 12px; }
+.synenia-cell-kind { width: 96px; white-space: nowrap; }
+.synenia-cell-kind .synenia-kind { margin-left: 0; }
+.synenia-cell-routines .synenia-chips { margin-left: 0; }
+.synenia-chips-none { margin-left: 0; color: #8a8fa3; font-size: 12.5px; }
+.synenia-cell-level { width: 110px; white-space: nowrap; }
+.synenia-level { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 600; color: #565a6b; }
+.synenia-level.is-pro { color: #3730a3; }
+.synenia-level.is-locked { color: #565a6b; }
+.synenia-level .dashicons { font-size: 15px; width: 15px; height: 15px; }
+@media (max-width: 960px) {
+	.synenia-table.synenia-tools thead { display: none; }
+	.synenia-table.synenia-tools tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 0; border-top: 1px solid #ededf0; }
+	.synenia-table.synenia-tools td { padding: 0; border: 0; width: auto; }
+	.synenia-table.synenia-tools td:first-child, .synenia-table.synenia-tools td.synenia-cell-routines { grid-column: 1 / -1; }
+}
+
+/* MCP Activity blocks: what the AI stated, chapters, kinds of problems */
+.synenia-block-said { font-size: 13px; color: #1b1d2a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.synenia-block.has-direct { border-left-color: #9a6700; }
+.synenia-block-note-in { margin: 0; padding: 12px 18px; background: #f7f7f5; border-bottom: 1px solid #e2e2e8; color: #565a6b; }
+.synenia-block-chapter td { padding: 8px 18px; background: #eeeef7; color: #3730a3; font-size: 13px; }
+.synenia-block-counts > span[title] { cursor: help; }
+
+/* Access (from 0.50): the two ways to connect, Connected, the key just created. */
+.synenia-page-head { margin: 4px 0 18px; }
+.synenia-page-title { margin: 0 0 4px; font-size: 26px; line-height: 1.25; font-weight: 600; color: #1b1d2a; }
+.synenia-page-head .synenia-page-lead { margin: 0; font-size: 14.5px; }
+.synenia-card-lead { margin: 2px 0 18px; }
+.synenia-badge-way { background: #eeeef7; color: #3730a3; }
+.synenia-badge-key { background: #ededf0; color: #3c434a; }
+.synenia-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.synenia-way { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 18px 20px; background: #fff; border: 1.5px solid #dcdcde; border-radius: 12px; }
+.synenia-way { transition: border-color .12s, box-shadow .12s; }
+.synenia-way:hover, .synenia-way:focus-within, .synenia-way.is-open { border-color: #4a4fa8; box-shadow: 0 0 0 1px #4a4fa8, 0 0 0 5px #eeeef7; }
+.synenia-way-steps { display: none; flex-direction: column; gap: 14px; }
+.synenia-way.is-open .synenia-way-steps { display: flex; }
+.synenia-way-cancel { margin: 0; }
+.synenia-way .synenia-access-new { min-width: 0; }
+.synenia-way .synenia-access-new input[type="text"] { min-width: 0; width: auto; flex: 1 1 180px; }
+.synenia-way .synenia-access-new select { max-width: 100%; }
+.synenia-way-cancel a { text-decoration: none; font-weight: 600; }
+.synenia-way-head { display: flex; gap: 14px; align-items: flex-start; }
+.synenia-way-head p { margin: 4px 0 0; }
+.synenia-way-body { flex: 1; min-width: 0; }
+.synenia-way-action { margin: 14px 0 0; }
+.synenia-way.is-open .synenia-way-action { display: none; }
+.synenia-way .synenia-way-off { margin-top: 14px; }
+.synenia-way-head h3 { margin: 0; font-size: 16px; line-height: 1.35; }
+.synenia-way-tech { color: #565a6b; font-weight: 400; }
+.synenia-way-head .synenia-badge { vertical-align: middle; margin-left: 4px; }
+.synenia-way-icon { flex: 0 0 44px; height: 44px; border-radius: 10px; background: #eeeef7; color: #3730a3; display: grid; place-items: center; }
+.synenia-way .synenia-steps { padding: 0; }
+.synenia-way-off { display: flex; gap: 14px; align-items: center; padding: 14px 16px; background: #fbf1e3; border: 1px solid #f0d9b5; border-radius: 10px; }
+.synenia-way-off p { margin: 0; }
+.synenia-way-off > div { flex: 1; min-width: 0; }
+.synenia-way-off form { margin: 0; }
+.synenia-person strong, .synenia-person span { display: block; }
+.synenia-person span { font-size: 12px; }
+.synenia-access td { vertical-align: middle; }
+.synenia-access tr.is-new td { background: #eeeef7; }
+.synenia-row-actions { text-align: right; white-space: nowrap; }
+.synenia-row-actions form { display: inline; }
+.synenia-connected-foot { margin: 14px 0 0; font-size: 13px; }
+.synenia-newkey { border: 2px solid #4a4fa8; }
+.synenia-newkey-warn { display: flex; gap: 8px; align-items: center; margin: 0 0 4px; padding: 10px 14px; border-radius: 8px; background: #fbeae8; color: #7a1c12; font-weight: 600; }
+.synenia-tabs { display: flex; flex-wrap: wrap; margin-top: 12px; }
+.synenia-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.synenia-tabs > label { padding: 10px 16px; font-weight: 600; color: #565a6b; border-bottom: 2px solid transparent; cursor: pointer; }
+.synenia-tabs > input:checked + label { color: #3730a3; border-bottom-color: #4a4fa8; }
+.synenia-tabs > input:focus-visible + label { outline: 2px solid #4a4fa8; outline-offset: -2px; border-radius: 6px; }
+.synenia-tab-pane { display: none; flex: 0 0 100%; padding-top: 16px; border-top: 1px solid #dcdcde; margin-top: -1px; }
+#synenia-tab-code:checked ~ .synenia-tab-code, #synenia-tab-other:checked ~ .synenia-tab-other { display: block; }
+.synenia-newkey .synenia-steps > li > div > .synenia-command { justify-self: stretch; }
+.synenia-newkey-fields { grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; align-items: center; margin: 0 0 12px; }
+.synenia-newkey-fields dd .synenia-endpoint { padding: 8px 8px 8px 14px; }
+.synenia-newkey-done { margin: 20px 0 0; }
+@media (max-width: 960px) {
+	.synenia-ways { grid-template-columns: 1fr; }
+	.synenia-way-off { flex-direction: column; align-items: flex-start; }
+}
+
+/* Access (from 0.52, two columns from 0.54): the work on the left, how the site stands on the right. */
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.synenia-access-page) { scroll-behavior: smooth; }
+}
+.synenia-access-page [id] { scroll-margin-top: 46px; }
+.synenia-acc-status-mark { flex: 0 0 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #ededf0; color: #565a6b; font-weight: 600; font-size: 13px; line-height: 1; }
+.synenia-acc-status-text { display: grid; gap: 1px; min-width: 0; }
+.synenia-acc-status-text strong { font-size: 14px; line-height: 1.35; }
+.synenia-acc-status-text span { font-size: 13px; color: #565a6b; overflow-wrap: anywhere; }
+.synenia-acc-status-go { margin-left: auto; flex: none; color: #3730a3; font-weight: 600; font-size: 13px; white-space: nowrap; }
+.synenia-app .synenia-acc-section { padding: 24px 28px; margin-bottom: 20px; }
+.synenia-acc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.synenia-acc-head h2 { margin: 0 0 4px; font-size: 18px; }
+.synenia-acc-head p { margin: 0; }
+.synenia-acc-head form { flex: none; }
+.synenia-acc-link { flex: none; font-weight: 600; color: #3730a3; text-decoration: none; white-space: nowrap; }
+.synenia-acc-link:hover { text-decoration: underline; }
+.synenia-checks-box { min-width: 0; padding: 20px; border: 1px solid #dcdcde; border-radius: 10px; }
+.synenia-checks-box h3 { margin: 0 0 2px; font-size: 15px; }
+.synenia-checks-sum { margin: 0 0 12px; font-size: 13px; }
+.synenia-checks-alert { margin: 0 0 12px; padding: 10px 14px; border-radius: 8px; background: #fbeae8; color: #7a1c12; font-weight: 600; }
+.synenia-checks-list { margin: 0; padding: 0; list-style: none; }
+.synenia-checks-list > li { margin: 0; border-bottom: 1px solid #f0f0f1; }
+.synenia-checks-list > li:last-child { border-bottom: 0; }
+.synenia-checks-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.synenia-checks-list summary { cursor: pointer; list-style: none; }
+.synenia-checks-list summary::-webkit-details-marker { display: none; }
+.synenia-checks-list summary::after { content: "\f347"; font-family: dashicons; font-size: 16px; color: #8a8fa3; transition: transform .15s; }
+.synenia-checks-list details[open] > summary::after { transform: rotate(180deg); }
+.synenia-checks-list summary:focus-visible { outline: 2px solid #4a4fa8; outline-offset: 2px; border-radius: 6px; }
+.synenia-checks-label { flex: 1; min-width: 0; }
+.synenia-checks-list li.is-error .synenia-checks-label { font-weight: 600; }
+.synenia-checks-mark { flex: 0 0 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: #2e7d4f; color: #fff; font-size: 11px; font-weight: 600; line-height: 1; }
+li.is-error .synenia-checks-mark, .synenia-verdict.is-error .synenia-checks-mark { background: #9a2016; }
+li.is-skip .synenia-checks-mark { background: #8a8fa3; }
+li.is-warn .synenia-checks-mark, .synenia-verdict.is-warn .synenia-checks-mark { background: #8a5300; }
+li.is-warn .synenia-checks-detail { margin-top: -4px; }
+.synenia-checks-detail { margin: 0 0 12px 28px; font-size: 13px; color: #565a6b; overflow-wrap: anywhere; }
+li.is-error .synenia-checks-detail { color: #9a2016; }
+.synenia-checks-found { margin: -4px 0 10px 28px; padding: 0; list-style: none; font-size: 13px; }
+.synenia-checks-found li { margin: 0 0 2px; }
+.synenia-verdict { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 14px 16px; border-radius: 10px; }
+.synenia-verdict .synenia-checks-mark { flex-basis: 32px; height: 32px; font-size: 16px; }
+.synenia-verdict div > strong, .synenia-verdict div > span { display: block; }
+.synenia-verdict div > span { font-size: 13px; color: #565a6b; }
+.synenia-verdict.is-ok { background: #f3faf5; border: 1px solid #cfe8d7; }
+.synenia-verdict.is-ok .synenia-checks-mark { background: #e6f2ea; color: #256b42; }
+.synenia-verdict.is-ok strong { color: #256b42; }
+.synenia-verdict.is-error { background: #fff8f7; border: 1px solid #e9b8b2; }
+.synenia-verdict.is-error strong { color: #9a2016; }
+.synenia-verdict.is-warn { background: #fffaf0; border: 1px solid #f0d9b5; }
+.synenia-verdict.is-warn strong { color: #7a5200; }
+.synenia-people .synenia-scroll { overflow-x: auto; }
+.synenia-people .synenia-access { min-width: 760px; }
+
+/* Two columns (0.54): the page grows to 1680 px; the right column goes under the left one when the page is
+   narrower than 1180 px, its panels then side by side. The pattern for the other pages too. */
+.synenia-app:has(.synenia-access-page) { max-width: 1680px; }
+.synenia-access-page { container-type: inline-size; }
+.synenia-acc-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.synenia-acc-work { min-width: 0; }
+.synenia-app .synenia-acc-work > :last-child { margin-bottom: 0; }
+.synenia-acc-aside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; min-width: 0; }
+@container (min-width: 1180px) {
+	.synenia-acc-cols { grid-template-columns: minmax(0, 1fr) 360px; }
+	.synenia-acc-aside { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+}
+@container (min-width: 1500px) {
+	.synenia-acc-cols { grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; }
+}
+@container (max-width: 880px) {
+	.synenia-acc-aside { grid-template-columns: minmax(0, 1fr); }
+	.synenia-app .synenia-acc-section { padding: 18px 16px; }
+}
+.synenia-acc-tile { flex: 0 0 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: #4a4fa8; color: #fff; }
+.synenia-acc-tile.is-soft, .synenia-acc-tile.is-small { background: #eeeef7; color: #3730a3; }
+.synenia-acc-tile.is-small { flex-basis: 30px; height: 30px; border-radius: 8px; }
+.synenia-acc-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.synenia-app .synenia-acc-title h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+.synenia-app .synenia-acc-section.is-main { border: 1px solid #c9cae6; padding: 28px 30px; }
+.synenia-app .is-main .synenia-acc-title h2 { font-size: 24px; }
+.synenia-acc-title-action { margin-left: auto !important; }
+.synenia-acc-sub { margin: 0 0 18px; }
+.synenia-acc-count { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 8px; border-radius: 99px; background: #eeeef7; color: #3730a3; font-size: 13px; font-weight: 700; }
+.synenia-acc-count.is-zero { background: #ededf0; color: #565a6b; }
+.synenia-acc-empty { text-align: center; padding: 8px 0 22px; }
+.synenia-acc-empty-mark { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 14px; background: #eeeef7; color: #3730a3; font-size: 28px; font-weight: 600; }
+.synenia-app .synenia-acc-empty h3 { margin: 0 0 6px; font-size: 18px; }
+.synenia-acc-empty p { max-width: 520px; margin: 0 auto; }
+.synenia-acc-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 12px; overflow: hidden; min-width: 0; }
+.synenia-acc-panel-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #f0f0f1; background: #fafafc; }
+.synenia-app .synenia-acc-panel-head h2 { margin: 0; font-size: 15px; line-height: 1.3; }
+.synenia-acc-panel-head > form, .synenia-acc-panel-head > .synenia-acc-link { margin-left: auto; }
+.synenia-acc-panel-body { padding: 6px 16px 14px; }
+.synenia-acc-panel-lead { margin: 8px 0 0; font-size: 13px; }
+.synenia-acc-panel-note { margin: 8px 0 0; font-size: 12.5px; }
+.synenia-acc-state { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #f0f0f1; color: #1b1d2a; text-decoration: none; }
+.synenia-acc-state:last-child { border-bottom: 0; }
+.synenia-acc-state:hover, .synenia-acc-state:focus { color: #1b1d2a; }
+.synenia-acc-state:hover strong { text-decoration: underline; }
+.synenia-acc-state:focus { outline: none; box-shadow: 0 0 0 2px #4a4fa8; border-radius: 6px; }
+.synenia-acc-status-mark { flex: 0 0 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #ededf0; color: #565a6b; font-weight: 600; font-size: 13px; line-height: 1; }
+.synenia-acc-state.is-ok .synenia-acc-status-mark { background: #e6f2ea; color: #256b42; }
+.synenia-acc-state.is-error .synenia-acc-status-mark { background: #9a2016; color: #fff; }
+.synenia-acc-state.is-warn .synenia-acc-status-mark { background: #8a5300; color: #fff; }
+.synenia-acc-state.is-error strong { color: #9a2016; }
+.synenia-acc-state.is-warn strong { color: #7a5200; }
+.synenia-acc-status-text { display: grid; gap: 1px; min-width: 0; }
+.synenia-acc-status-text strong { font-size: 14px; line-height: 1.35; }
+.synenia-acc-status-text span { font-size: 13px; color: #565a6b; overflow-wrap: anywhere; }
+.synenia-acc-status-go { margin-left: auto; flex: none; color: #3730a3; font-weight: 600; font-size: 13px; }
+.synenia-acc-rows { margin: 4px 0 0; padding: 0; list-style: none; }
+.synenia-acc-rows li { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; padding: 9px 0; border-bottom: 1px solid #f0f0f1; font-size: 13.5px; }
+.synenia-acc-rows li:last-child { border-bottom: 0; }
+.synenia-acc-rows .synenia-badge { flex: none; }
+.synenia-acc-panel .synenia-checks-alert { margin: 8px 0 0; font-size: 13px; }
+.synenia-acc-more { margin-top: 10px; }
+.synenia-acc-more > summary { cursor: pointer; color: #3730a3; font-weight: 600; font-size: 13px; }
+.synenia-acc-more[open] > summary { margin-bottom: 10px; }
+.synenia-acc-more .synenia-checks-box { padding: 14px 0 0; border: 0; border-top: 1px solid #f0f0f1; border-radius: 0; }
+.synenia-acc-more .synenia-checks-box + .synenia-checks-box { margin-top: 10px; }
+.synenia-acc-more .synenia-checks-row { font-size: 13px; }
+
+/* Call detail (0.57): the pipeline as nodes, each with the routine it starts on its left. */
+.synenia-pipe { margin: 0 0 8px; padding: 0; list-style: none; }
+.synenia-pipe > li { display: grid; grid-template-columns: 180px 32px minmax(0, 1fr); align-items: stretch; margin: 0; }
+.synenia-pipe > li.is-first { margin-top: 10px; }
+/* Column titles, and the routines that did not start, under the pipeline. */
+.synenia-pipe > li.synenia-pipe-head { margin: 0; }
+.synenia-pipe-head > span { padding: 0 0 8px; border-bottom: 1px solid #dcdcde; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #565a6b; }
+.synenia-pipe-head .synenia-pipe-routine { padding: 0 14px 8px 0; border-right: 0 !important; font-size: 11px; color: #565a6b; }
+.synenia-pipe-head .synenia-pipe-body { padding-left: 10px; }
+.synenia-pipe-routine { padding: 15px 14px 15px 0; text-align: right; font-size: 13.5px; font-weight: 600; }
+.synenia-pipe-routine a { display: inline-flex; align-items: center; gap: 6px; color: #3730a3; text-decoration: none; }
+.synenia-pipe-routine a:hover { text-decoration: underline; }
+.synenia-pipe-routine .dashicons { font-size: 17px; width: 17px; height: 17px; }
+/* 0.58: the routines that worked in a step, one per line; the name opens what it did under the step. */
+.synenia-pipe-name + .synenia-pipe-name { margin-top: 8px; }
+.synenia-pipe-open { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: #3730a3; cursor: pointer; text-align: right; }
+.synenia-pipe-open:hover { text-decoration: underline; }
+.synenia-pipe-open:focus-visible { outline: 2px solid #3730a3; outline-offset: 2px; border-radius: 3px; }
+.synenia-pipe-open::after { content: "\f140"; font: normal 16px/1 dashicons; color: #8a8fa3; }
+.synenia-pipe-open[aria-expanded="true"]::after { content: "\f142"; }
+.synenia-pipe-name.is-failed .synenia-pipe-open { color: #b42318; }
+.synenia-pipe-name.is-stopped .synenia-pipe-open { color: #8a5a00; }
+.synenia-pipe-panel { margin: 12px 0 4px; padding: 14px 18px; max-width: 760px; border: 1px solid #e2e2ec; border-left: 3px solid #c9cae6; border-radius: 8px; background: #f8f8fc; }
+.synenia-js .synenia-pipe-panel:not(.is-open) { display: none; }
+.synenia-pipe-panel p { margin: 0 0 8px; }
+.synenia-pipe-panel-head strong { font-size: 14px; }
+.synenia-pipe-panel-text { font-size: 13.5px; line-height: 1.55; color: #3c434a; overflow-wrap: anywhere; }
+.synenia-pipe-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; margin: 4px 0 10px; font-size: 13px; }
+.synenia-pipe-facts dt { font-weight: 600; color: #50575e; }
+.synenia-pipe-facts dd { margin: 0; overflow-wrap: anywhere; }
+.synenia-pipe-facts .synenia-fact-code { display: block; white-space: pre-wrap; max-height: 16em; overflow: auto; padding: 6px 8px; font-size: 12px; }
+.synenia-pipe-facts .synenia-fact-list { margin: 0; padding-left: 1.2em; list-style: disc; }
+.synenia-pipe-facts .synenia-fact-list li { margin: 0 0 2px; }
+.synenia-pipe-panel { position: relative; padding-right: 48px; }
+/* 0.59: the mark of a routine (the one of "Last results"), and "How … works" as a "?" in the corner of its panel. */
+.synenia-pipe-name { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: 4px; }
+/* The mark after the name, in one column on the right edge whatever the length of the names. */
+.synenia-pipe-name .synenia-routine-mark { order: 2; flex: 0 0 1.1em; text-align: center; }
+.synenia-pipe-name .synenia-pipe-again { order: 3; flex-basis: 100%; text-align: right; padding-right: calc(1.1em + 4px); }
+.synenia-routine-mark.is-ok { color: #2e7d4f; }
+.synenia-routine-mark.is-ko { color: #b42318; }
+.synenia-pipe-panel-head .synenia-routine-mark { margin-left: 2px; }
+.synenia-pipe-panel-state { margin-left: 6px; font-size: 12.5px; font-weight: 600; color: #b42318; }
+.synenia-pipe-help { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1px solid #c9cae6; border-radius: 50%; background: #fff; font-size: 12px; font-weight: 700; line-height: 1; color: #3730a3; text-decoration: none; }
+.synenia-pipe-help:hover, .synenia-pipe-help:focus { border-color: #3730a3; background: #eef0ff; color: #3730a3; }
+.synenia-pipe-help:focus-visible { outline: 2px solid #3730a3; outline-offset: 2px; }
+.synenia-pipe-again { display: block; font-weight: 400; font-size: 11.5px; color: #565a6b; }
+/* The routine's line: a bracket on the right edge of the left column, from its first node to its last. */
+.synenia-pipe .in-routine .synenia-pipe-routine { border-right: 3px solid #c9cae6; }
+.synenia-pipe .in-routine.is-first .synenia-pipe-routine { border-top-right-radius: 6px; margin-top: 8px; padding-top: 7px; }
+.synenia-pipe .in-routine.is-last .synenia-pipe-routine { border-bottom-right-radius: 6px; margin-bottom: 8px; }
+.synenia-pipe .in-routine.is-done .synenia-pipe-routine { border-right-color: #7fbf98; }
+.synenia-pipe .in-routine.is-stop .synenia-pipe-routine { border-right-color: #d9a54c; }
+.synenia-pipe .in-routine.is-error .synenia-pipe-routine { border-right-color: #c0392b; }
+/* The node: a dot on the vertical line of the pipeline. */
+.synenia-pipe-dot { position: relative; }
+.synenia-pipe-dot::before { content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: #dcdcde; }
+.synenia-pipe-dot::after { content: ""; position: absolute; left: 9px; top: 19px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid #8a8fa3; box-sizing: border-box; }
+.synenia-pipe .is-done .synenia-pipe-dot::after { background: #2e7d4f; border-color: #2e7d4f; }
+.synenia-pipe .is-stop .synenia-pipe-dot::after { background: #d9a54c; border-color: #d9a54c; }
+.synenia-pipe .is-error .synenia-pipe-dot::after { background: #b42318; border-color: #b42318; }
+.synenia-pipe-body { padding: 14px 0 14px 10px; min-width: 0; border-bottom: 1px solid #f0f0f1; line-height: 1.5; }
+.synenia-pipe-body strong { font-size: 14.5px; }
+.synenia-pipe-ms { float: right; font-size: 12px; color: #8a8fa3; }
+.synenia-pipe-note { display: block; margin-top: 5px; max-width: 760px; font-size: 13.5px; line-height: 1.55; color: #50575e; overflow-wrap: anywhere; }
+.synenia-pipe .is-skip .synenia-pipe-body strong, .synenia-pipe .is-skip .synenia-pipe-routine a, .synenia-pipe .is-skip .synenia-pipe-routine { color: #a7aaad; }
+.synenia-pipe .is-skip .synenia-pipe-note, .synenia-pipe .is-skip .synenia-pipe-ms, .synenia-pipe .is-skip .synenia-pipe-again { color: #a7aaad; }
+.synenia-pipe .is-skip .synenia-badge { background: #f0f0f1; color: #8c8f94; }
+.synenia-pipe .in-routine.is-skip .synenia-pipe-routine { border-right-color: #e2e2e8; }
+.synenia-pipe .is-skip .synenia-pipe-dot::after { border-color: #c3c4c7; }
+.synenia-pipe-tool .synenia-pipe-body { margin: 14px 0; padding: 14px 18px; border: 0; border-radius: 10px; background: #1b1d2a; color: #fff; }
+.synenia-pipe-tool .synenia-pipe-body code { background: rgba(255,255,255,.12); color: #fff; }
+.synenia-pipe-tool .synenia-pipe-ms { color: #c3c4c7; }
+.synenia-pipe-tool .synenia-pipe-dot::after { width: 18px; height: 18px; left: 7px; top: 30px; background: #1b1d2a; border-color: #1b1d2a; }
+.synenia-pipe-tool.is-error .synenia-pipe-dot::after { background: #b42318; border-color: #b42318; }
+.synenia-pipe-tool.is-skip .synenia-pipe-body { background: #f6f7f7; border: 1px dashed #dcdcde; color: #a7aaad; }
+.synenia-pipe-tool.is-skip .synenia-pipe-body code { background: #f0f0f1; color: #a7aaad; }
+.synenia-pipe-tool.is-skip .synenia-pipe-dot::after { background: #fff; border-color: #c3c4c7; }
+@media (max-width: 782px) {
+	.synenia-pipe > li { grid-template-columns: 0 22px minmax(0, 1fr); }
+	.synenia-pipe-routine { display: none; }
+}
+
+/* Routines: the page of one routine (Admin\Routine_View), schema C. Two columns from 1180px of room, the right one under the main one below that. */
+.synenia-app:has(.synenia-routine-view) { max-width: 1680px; }
+.synenia-routine-view { container-type: inline-size; display: flex; flex-direction: column; gap: 20px; }
+.synenia-routine-view > * { margin: 0; }
+.synenia-app .synenia-routine-view .synenia-card { margin: 0; padding: 24px 28px; border: 1px solid #e2e2e8; border-radius: 16px; box-shadow: none; }
+.synenia-routine-back { font-size: 14px; }
+.synenia-routine-tile { flex: 0 0 34px; height: 34px; border-radius: 10px; }
+.synenia-routine-tile .dashicons { font-size: 20px; width: 20px; height: 20px; }
+.synenia-routine-tile.is-small { flex-basis: 30px; height: 30px; border-radius: 8px; }
+.synenia-routine-tile.is-small .dashicons { font-size: 17px; width: 17px; height: 17px; }
+.synenia-routine-tile.is-big { flex: 0 0 64px; height: 64px; border-radius: 16px; }
+.synenia-routine-tile.is-big .dashicons { font-size: 32px; width: 32px; height: 32px; }
+.synenia-routine-section-head { display: flex; align-items: center; gap: 12px; }
+.synenia-app .synenia-routine-section-head h2 { margin: 0; font-size: 17px; font-weight: 650; line-height: 1.3; }
+
+/* Head: icon, name, Base or Pro, what it does, the numbers. */
+.synenia-app .synenia-routine-view .synenia-routine-head { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 26px 28px; }
+.synenia-routine-head-text { flex: 1 1 420px; min-width: 0; }
+.synenia-routine-head-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.synenia-app .synenia-routine-head-title h2 { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -.3px; }
+.synenia-routine-head-title .synenia-badge { padding: 3px 10px; border-radius: 999px; font-size: 12.5px; line-height: 1.4; }
+.synenia-routine-what { margin: 8px 0 0; font-size: 15.5px; line-height: 1.5; }
+.synenia-routine-state { margin: 6px 0 0; font-size: 13.5px; color: #3d4050; }
+.synenia-routine-stats { display: flex; flex-wrap: wrap; gap: 28px; }
+.synenia-routine-stats > div { display: flex; flex-direction: column; max-width: 150px; }
+.synenia-routine-stats strong { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.synenia-routine-stats span { font-size: 12.5px; line-height: 1.3; color: #565a6b; }
+.synenia-routine-ko, .synenia-routine-stats strong.synenia-routine-ko { color: #b42318; }
+.synenia-routine-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.synenia-routine-pill.is-soft { background: #eeeef7; color: #3730a3; }
+.synenia-routine-pill.is-red { background: #fbeae8; color: #b42318; }
+
+/* Where it works: the strip of the nodes. It scrolls sideways when the page is narrow. */
+.synenia-routine-lead { margin: 6px 0 22px; font-size: 14px; }
+/* A shadow on the edge where there is more to scroll (it goes away at the end), and a thin scrollbar always there. */
+.synenia-routine-strip-wrap { overflow-x: auto; padding: 8px 2px 10px; scrollbar-width: thin; scrollbar-color: #c9cad3 transparent;
+	background: linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 40px 100% no-repeat local, linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 40px 100% no-repeat local, linear-gradient(to right, rgba(27, 29, 42, .16), rgba(27, 29, 42, 0)) left center / 18px 100% no-repeat scroll, linear-gradient(to left, rgba(27, 29, 42, .16), rgba(27, 29, 42, 0)) right center / 18px 100% no-repeat scroll; }
+.synenia-routine-strip-wrap::-webkit-scrollbar { height: 6px; }
+.synenia-routine-strip-wrap::-webkit-scrollbar-thumb { border-radius: 3px; background: #c9cad3; }
+.synenia-routine-strip-wrap:focus { outline: 2px solid #4a4fa8; outline-offset: 2px; }
+.synenia-routine-strip { position: relative; display: flex; align-items: flex-start; min-width: 760px; margin: 0; padding: 0; list-style: none; }
+.synenia-routine-strip::before { content: ""; position: absolute; left: 3.8%; right: 3.8%; top: 14px; height: 2px; background: #e2e2e8; }
+.synenia-routine-node { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; margin: 0; padding: 0 2px; text-align: center; }
+.synenia-routine-dot { display: block; width: 14px; height: 14px; margin: 8px 0; border-radius: 50%; background: #c9cad3; }
+.synenia-routine-dot.is-on { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0; background: #4a4fa8; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 0 0 6px #eeeef7; }
+a.synenia-routine-dot.is-on:hover, a.synenia-routine-dot.is-on:focus { background: #3730a3; color: #fff; box-shadow: 0 0 0 6px #dcdcef; outline: none; }
+.synenia-routine-dot.is-flat { flex: 0 0 30px; box-shadow: none; }
+.synenia-routine-node-label { font-size: 12px; line-height: 1.3; color: #565a6b; overflow-wrap: anywhere; }
+.synenia-routine-node.is-on .synenia-routine-node-label { color: #1b1d2a; font-weight: 650; }
+.synenia-routine-node.is-on .synenia-routine-node-label .synenia-muted { font-weight: 400; }
+.synenia-routine-node.is-tool { padding-top: 0; }
+.synenia-routine-node.is-tool .synenia-routine-node-label { position: relative; padding: 6px 10px; border-radius: 10px; background: #1b1d2a; color: #fff; font-size: 12.5px; font-weight: 650; white-space: nowrap; }
+.synenia-routine-also { margin: 18px 0 0; font-size: 13px; }
+
+/* Columns: the work on the left, the panels on the right (under it, three in a row, when narrow). */
+.synenia-routine-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.synenia-routine-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.synenia-routine-main > form { display: flex; flex-direction: column; gap: 20px; margin: 0; }
+.synenia-routine-aside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; min-width: 0; }
+@container (min-width: 1180px) {
+	.synenia-routine-cols { grid-template-columns: minmax(0, 1fr) 360px; }
+	.synenia-routine-aside { display: flex; flex-direction: column; align-items: stretch; }
+}
+@container (min-width: 1500px) {
+	.synenia-routine-cols { grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; }
+}
+@container (max-width: 880px) {
+	.synenia-routine-aside { grid-template-columns: minmax(0, 1fr); }
+	.synenia-app .synenia-routine-view .synenia-card { padding: 18px 16px; }
+	.synenia-routine-point-body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A point: before or after the tool, what it does, its options. */
+.synenia-routine-point-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.synenia-routine-point-title { flex: 1; min-width: 0; }
+.synenia-app .synenia-routine-point-title h2 { margin: 0; font-size: 17px; font-weight: 650; }
+.synenia-routine-point-title p { margin: 2px 0 0; font-size: 13.5px; }
+.synenia-routine-point-title strong { color: #1b1d2a; }
+.synenia-routine-point-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
+.synenia-app .synenia-routine-cap { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #565a6b; }
+.synenia-routine-does { margin: 10px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
+.synenia-routine-does li { margin: 0 0 2px; }
+.synenia-routine-none { margin: 10px 0 0; }
+
+/* The fields of the options. */
+.synenia-routine-section > .synenia-routine-opts, .synenia-routine-section > .synenia-routine-none { margin-top: 8px; }
+.synenia-routine-point-body .synenia-routine-opts { margin-top: 4px; }
+.synenia-routine-opt { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 14px 0; border: 0; border-top: 1px solid #ededf0; min-width: 0; }
+.synenia-routine-opts > .synenia-routine-opt:first-child { border-top: 0; }
+.synenia-routine-opt > input[type="checkbox"] { margin: 3px 0 0; }
+.synenia-routine-opt-text { flex: 1; min-width: 0; }
+.synenia-routine-opt label, .synenia-routine-opt legend, .synenia-routine-opt-label { font-size: 14px; font-weight: 600; color: #1b1d2a; }
+.synenia-routine-opt legend { float: left; width: 100%; margin-bottom: 8px; padding: 0; }
+.synenia-routine-opt legend + .synenia-routine-opt-text { clear: both; }
+.synenia-routine-radio { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.synenia-routine-radio label { font-weight: 500; }
+.synenia-routine-opt-input { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.synenia-routine-opt-input .synenia-muted { font-size: 13.5px; }
+.synenia-routine-help { margin: 3px 0 0; font-size: 13px; line-height: 1.45; color: #565a6b; }
+.synenia-routine-opt.is-link { align-items: center; }
+.synenia-routine-access { display: flex; align-items: center; gap: 4px; color: #7a5200; }
+.synenia-routine-access .dashicons { font-size: 14px; width: 14px; height: 14px; }
+.synenia-routine-opt-link { font-size: 13.5px; white-space: nowrap; }
+.synenia-routine-opt.is-pages { display: block; }
+.synenia-routine-opt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.synenia-routine-opt-top .synenia-muted { font-size: 12.5px; }
+.synenia-routine-pages-list { display: grid; gap: 8px; margin-top: 10px; }
+.synenia-routine-pages-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.synenia-routine-pages-row input[type="text"] { width: 100%; min-height: 36px; margin: 0; }
+.synenia-routine-pages-row.is-off { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); opacity: .6; }
+.synenia-app .synenia-routine-pages-remove { min-height: 36px; padding: 0 12px; }
+.synenia-routine-pages-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 12.5px; }
+.synenia-routine-pages-foot [hidden] { display: none; }
+.synenia-routine-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.synenia-routine-actions form { margin: 0; }
+.synenia-app .synenia-routine-actions .button { min-height: 40px; padding: 0 18px; border-radius: 10px; font-weight: 600; }
+.synenia-routine-tried .synenia-table { margin-top: 14px; }
+.synenia-routine-tried-at { margin: 10px 0 0; }
+
+/* The right column: last results, tools, limit. */
+.synenia-routine-aside .synenia-acc-panel { border-color: #e2e2e8; border-radius: 16px; }
+.synenia-routine-results { margin: 0; padding: 0; list-style: none; }
+.synenia-routine-results li { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; padding: 10px 16px; border-top: 1px solid #ededf0; font-size: 13.5px; }
+.synenia-routine-results li:first-child { border-top: 0; }
+.synenia-routine-results a { display: flex; gap: 6px; min-width: 0; color: #1b1d2a; text-decoration: none; }
+.synenia-routine-results a:hover .synenia-routine-result-text, .synenia-routine-results a:focus .synenia-routine-result-text { text-decoration: underline; }
+.synenia-routine-results code { padding: 0; background: none; font-size: 12.5px; }
+.synenia-routine-result-text { min-width: 0; overflow-wrap: anywhere; }
+.synenia-routine-result-time { flex: none; font-size: 12.5px; }
+.synenia-routine-mark { flex: none; font-weight: 700; }
+.is-ok > a > .synenia-routine-mark { color: #2e7d4f; }
+.is-ko > a > .synenia-routine-mark { color: #b42318; }
+.synenia-routine-panel-text { margin: 0; padding: 12px 16px 16px; font-size: 13.5px; line-height: 1.5; }
+.synenia-routine-panel-text p { margin: 0; }
+.synenia-routine-panel-foot { margin: 0; padding: 10px 16px 14px; border-top: 1px solid #ededf0; font-size: 13.5px; }
+.synenia-routine-group + .synenia-routine-group { margin-top: 12px; }
+.synenia-routine-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.synenia-routine-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #f7f7f5; color: #1b1d2a; font-size: 12.5px; font-weight: 500; line-height: 1.3; }
+.synenia-routine-more { display: contents; }
+.synenia-routine-more > summary { cursor: pointer; list-style: none; }
+.synenia-routine-more > summary::-webkit-details-marker { display: none; }
+.synenia-routine-more[open] > summary { display: none; }
+.synenia-routine-more > .synenia-routine-chips { display: contents; }
+.synenia-routine-limit { margin: 0; padding: 12px 16px 16px; font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 600px) {
+	.synenia-routine-pages-row { grid-template-columns: minmax(0, 1fr) auto; }
+	.synenia-routine-pages-row input[name$="[text]"] { grid-column: 1; }
+}
+/* Guided start (issue #5): a panel on top of Access, and the button that opens it again. */
+.synenia-start { margin: 0 0 28px; border: 2px dashed #7d82d6; border-radius: 16px; background: #ececfa; overflow: hidden; }
+.synenia-start-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px 34px 22px; border-bottom: 1px dashed #b9bce8; }
+.synenia-start-headline { display: flex; align-items: center; gap: 14px; }
+.synenia-start-headline h2 { margin: 0 0 8px; font-size: 20px; color: #2b2f7a; }
+.synenia-start-icon.dashicons { width: 46px; height: 46px; font-size: 24px; line-height: 46px; text-align: center; border-radius: 12px; background: #4a4fa8; color: #fff; }
+.synenia-start-head form { margin: 0; }
+.synenia-start-hide.button { display: inline-flex; align-items: center; gap: 6px; border-color: #4a4fa8; color: #4a4fa8; background: #fff; border-radius: 8px; padding: 6px 16px; font-weight: 600; }
+.synenia-start-hide.button:hover, .synenia-start-hide.button:focus { border-color: #4a4fa8; color: #343891; background: #fff; }
+.synenia-start-hide .dashicons { font-size: 16px; width: 16px; height: 16px; }
+.synenia-start-body { padding: 26px 34px 34px; }
+.synenia-start-body h3 { margin: 0 0 8px; font-size: 16px; color: #1b1d2a; }
+.synenia-start-back { margin: 0 0 10px; }
+.synenia-start-progress { display: flex; flex-wrap: wrap; gap: 8px 26px; list-style: none; margin: 0; padding: 0; color: #646970; }
+.synenia-start-progress li { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.synenia-start-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 1px solid #b9bce8; color: #1d2327; font-weight: 600; font-size: 12px; }
+.synenia-start-progress .is-current { color: #1d2327; font-weight: 600; }
+.synenia-start-progress .is-current .synenia-start-num { background: #4a4fa8; border-color: #4a4fa8; color: #fff; }
+.synenia-start-progress .is-done .synenia-start-num { background: #bfe0ca; border-color: #bfe0ca; }
+.synenia-start-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0 0; }
+.synenia-start-app { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px; border: 1px solid #d3d4ef; border-radius: 12px; background: #fff; color: #1d2327; text-decoration: none; box-shadow: 0 1px 2px rgba(43, 47, 122, .06); transition: border-color .15s, box-shadow .15s; }
+.synenia-start-app:hover, .synenia-start-app:focus { border-color: #4a4fa8; box-shadow: 0 0 0 1px #4a4fa8; color: #1d2327; }
+.synenia-start-app strong { font-size: 15px; }
+.synenia-start-wait { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 22px; padding: 16px 20px; border: 1px solid #d3d4ef; border-radius: 12px; background: #fff; }
+.synenia-start-wait p { margin: 0; }
+.synenia-start-wait .spinner { float: none; margin: 0 6px 0 0; vertical-align: middle; }
+.synenia-start-wait.is-connected { background: #e6f2ea; border-color: #bfe0ca; }
+.synenia-start-wait.is-connected .synenia-start-wait-text::before { content: "\f147"; font-family: dashicons; color: #1e7b3a; margin-right: 6px; vertical-align: middle; }
+.synenia-start-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; }
+.synenia-start-aside { padding: 20px 22px; border-radius: 12px; background: #fff; border: 1px solid #d3d4ef; }
+.synenia-start-aside p { margin: 0 0 10px; }
+.synenia-start-links .button { margin-right: 8px; }
+@media (max-width: 960px) { .synenia-start-cols { grid-template-columns: 1fr; } .synenia-start-head, .synenia-start-body { padding-left: 20px; padding-right: 20px; } }
+.synenia-page-head.has-aside { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.synenia-page-head.has-aside form { margin: 4px 0 0; }
+.synenia-start-reopen { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid #c9cae6; border-radius: 999px; background: #fff; color: #4a4fa8; font-size: 13px; font-weight: 600; cursor: pointer; }
+.synenia-start-reopen:hover, .synenia-start-reopen:focus { border-color: #4a4fa8; background: #eeeef7; color: #343891; }
+.synenia-start-reopen .dashicons { font-size: 18px; width: 18px; height: 18px; }
+.synenia-start-notice-actions { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+.synenia-start-notice-actions form { margin: 0; }
+.synenia-start [id^="synenia-start-prompt-"] { font-family: inherit; font-size: 14px; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
