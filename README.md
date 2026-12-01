@@ -6,8 +6,6 @@ Synenia is a WordPress plugin that connects your AI app (Claude, ChatGPT or any 
 
 > *Synenia*, from Greek: "the reins, held together". You keep them.
 
-Synenia is in **beta**. It is a way to keep order, not a security product: an administrator who wants to go around it can.
-
 ---
 
 ## Why Synenia exists
@@ -34,7 +32,7 @@ Synenia gives your AI that routine, and makes it visible to you.
 
 ## The same routine around every change
 
-Every tool the AI uses, Synenia's own and those of the plugins it knows, goes through the same steps:
+Every tool the AI uses through Synenia, its own and those of the plugins it knows, goes through the same steps:
 
 | Step | What happens |
 |---|---|
@@ -48,6 +46,8 @@ Every tool the AI uses, Synenia's own and those of the plugins it knows, goes th
 | **Record** | Every call is recorded: who asked, what was done, what changed. |
 
 **Read mode by default.** Nothing changes until a person turns writing on.
+
+Synenia governs what the AI does through Synenia. An administrator can still change the site by other routes, as always.
 
 ## You can see exactly what happened
 
