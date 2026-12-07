@@ -47,6 +47,11 @@ final class Set_Option extends Ability {
 		return parent::authorize( $input ) ?? \Synenia\Safety\Script_Guard::check( $input['value'] ?? null, $input );
 	}
 
+	/** For the Confirmation routine: a script the add-on lets through with approval is approved by the person too. */
+	public function live_change( Call $call ): string {
+		return \Synenia\Safety\Script_Guard::live_reason( $call->input['value'] ?? null );
+	}
+
 	public function plan( Call $call ) {
 		return Options::plan( 'set', $call->input );
 	}

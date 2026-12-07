@@ -45,10 +45,23 @@ abstract class Ability {
 	public $post_field = null;
 
 	/**
+	 * @var array<string, string> Other names accepted for a field, alias => field (#121: "tagline"
+	 * for description). The answer says the name of the field.
+	 */
+	public $aliases = array();
+
+	/**
 	 * @var bool Whether the ability runs also while writing is off although it is not a read: only
 	 * the two that turn writing itself on and off.
 	 */
 	public $while_reading = false;
+
+	/**
+	 * @var string[] #108 (17): for an ability that works in batches, the input fields that move from
+	 * one batch to the next (search-replace: after). The rest of the input is the job one
+	 * confirmation covers. Used only when the ability counts its job (job_total()).
+	 */
+	public $job_cursor = array();
 
 	/** @var bool Whether the change shows on the front end (caches). */
 	public $frontend = false;
@@ -79,6 +92,18 @@ abstract class Ability {
 	}
 
 	/**
+	 * Why this call changes the live site at once, for the Confirmation routine: a write that has
+	 * no unpublished version for some of its calls (the template of a published page, a menu). The
+	 * reason says what goes live, in lower case and without a final stop: it opens the message to
+	 * the AI and the note of the trace. ''
+	 * when this call does not (a draft, a change kept in the autosave). Read on the raw input,
+	 * before the tool runs and outside the pipeline (synenia-confirm): no side effects.
+	 */
+	public function live_change( Call $call ): string {
+		return '';
+	}
+
+	/**
 	 * The files this call puts on disk, for the Confirmation routine: path (or name) => the content
 	 * it will hold, null when it is not known before the tool runs, '' when the file is removed.
 	 * Only the tools that write files say it (write-file, edit-file, upload-media, undo-change).
@@ -89,9 +114,38 @@ abstract class Ability {
 		return array();
 	}
 
+	/**
+	 * #108 (17): how many rows the whole job of this call still has to do, for an ability that works
+	 * in batches and asks for confirmation (search-replace, cleanup-run). One confirmation then
+	 * covers the next batches up to that number. Null: the ability does not count, every batch asks.
+	 */
+	public function job_total( Call $call ): ?int {
+		return null;
+	}
+
+	/**
+	 * #183 (1): how many rows of its job this batch did, read on its output, so the budget of the
+	 * job goes down by them. Null: it cannot say, and the next batch asks again.
+	 *
+	 * @param mixed $output What run() returned.
+	 */
+	public function job_done( Call $call, $output ): ?int {
+		return null;
+	}
+
+	/** Whether the ability counts its job (it overrides job_total()). */
+	public function declares_job(): bool {
+		return ( new \ReflectionMethod( $this, 'job_total' ) )->getDeclaringClass()->getName() !== self::class;
+	}
+
 	/** Whether the ability says which files it writes (it overrides written_files()). */
 	public function declares_written_files(): bool {
 		return ( new \ReflectionMethod( $this, 'written_files' ) )->getDeclaringClass()->getName() !== self::class;
+	}
+
+	/** Whether the ability says when a call changes the live site at once (it overrides live_change()). */
+	public function declares_live_change(): bool {
+		return ( new \ReflectionMethod( $this, 'live_change' ) )->getDeclaringClass()->getName() !== self::class;
 	}
 
 	/** Whether the ability says when a call turns PHP on or off (it overrides adds_php()). */

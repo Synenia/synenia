@@ -22,6 +22,50 @@ final class Builder_Data_Guard {
 	public static function init(): void {
 		add_filter( 'update_post_metadata', array( __CLASS__, 'check' ), 10, 4 );
 		add_filter( 'add_post_metadata', array( __CLASS__, 'check' ), 10, 4 );
+		// #79: a refusal no watched ability answered with (the REST API with an application
+		// password, a call the Bridge does not see) goes in the answer that leaves, after the Bridge.
+		add_filter( 'rest_post_dispatch', array( __CLASS__, 'tell' ), 999, 1 );
+	}
+
+	/**
+	 * Puts a refusal still untold in the REST answer that leaves.
+	 *
+	 * @param mixed $response The answer.
+	 * @return mixed
+	 */
+	public static function tell( $response ) {
+		if ( null === self::$refused || ! ( $response instanceof \WP_REST_Response ) ) {
+			return $response;
+		}
+		$why = (string) self::take_refusal();
+		$response->set_data( self::with_refusal( $response->get_data(), $why ) );
+		$response->header( 'X-Synenia-Refused', 'builder-data' );
+		return $response;
+	}
+
+	/**
+	 * The answer with the refusal in it: in an MCP answer a text the AI reads, in another answer
+	 * a key "synenia_refused". Pure.
+	 *
+	 * @param mixed $data The data of the answer.
+	 * @return mixed
+	 */
+	public static function with_refusal( $data, string $why ) {
+		$text = 'Synenia did not save it: ' . $why . ' The rest of the call may have been saved: read the page again.';
+		if ( is_object( $data ) ) {
+			$data = \Synenia\Kernel\Mcp_Request::plain( $data ); // The MCP answer is an object (#79).
+		}
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+		if ( isset( $data['jsonrpc'] ) && isset( $data['result'] ) && is_array( $data['result'] ) ) {
+			$data['result']['content']   = (array) ( $data['result']['content'] ?? array() );
+			$data['result']['content'][] = array( 'type' => 'text', 'text' => $text );
+			$data['result']['isError']   = true;
+			return $data;
+		}
+		$data['synenia_refused'] = $text;
+		return $data;
 	}
 
 	/**
@@ -64,7 +108,7 @@ final class Builder_Data_Guard {
 			return true;
 		}
 		$text = ltrim( $data );
-		if ( $depth < 3 && '' !== $text && ( '{' === $text[0] || '[' === $text[0] ) ) {
+		if ( $depth < \Synenia\Output\Scrubber::JSON_DEPTH && '' !== $text && ( '{' === $text[0] || '[' === $text[0] ) ) {
 			$inner = json_decode( $text, true );
 			return is_array( $inner ) && self::has_mark( $inner, $depth + 1 );
 		}
@@ -101,7 +145,7 @@ final class Builder_Data_Guard {
 			return $check;
 		}
 		\Synenia\Storage\Call_Log::record_event( 'builder-data-refused', array( 'post' => (int) $object, 'why' => $why ) );
-		self::$refused = $why; // The watched ability answers with it (Observer::result), not with "done".
+		self::$refused = $why; // The watched ability answers with it (Observer::result), or the answer that leaves (tell()).
 		return false;
 	}
 }

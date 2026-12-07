@@ -465,7 +465,9 @@ final class Adapter {
 	public static function args( Ability $ability, Pipeline $pipeline ): array {
 		return array(
 			'label'               => $ability->label,
-			'description'         => $ability->description,
+			// #117: the main tools say the site they act on, so that with several sites connected
+			// the agent sees it before any call.
+			'description'         => ( in_array( $ability->full_name(), self::IN_SIGHT, true ) ? 'On ' . (string) wp_parse_url( home_url(), PHP_URL_HOST ) . ': ' : '' ) . $ability->description,
 			'category'            => self::PREFIX . '-' . $ability->category,
 			'input_schema'        => self::input_schema( $ability, (bool) \Synenia\Policy\Settings::get( 'ask_reason' ) ),
 			// Hidden from who may not use it: by role, or because their map closes the area.
@@ -480,28 +482,65 @@ final class Adapter {
 	}
 
 	/**
-	 * Ability schema plus dry_run (write abilities), confirm (abilities the Confirmation routine may stop) and,
-	 * when the site asks for it, an optional reason (write abilities).
+	 * Ability schema plus dry_run and an optional reason (write abilities: #121, always accepted, kept
+	 * in the journal and shown by list-changes), and confirm (abilities the Confirmation routine may
+	 * stop). When the site asks for the reason, its description says so.
 	 */
 	public static function input_schema( Ability $ability, bool $ask_reason = false ): array {
 		$schema = $ability->schema();
-		if ( Risk::writes( $ability->risk ) ) {
-			$schema['properties']['dry_run'] = Schema::dry_run();
-			if ( $ask_reason ) {
-				$schema['properties']['reason'] = array(
-					'type'        => 'string',
-					'maxLength'   => 500,
-					'description' => 'Why this change: one short sentence for the change journal.',
+		// #121: the other names of a field are accepted (the answer says the right one).
+		$names = array();
+		foreach ( $ability->aliases as $alias => $field ) {
+			if ( isset( $schema['properties'][ $field ] ) && ! isset( $schema['properties'][ $alias ] ) ) {
+				$schema['properties'][ $alias ] = array( 'description' => 'Same as ' . $field . '.' ) + array_diff_key( $schema['properties'][ $field ], array_flip( array( 'description', 'default' ) ) );
+				$names[ $field ][]              = $alias;
+			}
+		}
+		// A required field with other names: the field or one of them (WordPress checks the input
+		// before Synenia turns an alias into the field).
+		foreach ( $names as $field => $aliases ) {
+			$required = (array) ( $schema['required'] ?? array() );
+			if ( in_array( $field, $required, true ) ) {
+				$schema['required'] = array_values( array_diff( $required, array( $field ) ) );
+				if ( ! $schema['required'] ) {
+					unset( $schema['required'] );
+				}
+				$schema['anyOf'] = array_map(
+					static fn( string $name ): array => array(
+						'type'     => 'object',
+						'required' => array( $name ),
+					),
+					array_merge( array( $field ), $aliases )
 				);
 			}
+		}
+		if ( Risk::writes( $ability->risk ) ) {
+			$schema['properties']['dry_run'] = Schema::dry_run();
+			$schema['properties']['reason']  = array(
+				'type'        => 'string',
+				'maxLength'   => 500,
+				'description' => $ask_reason
+					? 'Why this change: one short sentence for the change journal. This site asks for it on every change.'
+					: 'Why this change: one short sentence for the change journal (optional; it helps the report for the client).',
+			);
 		}
 		// Where the Confirmation routine may ask (its rule, without the call).
 		$case = \Synenia\Kernel\Routines\Confirmation::case_for( $ability );
 		// A tool that runs code (risk "power", Synenia Pro) may not ask: its option can be off.
 		if ( 'always' === $case && \Synenia\Kernel\Risk::POWER !== $ability->risk ) {
 			$schema['properties']['confirm'] = Schema::confirm();
+		} elseif ( \Synenia\Kernel\Routines\Confirmation::WHEN_LIVE === $case ) {
+			$schema['properties']['confirm'] = Schema::confirm_live();
 		} elseif ( '' !== $case ) {
 			$schema['properties']['confirm'] = Schema::confirm_php();
+		}
+		// #108 (17): the job of a change in batches, from the answer of the first confirmed batch.
+		if ( '' !== $case && $ability->declares_job() ) {
+			$schema['properties']['job'] = array(
+				'type'        => 'string',
+				'maxLength'   => 200,
+				'description' => 'For the next batches of a job already confirmed: the job.token of the previous answer (it changes at each batch: it counts down the rows left), instead of confirm. If anything changed or rows were added, the call asks for confirmation again.',
+			);
 		}
 		return $schema;
 	}

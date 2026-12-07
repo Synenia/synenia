@@ -1,20 +1,32 @@
 /* Synenia back end. Colours from the Synenia design system ("Indaco quieto"): primary #4a4fa8, primary-strong #3730a3, tint #eeeef7, ink #1b1d2a, muted #565a6b, border #e2e2e8. */
-.synenia-app { max-width: 1200px; color: #1b1d2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
+.synenia-app { color: #1b1d2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
 .synenia-app h2 { font-size: 14px; margin: 0 0 8px; }
 .synenia-app h3 { font-size: 13px; margin: 12px 0 6px; }
-.synenia-bar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 16px 0; padding: 12px 18px; border-radius: 12px; color: #fff; background: #4a4fa8; font-size: 13px; }
+/* #112: the page uses the whole area of WordPress; running text stays under 80 characters a line. */
+.synenia-app p { max-width: 80ch; }
+.synenia-app .synenia-notice p, .synenia-app .notice p, .synenia-app td p, .synenia-app th p { max-width: none; }
+/* Only the bar is as wide as the screen: the content stops at 1400px, so that a row is read in one look. */
+.synenia-app > :not(.synenia-bar) { max-width: 1400px; }
+/* The bar runs from edge to edge of the area of WordPress, over the margins of .wrap and #wpcontent. */
+.wrap.synenia-app { margin-top: 0; }
+.synenia-bar { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin: 0 -20px 20px -22px; margin-inline: -22px -20px; padding: 14px 32px; color: #fff; background: #4a4fa8; font-size: 13px; }
+@media (max-width: 782px) { .synenia-bar { margin-inline: -10px -12px; padding: 12px 16px; } }
 .synenia-logo { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; }
-.synenia-logo img { display: block; height: 26px; width: auto; }
-.synenia-pill { background: rgba(255, 255, 255, .18); border-radius: 999px; padding: 2px 10px; }
+.synenia-logo img { display: block; height: 28px; width: auto; }
+.synenia-bar-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex-grow: 1; }
+.synenia-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .16); border-radius: 999px; padding: 5px 12px 5px 9px; color: #fff; line-height: 18px; text-decoration: none; }
+.synenia-pill .dashicons { width: 16px; height: 16px; font-size: 16px; }
+a.synenia-pill:hover, a.synenia-pill:focus { color: #fff; background: rgba(255, 255, 255, .26); }
+a.synenia-pill:focus { box-shadow: 0 0 0 2px #fff; outline: none; }
 .synenia-bar .synenia-inline { margin-left: auto; }
-.synenia-bar-writing { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; }
-.synenia-bar-detail { font-weight: 400; opacity: .85; }
+.synenia-bar-writing { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; background: #fff; color: #1b1d2a; border-radius: 8px; padding: 6px 8px 6px 14px; }
+.synenia-bar-detail { font-weight: 400; color: #565a6b; }
 .synenia-bar-feedback { margin-left: auto; color: #fff; opacity: .9; text-decoration: underline; text-underline-offset: 3px; }
 .synenia-bar-feedback:hover, .synenia-bar-feedback:focus { color: #fff; opacity: 1; }
 .synenia-bar-feedback + .synenia-bar-writing { margin-left: 0; }
-.synenia-bar .synenia-switch { background: rgba(255, 255, 255, .3); }
+.synenia-bar .synenia-switch { background: #8c8f94; }
 .synenia-bar .synenia-switch.is-on { background: #2e7d4f; }
-.synenia-bar .synenia-switch:focus-visible { outline-color: #fff; }
+.synenia-bar .synenia-switch:focus-visible { outline-color: #4a4fa8; }
 .synenia-card { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
 .synenia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
 .synenia-grid .synenia-card { margin: 0; }
@@ -120,7 +132,7 @@
 .synenia-log td { padding: 12px 14px; }
 .synenia-log tbody tr:hover td { background: #f7f7f5; }
 .synenia-ability { display: inline-block; font-family: ui-monospace, monospace; font-size: 12px; color: #4a4fa8; background: #eeeef7; border: 1px solid #c9cae6; border-radius: 6px; padding: 3px 8px; text-decoration: none; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
-.synenia-status { display: inline-block; min-width: 76px; text-align: center; border-radius: 8px; padding: 5px 10px; font-weight: 600; font-size: 12px; border: 1px solid; }
+.synenia-status { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 76px; text-align: center; border-radius: 8px; padding: 5px 10px; font-weight: 600; font-size: 12px; border: 1px solid; }
 .synenia-status-ok { background: #e6f2ea; color: #256b42; border-color: #a9d6b9; }
 .synenia-status-error { background: #fbeae8; color: #b42318; border-color: #e8a39b; }
 .synenia-status-write { background: #fbf1da; color: #7a5200; border-color: #e8c77a; }
@@ -647,7 +659,6 @@ li.is-error .synenia-checks-detail { color: #9a2016; }
 
 /* Two columns (0.54): the page grows to 1680 px; the right column goes under the left one when the page is
    narrower than 1180 px, its panels then side by side. The pattern for the other pages too. */
-.synenia-app:has(.synenia-access-page) { max-width: 1680px; }
 .synenia-access-page { container-type: inline-size; }
 .synenia-acc-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 .synenia-acc-work { min-width: 0; }
@@ -797,7 +808,6 @@ li.is-error .synenia-checks-detail { color: #9a2016; }
 }
 
 /* Routines: the page of one routine (Admin\Routine_View), schema C. Two columns from 1180px of room, the right one under the main one below that. */
-.synenia-app:has(.synenia-routine-view) { max-width: 1680px; }
 .synenia-routine-view { container-type: inline-size; display: flex; flex-direction: column; gap: 20px; }
 .synenia-routine-view > * { margin: 0; }
 .synenia-app .synenia-routine-view .synenia-card { margin: 0; padding: 24px 28px; border: 1px solid #e2e2e8; border-radius: 16px; box-shadow: none; }
@@ -985,3 +995,32 @@ a.synenia-routine-dot.is-on:hover, a.synenia-routine-dot.is-on:focus { backgroun
 .synenia-start-notice-actions { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
 .synenia-start-notice-actions form { margin: 0; }
 .synenia-start [id^="synenia-start-prompt-"] { font-family: inherit; font-size: 14px; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+
+/* #112: the states with an icon next to the word. */
+.synenia-status-ok::before, .synenia-status-error::before, .synenia-status-write::before, .synenia-status-muted::before { font: normal 14px/1 dashicons; }
+.synenia-status-ok::before { content: "\f147"; }
+.synenia-status-error::before { content: "\f534"; }
+.synenia-status-write::before { content: "\f531"; }
+.synenia-status-muted::before { content: "\f160"; }
+
+/* Settings › Integrations (#112): a tab per integration with a dot for its state, a card at a time, the bar to save. */
+.synenia-int-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; padding: 0 12px; background: #fff; border-radius: 12px 12px 0 0; border-bottom: 1px solid #e2e2e8; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.synenia-int:not(.is-tabs) .synenia-int-tabs { border-radius: 12px; }
+.synenia-int-tab { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: #565a6b; text-decoration: none; }
+.synenia-int-tab:hover { color: #1b1d2a; }
+.synenia-int-tab:focus { box-shadow: inset 0 0 0 2px #c9cae6; outline: none; }
+.synenia-int-tab.is-on { border-bottom-color: #4a4fa8; color: #1b1d2a; font-weight: 600; }
+.synenia-int-state { font-size: 12px; font-weight: 400; color: #646970; }
+.synenia-int-state.is-on { color: #256b42; }
+.synenia-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: #8c8f94; }
+.synenia-dot.is-on { background: #2e7d4f; }
+.synenia-dot.is-optional { background: #fff; box-shadow: inset 0 0 0 2px #8c8f94; }
+.synenia-int.is-tabs .synenia-int-tabs { margin-bottom: 0; }
+.synenia-int.is-tabs .synenia-integration { border-radius: 0 0 12px 12px; margin-top: 0; }
+.synenia-int .synenia-integration > h3 { font-size: 15px; margin-top: 0; }
+/* With script, until admin.js picks the tab, only the first card shows (no flash of all of them). */
+.synenia-js .synenia-int:not(.is-tabs) .synenia-integration ~ .synenia-integration { display: none; }
+.synenia-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 12px 22px; background: #fff; border-radius: 12px; box-shadow: 0 -1px 3px rgba(0, 0, 0, .08), 0 1px 3px rgba(0, 0, 0, .08); }
+.synenia-savebar-state { color: #565a6b; font-size: 13px; }
+.synenia-savebar.is-dirty { box-shadow: 0 0 0 1px #e8c77a; background: #fbf1da; }
+.synenia-savebar.is-dirty .synenia-savebar-state { color: #7a5200; font-weight: 600; }

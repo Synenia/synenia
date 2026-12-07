@@ -131,7 +131,7 @@ final class Traffic {
 			if ( strlen( $body ) <= self::MAX_BODY ) {
 				$summary = Mcp_Request::summary( $body, 200, null );
 				Caller::remember_client( self::session(), $summary['client'] );
-				Caller::remember_request( $summary['request'] );
+				Caller::remember_request( self::session(), $summary['request'] );
 			}
 		}
 		return $result;

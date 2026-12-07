@@ -144,13 +144,54 @@ final class File_Writer {
 			return null;
 		}
 		$why = self::uploads_name_refusal( basename( $absolute ), self::upload_extensions() )
-			?? \Synenia\Modules\Gutenberg\Abilities\Upload_Media::refusal( basename( $absolute ), $content );
+			?? \Synenia\Modules\Gutenberg\Abilities\Upload_Media::refusal( basename( $absolute ), $content )
+			?? self::image_bytes_refusal( basename( $absolute ), $content );
 		return null === $why ? null : new WP_Error( 'synenia_denied', str_replace( 'the media library does not take it', 'the uploads folder does not take it', $why ) );
 	}
 
-	/** Extensions WordPress takes in the media library, plus json (served as data, never as a page). */
+	/**
+	 * Extensions a server may run as code when they stand anywhere in a name (Apache with
+	 * AddHandler, as on cPanel: x.php.jpg runs as PHP). #79.
+	 */
+	const CODE = array( 'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'pht', 'phps', 'phar', 'pl', 'py', 'cgi', 'asp', 'aspx', 'jsp', 'sh' );
+
+	/** The first bytes of each kind of image, by extension (#79: a .jpg with HTML inside is not written). */
+	const IMAGE_BYTES = array(
+		'jpg'  => array( "\xFF\xD8\xFF" ),
+		'jpeg' => array( "\xFF\xD8\xFF" ),
+		'jpe'  => array( "\xFF\xD8\xFF" ),
+		'png'  => array( "\x89PNG\r\n\x1a\n" ),
+		'gif'  => array( 'GIF87a', 'GIF89a' ),
+		'bmp'  => array( 'BM' ),
+		'ico'  => array( "\0\0\1\0" ),
+		'tif'  => array( "II*\0", "MM\0*" ),
+		'tiff' => array( "II*\0", "MM\0*" ),
+	);
+
+	/**
+	 * Why the bytes are not the image the extension says, or null (#79): write-file in uploads
+	 * checks what upload-media gets from WordPress, which reads the bytes of an image. WebP must
+	 * be RIFF….WEBP, AVIF and HEIC an ISO box ftyp. Pure.
+	 */
+	public static function image_bytes_refusal( string $name, string $bytes ): ?string {
+		$extension = strtolower( (string) pathinfo( rtrim( $name, ". \t" ), PATHINFO_EXTENSION ) );
+		$ok        = null;
+		if ( isset( self::IMAGE_BYTES[ $extension ] ) ) {
+			$ok = false;
+			foreach ( self::IMAGE_BYTES[ $extension ] as $head ) {
+				$ok = $ok || 0 === strncmp( $bytes, $head, strlen( $head ) );
+			}
+		} elseif ( 'webp' === $extension ) {
+			$ok = 0 === strncmp( $bytes, 'RIFF', 4 ) && 'WEBP' === substr( $bytes, 8, 4 );
+		} elseif ( in_array( $extension, array( 'avif', 'heic', 'heif' ), true ) ) {
+			$ok = 'ftyp' === substr( $bytes, 4, 4 );
+		}
+		return false === $ok ? 'The content is not a .' . $extension . ' image (its first bytes say otherwise): the uploads folder only takes an image whose bytes match its name. Nothing was written.' : null;
+	}
+
+	/** Extensions WordPress lets this user put in the media library, plus json (served as data, never as a page). */
 	private static function upload_extensions(): array {
-		$types = function_exists( 'wp_get_mime_types' ) ? array_keys( wp_get_mime_types() ) : array();
+		$types = function_exists( 'get_allowed_mime_types' ) ? array_keys( get_allowed_mime_types() ) : array();
 		return array_merge( explode( '|', strtolower( implode( '|', $types ) ) ), array( 'json' ) );
 	}
 
@@ -174,6 +215,9 @@ final class File_Writer {
 			return 'In the uploads folder only files with an extension of the media library are written (jpg, png, pdf, css, json…): the server could send this one as a page. Nothing was written.';
 		}
 		foreach ( $parts as $part ) {
+			if ( in_array( $part, self::CODE, true ) ) {
+				return 'The name holds .' . $part . ' in the middle: some servers read every extension of a name, and would run it as code. Nothing was written.';
+			}
 			if ( in_array( $part, \Synenia\Modules\Gutenberg\Abilities\Upload_Media::PAGES, true ) || in_array( $part, \Synenia\Modules\Gutenberg\Abilities\Upload_Media::MARKUP, true ) ) {
 				return 'The name holds .' . $part . ' in the middle: some servers read every extension of a name, and would send it as a page. Nothing was written.';
 			}
@@ -400,6 +444,10 @@ final class File_Writer {
 			'exists'       => $exists,
 			'current_size' => $exists ? (int) filesize( $abs ) : 0,
 		);
+		if ( $exists && $plan['current_size'] > \Synenia\Journal\Targets\File_Target::MAX_BYTES ) {
+			// #108: the journal keeps no copy over 10 MB: the confirmation must not promise an undo.
+			$plan['backup'] = false;
+		}
 		$blocked = 'edit' === $action && Paths::wp_config() === $abs ? null : self::check_writable( $abs, 'delete' === $action );
 		if ( $blocked ) {
 			$plan['would_fail'] = $blocked->get_error_message();

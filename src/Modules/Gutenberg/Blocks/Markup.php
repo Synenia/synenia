@@ -28,6 +28,10 @@ final class Markup {
 	private static function block( array $node, array $registered ): string {
 		$name    = (string) $node['name'];
 		$attrs   = (array) ( $node['attrs'] ?? array() );
+		// #24: the editor marks an overlay colour chosen for a cover; written at once, the page does not change on the first save.
+		if ( 'core/cover' === $name && ( isset( $attrs['overlayColor'] ) || isset( $attrs['customOverlayColor'] ) ) && ! isset( $attrs['isUserOverlayColor'] ) ) {
+			$attrs['isUserOverlayColor'] = true;
+		}
 		$inner   = self::serialize( (array) ( $node['inner'] ?? array() ), $registered );
 		$html    = Templates::html( $name, $attrs, $inner );
 		$short   = 0 === strpos( $name, 'core/' ) ? substr( $name, 5 ) : $name;
@@ -78,7 +82,8 @@ final class Markup {
 	 * <!x>) is text.
 	 */
 	public static function rich_text( string $html ): string {
-		$tags  = '#(</?(?:' . implode( '|', Spec::INLINE_TAGS ) . ')\b[^>]*>)#i';
+		// A ">" inside quotes does not end the tag (as Spec::opening_tags() reads it).
+		$tags  = '#(</?(?:' . implode( '|', Spec::INLINE_TAGS ) . ')\b(?:"[^"]*"|\'[^\']*\'|[^"\'>])*>)#i';
 		$parts = preg_split( $tags, $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 		$out   = '';
 		foreach ( (array) $parts as $i => $part ) {
@@ -87,8 +92,8 @@ final class Markup {
 				continue;
 			}
 			$text = html_entity_decode( (string) $part, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-			// The editor writes the no-break space as &nbsp; when it reads a saved page back.
-			$out .= str_replace( array( '&', '<', "\u{00A0}" ), array( '&amp;', '&lt;', '&nbsp;' ), $text );
+			// The editor writes the no-break space as &nbsp; and > as &gt; when it reads a saved page back (PR #11).
+			$out .= str_replace( array( '&', '<', '>', "\u{00A0}" ), array( '&amp;', '&lt;', '&gt;', '&nbsp;' ), $text );
 		}
 		return $out;
 	}

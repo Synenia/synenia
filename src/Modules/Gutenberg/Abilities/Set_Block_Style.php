@@ -17,7 +17,7 @@ final class Set_Block_Style extends Ability {
 
 	public $name        = 'set-block-style';
 	public $label       = 'Set block style';
-	public $description = 'Creates, changes or removes a block style variation (e.g. "card" for core/group): a theme.json file in styles/ of the active theme, which WordPress registers by itself. Blocks then use it with className "is-style-<name>" instead of repeating the same attributes; the owner changes its look in Appearance › Editor › Styles › Blocks. Changing or removing one changes every block that uses it: requires confirm=true. Written only in a child theme (the next update of a theme deletes its files); on a network only by a super admin. Undoable from the journal.';
+	public $description = 'Creates, changes or removes a block style variation (e.g. "card" for core/group): a theme.json file in styles/ of the active theme, which WordPress registers by itself. Blocks then use it with className "is-style-<name>" instead of repeating the same attributes; the owner changes its look in Appearance › Editor › Styles › Blocks. Changing or removing one changes every block that uses it: requires confirm=true. Written in a child theme, or in the theme itself when it gets no updates from outside (agent-context theme.updates none: a theme made for the site); the next update of any other theme deletes its files; on a network only by a super admin. Undoable from the journal.';
 	public $category    = 'gutenberg';
 	public $risk        = Risk::DESTRUCTIVE;
 	public $frontend    = true;
@@ -29,7 +29,7 @@ final class Set_Block_Style extends Ability {
 				'name'   => array( 'type' => 'string', 'description' => 'Slug, e.g. "card": the class becomes is-style-card.' ),
 				'label'  => array( 'type' => 'string', 'description' => 'Name shown in the editor, e.g. "Card".' ),
 				'blocks' => array( 'type' => 'array', 'items' => array( 'type' => 'string' ), 'description' => 'Blocks that can use it, e.g. ["core/group"].' ),
-				'style'  => array( 'type' => 'object', 'description' => 'The look, as "styles" of theme.json: color, spacing, typography, border, shadow, dimensions, elements (e.g. elements.link.color.text).' ),
+				'style'  => array( 'type' => 'object', 'description' => 'The look, as "styles" of theme.json: color, spacing, typography, border, shadow, dimensions, elements (e.g. elements.link.color.text), and css for what the groups cannot say: declarations of the block, then rules starting with & (the block), one level, e.g. "overflow: hidden; & img { border-radius: 12px; }". No url(, @ rules, comments or backslash escapes; at most 2000 characters.' ),
 				'remove' => array( 'type' => 'boolean', 'default' => false, 'description' => 'Delete the variation; blocks that use it keep the class but lose the look.' ),
 			),
 			array( 'name' )

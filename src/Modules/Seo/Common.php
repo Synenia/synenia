@@ -19,7 +19,7 @@ final class Common {
 		if ( Seo::provider() !== $provider ) {
 			return array();
 		}
-		$list = array( new Abilities\Get_Meta(), new Abilities\Set_Meta() );
+		$list = array( new Abilities\Get_Meta(), new Abilities\Set_Meta(), new Abilities\Set_Home() );
 		foreach ( $list as $ability ) {
 			$ability->category = $module_id;
 		}

@@ -29,13 +29,14 @@ final class Update_Site_Identity extends Ability {
 	public $description = 'Sets site title, tagline, logo (site_logo, media id) and/or site icon (site_icon, square media id, at least 512 px). Visible at once: requires confirm=true. Undoable from the journal.';
 	public $category    = 'gutenberg';
 	public $risk        = Risk::DESTRUCTIVE;
+	public $aliases     = array( 'tagline' => 'description', 'motto' => 'description', 'name' => 'title' );
 	public $frontend    = true;
 
 	public function schema(): array {
 		return Schema::object(
 			array(
 				'title'       => array( 'type' => 'string' ),
-				'description' => array( 'type' => 'string' ),
+				'description' => array( 'type' => 'string', 'description' => 'The tagline (motto) of the site, under the title.' ),
 				'site_logo'   => array( 'type' => 'integer', 'minimum' => 0 ),
 				'site_icon'   => array( 'type' => 'integer', 'minimum' => 0 ),
 			)

@@ -161,6 +161,25 @@ final class Script_Guard {
 	}
 
 	/**
+	 * For the Confirmation routine (Ability::live_change() of the abilities of Synenia that check
+	 * what they write here): why writing this value needs the approval of the person, '' when it
+	 * holds no script or no add-on lets a script through even with approval (then check() refuses
+	 * it before). The add-on decides whether the script may go; the routine asks for it, so that
+	 * "the person confirms" holds here too and synenia-confirm shows the dialog.
+	 *
+	 * @param mixed $value What is written (a text or a nested value).
+	 */
+	public static function live_reason( $value ): string {
+		$found = self::found_in( $value );
+		if ( null === $found ) {
+			return '';
+		}
+		/** This filter is documented in check(). */
+		$allowed = apply_filters( \Synenia\Kernel\Extension::ALLOW_SCRIPTS, false, $found, array( 'confirm' => true ), 'synenia' );
+		return true === $allowed ? 'it writes a script (' . $found . '): code that runs in the browser of whoever opens the page' : '';
+	}
+
+	/**
 	 * The refusal for something the AI writes, or null when it holds no script or an add-on lets it
 	 * through.
 	 *

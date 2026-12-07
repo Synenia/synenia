@@ -19,7 +19,7 @@ final class List_Updates extends Ability {
 
 	public $name        = 'list-updates';
 	public $label       = 'List updates';
-	public $description = 'Updates available for WordPress core, plugins and themes, as WordPress last checked them (checked_at). For each plugin: current and available version, whether WordPress has the package (false usually means a missing or expired licence), whether the PHP version is enough. Pass refresh=true to ask WordPress.org again first.';
+	public $description = 'Updates available for WordPress core, plugins and themes, as WordPress last checked them (checked_at). For each plugin: current and available version, whether WordPress has the package (false usually means a missing or expired licence), whether the PHP version is enough, and update_after: the plugins in the list it needs, to update first. Pass refresh=true to ask WordPress.org again first.';
 	public $category    = 'site';
 
 	public function schema(): array {

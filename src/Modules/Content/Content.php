@@ -122,15 +122,21 @@ final class Content {
 			if ( ! metadata_exists( 'post', $post->ID, $only ) ) {
 				return new WP_Error( 'synenia_not_found', 'Post ' . $post->ID . ' has no meta ' . $only . '.' );
 			}
-			$all   = get_post_meta( $post->ID, $only );
+			$all = get_post_meta( $post->ID, $only );
+			if ( is_array( $all ) && count( $all ) > 1 ) {
+				// #79: a meta with more values (add_post_meta without unique): every value, each shortened.
+				$values = array();
+				foreach ( $all as $one ) {
+					list( $short ) = self::shorten( self::scrub_meta( maybe_unserialize( $one ), $only ) );
+					$values[]      = Export::value( $short );
+				}
+				return array( 'id' => $post->ID, 'meta_key' => $only, 'values' => $values );
+			}
 			$value = self::scrub_meta( maybe_unserialize( is_array( $all ) && $all ? $all[0] : '' ), $only );
 			if ( ! is_string( $value ) ) {
 				return array( 'id' => $post->ID, 'meta_key' => $only, 'value' => Export::value( $value ) );
 			}
 			$out = array_merge( array( 'id' => $post->ID, 'meta_key' => $only ), self::meta_piece( $value, max( 0, (int) ( $input['offset'] ?? 0 ) ), self::META_PIECE ) );
-			if ( is_array( $all ) && count( $all ) > 1 ) {
-				$out['values'] = count( $all ); // This meta has more values: the pieces are of the first one.
-			}
 			return $out;
 		}
 		if ( $input['include_meta'] ?? true ) {

@@ -169,6 +169,21 @@ final class Journal {
 	}
 
 	/**
+	 * A target that did not exist when the call began and was created by it (a post added by a
+	 * watched ability, #79): its state before is none, so undo removes it.
+	 */
+	public function add_created( Call $call, Target $target ): void {
+		if ( ! isset( $call->context['journal'] ) || isset( $call->context['journal'][ $target->key() ] ) ) {
+			return;
+		}
+		$call->context['journal'][ $target->key() ] = array(
+			'target'      => $target,
+			'before'      => null,
+			'before_hash' => self::hash( null ),
+		);
+	}
+
+	/**
 	 * Records a row for each target that changed.
 	 *
 	 * @return array|null ['ids', 'targets', 'undo', 'unrecorded'] or null when nothing changed.
@@ -306,6 +321,7 @@ final class Journal {
 		}
 		$before = self::decode( $row['before_state'] );
 		$lost   = $type instanceof Undo_Losses ? $type->losses( $row['target_id'], $before, $current ) : array();
+		$note   = $type instanceof Undo_Losses ? $type->undo_note( $row['target_id'], $before, $current ) : '';
 		if ( $lost && ! $force ) {
 			return new WP_Error(
 				'synenia_undo_conflict',
@@ -351,6 +367,9 @@ final class Journal {
 		);
 		if ( $lost ) {
 			$out['lost'] = $lost; // Deleted with force: the redo change puts them back.
+		}
+		if ( '' !== $note ) {
+			$out['note'] = $note;
 		}
 		return $out;
 	}

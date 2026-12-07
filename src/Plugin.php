@@ -43,6 +43,11 @@ final class Plugin {
 		Modules\Security_Ninja\Module::class,
 		Modules\WooCommerce\Module::class,
 		Modules\WPForms\Module::class,
+		Modules\Wp_Super_Cache\Module::class,
+		Modules\W3_Total_Cache\Module::class,
+		Modules\Litespeed_Cache\Module::class,
+		Modules\Wp_Rocket\Module::class,
+		Modules\Polylang\Module::class,
 	);
 
 	/** @var Module_Registry|null */
@@ -119,7 +124,7 @@ final class Plugin {
 	private static function built_in(): array {
 		return array(
 			new Kernel\Routines\Permissions(),
-			new Kernel\Routines\Confirmation( array( \Synenia\Connection\Confirm::class, 'person_required' ), array( \Synenia\Connection\Confirm::class, 'granted' ), array( self::journal(), 'may_run_php' ) ),
+			new Kernel\Routines\Confirmation( array( \Synenia\Connection\Confirm::class, 'person_required' ), array( \Synenia\Connection\Confirm::class, 'granted' ), array( self::journal(), 'may_run_php' ), array( \Synenia\Storage\Caller::class, 'session' ), static fn(): string => function_exists( 'wp_salt' ) ? wp_salt( 'nonce' ) . '|synenia-job' : '', array( \Synenia\Connection\Confirm::class, 'shown_rows' ), array( self::class, 'job_ledger' ) ),
 			new Kernel\Routines\Copy( self::journal() ),
 			new Kernel\Routines\Read_Back(),
 			Kernel\Routines\Site_Check::on_site(
@@ -137,6 +142,22 @@ final class Plugin {
 	 * here: the plugin builds it while it boots (plugins_loaded), before init, and the texts the
 	 * routines declare are translated.
 	 */
+	/**
+	 * #183 (1): the record of the jobs of the Confirmation routine, in a transient per job that
+	 * lasts as long as the job: the budget the job last gave. With $set, writes it first.
+	 */
+	public static function job_ledger( string $id, ?int $set = null ): ?int {
+		if ( ! function_exists( 'get_transient' ) ) {
+			return null;
+		}
+		$name = 'synenia_job_' . substr( $id, 0, 40 );
+		if ( null !== $set ) {
+			set_transient( $name, $set, Kernel\Routines\Confirmation::JOB_TTL );
+		}
+		$value = get_transient( $name );
+		return false === $value ? null : (int) $value;
+	}
+
 	public static function pipeline(): Pipeline {
 		if ( null === self::$pipeline ) {
 			self::$pipeline = new Pipeline( static fn(): Routine_Registry => self::routines() );
@@ -169,10 +190,7 @@ final class Plugin {
 		Connection\Doctor::init();
 		Connection\OAuth::init();
 		Connection\OAuth_Fallback::init();
-		// The updater from synenia.com is not in the package for WordPress.org (tools/build.sh --directory).
-		if ( class_exists( Update\Updater::class ) ) {
-			Update\Updater::init();
-		}
+		Update\Updater::init();
 		Storage\Cleanup::init();
 		Storage\Traffic::init();
 		Bridge\Observer::init();
@@ -213,6 +231,8 @@ final class Plugin {
 				$revoked[] = $row['user'] . ': ' . $row['name'];
 			}
 		}
+		// The preview links of drafts (#132) close too: they are accesses Synenia opened.
+		Modules\Content\Preview::revoke_all();
 		if ( $revoked ) {
 			Storage\Call_Log::record_event( 'accesses-revoked-on-deactivation', array( 'accesses' => implode( ', ', $revoked ) ) );
 		}

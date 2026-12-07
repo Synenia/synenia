@@ -27,35 +27,80 @@ final class Spec {
 		'core/list'      => array( 'ordered', 'type', 'start', 'reversed', 'className', 'anchor' ),
 		'core/list-item' => array( 'content', 'className', 'anchor' ),
 		'core/image'     => array( 'url', 'alt', 'caption', 'title', 'href', 'rel', 'linkClass', 'linkTarget', 'linkDestination', 'id', 'width', 'height', 'aspectRatio', 'scale', 'sizeSlug', 'align', 'className', 'anchor' ),
+		'core/separator' => array( 'align', 'className', 'anchor' ),
+		'core/spacer'    => array( 'height', 'className', 'anchor' ),
+		'core/details'   => array( 'summary', 'showContent', 'className', 'anchor' ),
+		'core/shortcode' => array( 'text' ),
+		// #24: navigation (a menu by ref, or links and submenus), icon of the library, cover.
+		'core/navigation'         => array( 'ref', 'textColor', 'backgroundColor', 'overlayMenu', 'overlayBackgroundColor', 'overlayTextColor', 'showSubmenuIcon', 'submenuVisibility', 'layout', 'align', 'ariaLabel', 'className', 'anchor' ),
+		'core/navigation-link'    => array( 'label', 'type', 'description', 'rel', 'id', 'opensInNewTab', 'url', 'title', 'kind', 'className', 'anchor' ),
+		'core/navigation-submenu' => array( 'label', 'type', 'description', 'rel', 'id', 'opensInNewTab', 'url', 'title', 'kind', 'className', 'anchor' ),
+		'core/icon'               => array( 'icon', 'flipHorizontal', 'flipVertical', 'rotation', 'align', 'ariaLabel', 'className', 'anchor' ),
+		'core/cover'              => array( 'url', 'id', 'alt', 'dimRatio', 'overlayColor', 'customOverlayColor', 'isUserOverlayColor', 'focalPoint', 'minHeight', 'minHeightUnit', 'gradient', 'contentPosition', 'isDark', 'tagName', 'sizeSlug', 'align', 'className', 'anchor' ),
 	);
 
-	/** A block that lives only inside another. */
+	/** A block that lives only inside others. */
 	const PARENTS = array(
-		'core/column' => 'core/columns',
-		'core/button' => 'core/buttons',
-		'core/list-item' => 'core/list',
+		'core/column'             => array( 'core/columns' ),
+		'core/button'             => array( 'core/buttons' ),
+		'core/list-item'          => array( 'core/list' ),
+		'core/navigation-link'    => array( 'core/navigation', 'core/navigation-submenu' ),
+		'core/navigation-submenu' => array( 'core/navigation', 'core/navigation-submenu' ),
 	);
 
-	/** Blocks with children, and the only child some of them take. */
-	const WITH_CHILDREN = array( 'core/group', 'core/columns', 'core/column', 'core/buttons', 'core/list', 'core/list-item' );
+	/** Blocks with children, and the only children some of them take. */
+	const WITH_CHILDREN = array( 'core/group', 'core/columns', 'core/column', 'core/buttons', 'core/list', 'core/list-item', 'core/details', 'core/navigation', 'core/navigation-submenu', 'core/cover' );
 	const ONLY_CHILD    = array(
-		'core/columns'   => 'core/column',
-		'core/buttons'   => 'core/button',
-		'core/list'      => 'core/list-item',
-		'core/list-item' => 'core/list',
+		'core/columns'            => array( 'core/column' ),
+		'core/buttons'            => array( 'core/button' ),
+		'core/list'               => array( 'core/list-item' ),
+		'core/list-item'          => array( 'core/list' ),
+		'core/navigation'         => array( 'core/navigation-link', 'core/navigation-submenu' ),
+		'core/navigation-submenu' => array( 'core/navigation-link', 'core/navigation-submenu' ),
+	);
+
+	/** Blocks with no "visibility" support: hiding them per device does nothing on the site. */
+	const NO_VISIBILITY = array( 'core/html', 'core/shortcode' );
+
+	/** Devices of metadata.blockVisibility.viewport (WordPress 7.1: phone up to 480px, tablet up to 782px). */
+	const VIEWPORTS = array( 'mobile', 'tablet', 'desktop' );
+
+	/** Attributes that hold the slug of a theme preset, on blocks where they are their own attributes (not supports). */
+	const SLUGS = array( 'textColor', 'backgroundColor', 'overlayBackgroundColor', 'overlayTextColor', 'overlayColor', 'gradient', 'sizeSlug' );
+
+	/** Blocks whose layout is only flex. */
+	const FLEX_ONLY = array( 'core/buttons', 'core/navigation' );
+
+	/** The positions of the content of a cover (WordPress 7.1). */
+	const COVER_POSITIONS = array(
+		'top left'      => 'is-position-top-left',
+		'top center'    => 'is-position-top-center',
+		'top right'     => 'is-position-top-right',
+		'center left'   => 'is-position-center-left',
+		'center center' => 'is-position-center-center',
+		'center'        => 'is-position-center-center',
+		'center right'  => 'is-position-center-right',
+		'bottom left'   => 'is-position-bottom-left',
+		'bottom center' => 'is-position-bottom-center',
+		'bottom right'  => 'is-position-bottom-right',
 	);
 
 	/** Tags allowed in rich text (paragraph and heading content, button text). */
 	const INLINE_TAGS = array( 'a', 'strong', 'em', 'b', 'i', 'br', 'code', 'span', 'mark', 's', 'sub', 'sup' );
 
 	/** Rich-text attributes. */
-	const RICH = array( 'content', 'text', 'caption' );
+	const RICH = array( 'content', 'text', 'caption', 'summary', 'label' );
 
 	/** Attributes that hold a link. */
 	const URLS = array( 'url', 'href' );
 
-	/** Alignments of the image (the other blocks take wide and full). */
-	const IMAGE_ALIGN = array( 'left', 'center', 'right', 'wide', 'full' );
+	/** Alignments of the blocks that take more than wide and full. */
+	const ALIGNS = array(
+		'core/image'     => array( 'left', 'center', 'right', 'wide', 'full' ),
+		'core/cover'     => array( 'left', 'center', 'right', 'wide', 'full' ),
+		'core/separator' => array( 'center', 'wide', 'full' ),
+		'core/icon'      => array( 'left', 'center', 'right' ),
+	);
 
 	const MAX_DEPTH = 20;
 
@@ -67,6 +112,10 @@ final class Spec {
 		'align'             => array( 'wide', 'full' ),
 		'tagName'           => array( 'div', 'section', 'header', 'footer', 'main', 'aside', 'article' ),
 		'verticalAlignment' => array( 'top', 'center', 'bottom' ),
+		'overlayMenu'       => array( 'never', 'mobile', 'always' ),
+		'kind'              => array( 'custom', 'post-type', 'taxonomy' ),
+		'rotation'          => array( 0, 90, 180, 270 ),
+		'minHeightUnit'     => array( 'px', 'em', 'rem', 'vh', 'vw', '%' ),
 	);
 
 	/**
@@ -86,7 +135,8 @@ final class Spec {
 
 	/** The patterns of CSS_ATTRS. */
 	const CSS_KINDS = array(
-		'length'  => '/^(?:auto|\d+(?:\.\d+)?(?:px|%|em|rem|vw|vh|ch)?)$/',
+		// PR #11: a number without unit ("50") is no CSS length: the browser drops flex-basis:50.
+		'length'  => '/^(?:auto|0|\d+(?:\.\d+)?(?:px|%|em|rem|vw|vh|ch))$/',
 		'ratio'   => '/^(?:auto|\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)$/',
 		'fit'     => '/^(?:cover|contain|fill|none|scale-down)$/',
 		'keyword' => '/^[a-z][a-z-]{0,40}$/',
@@ -106,6 +156,18 @@ final class Spec {
 		'flex'        => array( 'orientation', 'justifyContent', 'flexWrap', 'verticalAlignment' ),
 		'grid'        => array( 'columnCount', 'minimumColumnWidth' ),
 	);
+
+	/** PR #11: the values of the layout the editor writes; sizes are CSS values, columnCount a number. */
+	const LAYOUT_VALUES = array(
+		'constrained' => array( 'justifyContent' => array( 'left', 'center', 'right' ) ),
+		'flex'        => array(
+			'orientation'       => array( 'horizontal', 'vertical' ),
+			'justifyContent'    => array( 'left', 'center', 'right', 'space-between', 'stretch' ),
+			'flexWrap'          => array( 'wrap', 'nowrap' ),
+			'verticalAlignment' => array( 'top', 'center', 'bottom', 'stretch', 'space-between' ),
+		),
+	);
+	const LAYOUT_SIZES = array( 'contentSize', 'wideSize', 'minimumColumnWidth' );
 
 	/**
 	 * @param array[] $nodes      Nodes {name, attrs, inner}.
@@ -161,11 +223,11 @@ final class Spec {
 		if ( ! isset( self::BLOCKS[ $name ] ) ) {
 			return self::error( $path, ( '' === $name ? 'a block needs a name.' : $name . ' is not supported yet.' ) . ' Supported: ' . implode( ', ', array_keys( self::BLOCKS ) ) . '. For any other block use content.' );
 		}
-		if ( isset( self::PARENTS[ $name ] ) && self::PARENTS[ $name ] !== $parent ) {
-			return self::error( $path, $name . ' goes only inside ' . self::PARENTS[ $name ] . '.' );
+		if ( isset( self::PARENTS[ $name ] ) && ! in_array( $parent, self::PARENTS[ $name ], true ) ) {
+			return self::error( $path, $name . ' goes only inside ' . implode( ' or ', self::PARENTS[ $name ] ) . '.' );
 		}
-		if ( isset( self::ONLY_CHILD[ (string) $parent ] ) && self::ONLY_CHILD[ (string) $parent ] !== $name ) {
-			return self::error( $path, $parent . ' takes only ' . self::ONLY_CHILD[ (string) $parent ] . ' blocks.' );
+		if ( isset( self::ONLY_CHILD[ (string) $parent ] ) && ! in_array( $name, self::ONLY_CHILD[ (string) $parent ], true ) ) {
+			return self::error( $path, $parent . ' takes only ' . implode( ' and ', self::ONLY_CHILD[ (string) $parent ] ) . ' blocks.' );
 		}
 		$attrs = $node['attrs'] ?? array();
 		if ( ! is_array( $attrs ) ) {
@@ -185,15 +247,26 @@ final class Spec {
 		if ( $inner && ! in_array( $name, self::WITH_CHILDREN, true ) ) {
 			return self::error( $path . '.inner', $name . ' takes no inner blocks.' );
 		}
+		if ( $inner && 'core/navigation' === $name && isset( $attrs['ref'] ) ) {
+			return self::error( $path . '.inner', 'core/navigation takes a menu (ref) or its links (inner), not both.' );
+		}
 		return $inner ? self::nodes( $inner, $registered, $path . '.inner', $name, $depth + 1 ) : null;
 	}
 
 	/** Attributes Synenia writes for a block: its own and the design ones it supports. */
 	public static function attributes( string $name ): array {
-		return array_merge( self::BLOCKS[ $name ] ?? array(), Supports::attributes( $name ) );
+		$metadata = isset( self::BLOCKS[ $name ] ) && ! in_array( $name, self::NO_VISIBILITY, true ) ? array( 'metadata' ) : array();
+		return array_merge( self::BLOCKS[ $name ] ?? array(), Supports::attributes( $name ), $metadata );
 	}
 
 	private static function attribute( string $name, string $key, $value, array $definition, string $path ): ?\WP_Error {
+		// #41: the alignment of the text is style.typography.textAlign; say it where the AI looks for it.
+		if ( in_array( $name, Supports::TEXT_ALIGN, true ) && ( 'textAlign' === $key || ( 'align' === $key && in_array( $value, Supports::TEXT_ALIGN_VALUES, true ) ) ) ) {
+			return self::error( $path, $key . ' ' . ( 'align' === $key ? 'takes wide or full (the width of the block)' : 'is not written by Synenia' ) . '. To align the text use style: {"typography": {"textAlign": "' . ( is_string( $value ) && in_array( $value, Supports::TEXT_ALIGN_VALUES, true ) ? $value : 'center' ) . '"}}.' );
+		}
+		if ( 'metadata' === $key && in_array( $name, self::NO_VISIBILITY, true ) ) {
+			return self::error( $path, $name . ' has no visibility per device in WordPress: put it in a group and hide the group.' );
+		}
 		$supported = self::attributes( $name );
 		if ( ! in_array( $key, $supported, true ) || ! isset( $definition[ $key ] ) ) {
 			$why = isset( $definition[ $key ] ) ? 'is not supported yet by Synenia' : 'is not an attribute of ' . $name;
@@ -214,16 +287,20 @@ final class Spec {
 				'fit'     => 'cover, contain, fill, none or scale-down',
 				'keyword' => 'a list style such as "upper-roman"',
 			);
-			return self::error( $path, $key . ' takes ' . $examples[ $kind ] . ', nothing else.' );
+			$spaces = trim( $value ) !== $value ? ' Remove the spaces or line breaks around the value.' : '';
+			return self::error( $path, $key . ' takes ' . $examples[ $kind ] . ', nothing else.' . $spaces );
 		}
-		if ( 'core/image' === $name && 'align' === $key && ! in_array( $value, self::IMAGE_ALIGN, true ) ) {
-			return self::error( $path, 'align must be one of: ' . implode( ', ', self::IMAGE_ALIGN ) . '.' );
+		if ( 'align' === $key && isset( self::ALIGNS[ $name ] ) && ! in_array( $value, self::ALIGNS[ $name ], true ) ) {
+			return self::error( $path, 'align of ' . $name . ' must be one of: ' . implode( ', ', self::ALIGNS[ $name ] ) . '.' );
+		}
+		if ( 'metadata' === $key ) {
+			return self::metadata( $value, $path );
 		}
 		$def = (array) $definition[ $key ];
 		if ( ! self::has_type( $value, $def['type'] ?? null ) ) {
 			return self::error( $path, $key . ' must be of type ' . implode( ' or ', (array) ( $def['type'] ?? 'any' ) ) . '.' );
 		}
-		$allowed = 'core/image' === $name && 'align' === $key ? null : ( self::VALUES[ $key ] ?? ( $def['enum'] ?? null ) );
+		$allowed = 'align' === $key && isset( self::ALIGNS[ $name ] ) ? null : ( self::VALUES[ $key ] ?? ( $def['enum'] ?? null ) );
 		if ( is_array( $allowed ) && ! in_array( $value, $allowed, true ) ) {
 			return self::error( $path, $key . ' must be one of: ' . implode( ', ', array_map( 'strval', $allowed ) ) . '.' );
 		}
@@ -233,11 +310,42 @@ final class Spec {
 		if ( 'className' === $key && ! preg_match( '/^[A-Za-z0-9_ -]*$/', (string) $value ) ) {
 			return self::error( $path, 'className takes only letters, digits, -, _ and spaces.' );
 		}
+		if ( 'className' === $key && '' === trim( (string) $value ) ) { // PR #11: the editor would keep an empty className in the comment.
+			return self::error( $path, 'className is empty: leave it out.' );
+		}
+		if ( in_array( $key, self::SLUGS, true ) && ! preg_match( '/^[a-z0-9][a-z0-9-]*$/', (string) $value ) ) {
+			return self::error( $path, $key . ' must be the slug of a theme preset (lowercase letters, digits and -).' );
+		}
+		if ( 'core/navigation-link' === $name || 'core/navigation-submenu' === $name ) {
+			if ( 'type' === $key && ! preg_match( '/^[a-z][a-z0-9_-]{0,40}$/', (string) $value ) ) {
+				return self::error( $path, 'type takes the kind of the linked item, e.g. page, post, category or custom.' );
+			}
+		}
+		if ( 'core/icon' === $name && 'icon' === $key ) {
+			return self::icon( (string) $value, $path );
+		}
+		if ( 'core/cover' === $name ) {
+			$why = self::cover( $key, $value );
+			if ( null !== $why ) {
+				return self::error( $path, $why );
+			}
+		}
 		if ( 'anchor' === $key && ! preg_match( '/^[A-Za-z][A-Za-z0-9_:.-]*$/', (string) $value ) ) {
 			return self::error( $path, 'anchor must start with a letter and hold only letters, digits, -, _, : and .' );
 		}
 		if ( 'layout' === $key ) {
 			return self::layout( $name, (array) $value, $path );
+		}
+		if ( 'ref' === $key && ( ! is_int( $value ) || $value < 1 || ( function_exists( 'get_post_type' ) && 'wp_navigation' !== get_post_type( $value ) ) ) ) {
+			return self::error( $path, 'ref takes the id of an existing navigation menu (wp_navigation), e.g. 56: synenia/list-content with post_type wp_navigation lists them.' );
+		}
+		if ( 'core/shortcode' === $name ) {
+			// #41: the text of a shortcode block is one or more shortcodes, never HTML.
+			return is_string( $value ) && preg_match( '/^\s*(\[[^\[\]<>]+\]\s*)+$/', $value ) ? null : self::error( $path, 'the shortcode block takes only shortcodes, e.g. [contact-form-7 id="5"], without HTML.' );
+		}
+		if ( 'core/spacer' === $name && 'height' === $key ) {
+			$why = Supports::value( $value, $path );
+			return null === $why && is_string( $value ) && preg_match( '/^\d+(\.\d+)?(px|rem|em|vh)$/', $value ) ? null : self::error( $path, 'height of a spacer takes a size such as "40px" or "2rem".' );
 		}
 		if ( in_array( $key, self::RICH, true ) && 'core/html' !== $name ) {
 			return self::rich( (string) $value, $path );
@@ -249,9 +357,11 @@ final class Spec {
 	}
 
 	private static function layout( string $name, array $layout, string $path ): ?\WP_Error {
-		$type = (string) ( $layout['type'] ?? ( 'core/buttons' === $name ? 'flex' : '' ) );
-		if ( ! isset( self::LAYOUTS[ $type ] ) || ( 'core/buttons' === $name && 'flex' !== $type ) ) {
-			return self::error( $path, 'layout type must be one of: ' . ( 'core/buttons' === $name ? 'flex' : implode( ', ', array_keys( self::LAYOUTS ) ) ) . '.' );
+		$flex = in_array( $name, self::FLEX_ONLY, true );
+		$type = $layout['type'] ?? ( $flex ? 'flex' : '' );
+		// PR #11: a type that is not text (a list, a number) is refused, without a PHP warning.
+		if ( ! is_string( $type ) || ! isset( self::LAYOUTS[ $type ] ) || ( $flex && 'flex' !== $type ) ) {
+			return self::error( $path, 'layout type must be one of: ' . ( $flex ? 'flex' : implode( ', ', array_keys( self::LAYOUTS ) ) ) . '.' );
 		}
 		foreach ( $layout as $key => $value ) {
 			if ( 'type' === $key ) {
@@ -260,12 +370,74 @@ final class Spec {
 			if ( ! in_array( $key, self::LAYOUTS[ $type ], true ) || ! ( is_scalar( $value ) || null === $value ) ) {
 				return self::error( $path . '.' . $key, 'layout ' . $type . ' takes: ' . ( implode( ', ', self::LAYOUTS[ $type ] ) ?: 'nothing but type' ) . ', with plain values.' );
 			}
-			if ( is_string( $value ) ) {
+			if ( null === $value ) { // The editor writes minimumColumnWidth: null for a grid with a column count.
+				continue;
+			}
+			$allowed = self::LAYOUT_VALUES[ $type ][ $key ] ?? null;
+			if ( null !== $allowed && ! in_array( $value, $allowed, true ) ) {
+				return self::error( $path . '.' . $key, $key . ' of a ' . $type . ' layout must be one of: ' . implode( ', ', $allowed ) . '.' );
+			}
+			if ( 'columnCount' === $key && ( ! is_int( $value ) || $value < 1 || $value > 16 ) ) {
+				return self::error( $path . '.' . $key, 'columnCount must be a whole number from 1 to 16.' );
+			}
+			if ( in_array( $key, self::LAYOUT_SIZES, true ) ) {
 				$why = Supports::value( $value, $key );
 				if ( null !== $why ) {
 					return self::error( $path . '.' . $key, $why );
 				}
 			}
+		}
+		return null;
+	}
+
+	/**
+	 * metadata: only blockVisibility (#24), as the editor of WordPress 7.1 writes it: false (hidden
+	 * everywhere) or {"viewport": {"mobile": false, "tablet": false, "desktop": false}}.
+	 */
+	private static function metadata( $value, string $path ): ?\WP_Error {
+		$example = ' E.g. {"blockVisibility": {"viewport": {"mobile": false}}} hides the block on phones (up to 480px), or {"blockVisibility": false} everywhere.';
+		if ( ! is_array( $value ) || array( 'blockVisibility' ) !== array_keys( $value ) ) {
+			return self::error( $path, 'metadata takes only blockVisibility.' . $example );
+		}
+		$visibility = $value['blockVisibility'];
+		if ( false === $visibility ) {
+			return null;
+		}
+		$viewport = is_array( $visibility ) && array( 'viewport' ) === array_keys( $visibility ) ? $visibility['viewport'] : null;
+		if ( ! is_array( $viewport ) || ! $viewport || array_diff( array_map( 'strval', array_keys( $viewport ) ), self::VIEWPORTS ) || array_filter( $viewport, static fn( $v ): bool => ! is_bool( $v ) ) ) {
+			return self::error( $path . '.blockVisibility', 'takes false, or viewport with mobile, tablet, desktop set to true or false.' . $example );
+		}
+		return null;
+	}
+
+	/** The name of an icon of the icon library of WordPress (7.1: core/icon), registered on this site when WordPress is there. */
+	private static function icon( string $value, string $path ): ?\WP_Error {
+		if ( ! preg_match( '#^[a-z0-9-]+/[a-z0-9-]+$#', $value ) ) {
+			return self::error( $path, 'icon takes the name of an icon of the library, e.g. "core/arrow-right". For a drawing of your own use an image (SVG from the media library) or an HTML block with a clean SVG.' );
+		}
+		if ( class_exists( '\WP_Icons_Registry' ) && ! \WP_Icons_Registry::get_instance()->is_registered( $value ) ) {
+			return self::error( $path, 'there is no icon "' . $value . '" on this site. The editor lists the icons of the library (core/…).' );
+		}
+		return null;
+	}
+
+	/** Why a value of a cover cannot be written, or null (#24: only an image or a colour behind the content). */
+	private static function cover( string $key, $value ): ?string {
+		switch ( $key ) {
+			case 'dimRatio':
+				return is_int( $value ) && $value >= 0 && $value <= 100 ? null : 'dimRatio takes a whole number from 0 to 100 (the opacity of the overlay).';
+			case 'contentPosition':
+				return is_string( $value ) && isset( self::COVER_POSITIONS[ $value ] ) ? null : 'contentPosition must be one of: ' . implode( ', ', array_keys( self::COVER_POSITIONS ) ) . '.';
+			case 'focalPoint':
+				$ok = is_array( $value ) && array( 'x', 'y' ) === array_keys( $value ) && ( is_int( $value['x'] ) || is_float( $value['x'] ) ) && ( is_int( $value['y'] ) || is_float( $value['y'] ) ) && $value['x'] >= 0 && $value['x'] <= 1 && $value['y'] >= 0 && $value['y'] <= 1;
+				return $ok ? null : 'focalPoint takes {"x": 0.5, "y": 0.5}, numbers from 0 to 1.';
+			case 'minHeight':
+				return ( is_int( $value ) || is_float( $value ) ) && $value > 0 ? null : 'minHeight takes a positive number, with its unit in minHeightUnit.';
+			case 'customOverlayColor':
+				return Supports::value( $value, 'customOverlayColor' );
+			case 'sizeSlug':
+			case 'alt':
+				return is_string( $value ) ? null : $key . ' must be text.';
 		}
 		return null;
 	}
@@ -284,6 +456,9 @@ final class Spec {
 		// Read as the browser reads them (second round): a ">" inside quotes does not end the tag, and
 		// "/" separates attributes like a space. With WordPress, its HTML API reads them too.
 		foreach ( array_merge( self::opening_tags( $html ), self::opening_tags_by_api( $html ) ) as $one ) {
+			if ( ! empty( $one['unclosed'] ) ) { // #79: the browser would read the rest of the text as the value.
+				return self::error( $path, 'an attribute of <' . $one['tag'] . '> opens a quote that does not close: close it or remove the attribute.' );
+			}
 			$tag     = $one['tag'];
 			$allowed = self::INLINE_ATTRS[ $tag ] ?? self::INLINE_ATTRS['*'];
 			foreach ( $one['attrs'] as $attr => $value ) {
@@ -318,8 +493,9 @@ final class Spec {
 			while ( $i < $len && false === strpos( " \t\n\r\f/>", $html[ $i ] ) ) {
 				++$i;
 			}
-			$tag   = strtolower( substr( $html, $start, $i - $start ) );
-			$attrs = array();
+			$tag      = strtolower( substr( $html, $start, $i - $start ) );
+			$attrs    = array();
+			$unclosed = false;
 			while ( $i < $len && '>' !== $html[ $i ] ) {
 				if ( false !== strpos( " \t\n\r\f/", $html[ $i ] ) ) {
 					++$i;
@@ -342,10 +518,11 @@ final class Spec {
 					}
 					if ( $i < $len && ( '"' === $html[ $i ] || "'" === $html[ $i ] ) ) {
 						$quote = $html[ $i ];
-						$end   = strpos( $html, $quote, $i + 1 );
-						$end   = false === $end ? $len : $end;
-						$value = substr( $html, $i + 1, $end - $i - 1 );
-						$i     = $end + 1;
+						$end      = strpos( $html, $quote, $i + 1 );
+						$unclosed = $unclosed || false === $end;
+						$end      = false === $end ? $len : $end;
+						$value    = substr( $html, $i + 1, $end - $i - 1 );
+						$i        = min( $end + 1, $len );
 					} else {
 						$start = $i;
 						while ( $i < $len && false === strpos( " \t\n\r\f>", $html[ $i ] ) ) {
@@ -358,7 +535,10 @@ final class Spec {
 					$attrs[ $name ] = $value; // The browser keeps the first of two attributes with one name.
 				}
 			}
-			$out[] = array( 'tag' => $tag, 'attrs' => $attrs );
+			$out[] = array( 'tag' => $tag, 'attrs' => $attrs ) + ( $unclosed ? array( 'unclosed' => true ) : array() );
+			if ( $i >= $len ) {
+				break;
+			}
 		}
 		return $out;
 	}

@@ -17,9 +17,10 @@ final class Read_File extends Ability {
 
 	public $name        = 'read-file';
 	public $label       = 'Read file';
-	public $description = 'Reads a text file under the WordPress root, by line range. wp-config.php is returned with secrets redacted.';
+	public $description = 'Reads a text file under the WordPress root, by line range: offset is the first line (1-based), limit how many lines. wp-config.php is returned with secrets redacted.';
 	public $category    = 'files';
 	public $risk        = Risk::READ;
+	public $aliases     = array( 'start' => 'offset', 'line' => 'offset', 'lines' => 'limit' );
 
 	public function schema(): array {
 		return Schema::object(

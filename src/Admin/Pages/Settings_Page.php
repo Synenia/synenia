@@ -194,7 +194,7 @@ final class Settings_Page {
 			(bool) $settings['oauth'],
 			__( 'Allow AI apps to connect by signing in (OAuth)', 'synenia' ),
 			$oauth_ready ? __( 'Claude, on the web and on the phone, can connect to this site. ChatGPT also needs the box below.', 'synenia' ) : __( 'Not available: this copy of Synenia was built without the OAuth library.', 'synenia' ),
-			$oauth_ready ? __( 'For Claude and ChatGPT on the web and on the phone, which cannot use a password: each person adds this site as a connector, signs in to WordPress and approves. The connection is listed in Access under their user and works with their role and permissions. The site must be reachable from the internet over HTTPS.', 'synenia' ) : '',
+			$oauth_ready ? __( 'For Claude and ChatGPT on the web and on the phone, which cannot use a password: each person adds this site as a connector, signs in to WordPress and presses Allow. The connection is listed in Access under their user and works with their role and permissions. The site must be reachable from the internet over HTTPS.', 'synenia' ) : '',
 			! $oauth_ready
 		);
 		if ( $oauth_ready ) {
@@ -203,7 +203,7 @@ final class Settings_Page {
 				(bool) $settings['oauth_chatgpt'],
 				__( 'Allow ChatGPT too', 'synenia' ),
 				__( 'ChatGPT can connect by signing in, like Claude. It needs the box above. Switching it off disconnects the ChatGPT connections already made.', 'synenia' ),
-				__( 'Off by default, so a site that turned sign-in on for Claude does not start accepting ChatGPT with an update. ChatGPT connects with the same rules: each person signs in and approves, and the AI gets their role and permissions. It needs the OAuth documents in /.well-known/ to reach WordPress (see the checks in Access).', 'synenia' )
+				__( 'Off by default, so a site that turned sign-in on for Claude does not start accepting ChatGPT with an update. ChatGPT connects with the same rules: each person signs in and presses Allow, and the AI gets their role and permissions. It needs the OAuth documents in /.well-known/ to reach WordPress (see the checks in Access).', 'synenia' )
 			);
 		}
 		if ( $elsewhere ) {
@@ -223,13 +223,13 @@ final class Settings_Page {
 
 	/**
 	 * Which content types of the theme and the other plugins the AI may edit, besides pages and posts:
-	 * with the same draft copy, publish step, change journal and undo.
+	 * with the same autosave, publish step, change journal and undo.
 	 */
 	private static function tab_content(): void {
 		$candidates = \Synenia\Modules\Gutenberg\Content::candidates();
 		$chosen     = (array) Settings::get( 'content_types' );
 		echo '<h2>' . esc_html__( 'Content types', 'synenia' ) . '</h2>';
-		echo View::muted( __( 'The AI always edits pages and posts. Tick the other content types it may edit too.', 'synenia' ), __( 'They work like pages: a published item is changed in a draft copy and goes live only with publish-draft, after a yes; every change is in the change journal and can be undone. Only content types of the theme and of other plugins that are public and use the editor are listed; templates of page builders are left out. An AI cannot change this list.', 'synenia' ) ); // phpcs:ignore
+		echo View::muted( __( 'The AI always edits pages and posts. Tick the other content types it may edit too.', 'synenia' ), __( 'They work like pages: a change to a published item is saved as its autosave, the one WordPress offers in the editor, and goes live only with publish-draft, after a yes; every change is in the change journal and can be undone. Only content types of the theme and of other plugins that are public and use the editor are listed; templates of page builders are left out. An AI cannot change this list.', 'synenia' ) ); // phpcs:ignore
 		if ( ! $candidates ) {
 			echo '<p>' . esc_html__( 'This site has no other content types.', 'synenia' ) . '</p>';
 			return;

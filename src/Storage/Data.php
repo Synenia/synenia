@@ -45,6 +45,7 @@ final class Data {
 		'synenia_seen_areas'         => self::ALWAYS,  // Areas of other plugins seen in the permissions.
 		'synenia_snippets_test_key'  => self::ALWAYS,  // Signs the tokens of the test-only snippets (Synenia Pro).
 		'synenia_inspect_key'        => self::ALWAYS,  // Signs the requests render-page inspects (template and PHP errors).
+		'synenia_preview_links'      => self::ALWAYS,  // Preview links of drafts (sha256 of the token, post, who, until).
 		'synenia_snippets_not_loaded' => self::ALWAYS, // The set of snippets the Log heard were not loaded (Safety\Snippets_Move).
 		// Diagnostics.
 		'synenia_connection_check'   => self::ALWAYS,

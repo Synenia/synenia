@@ -26,6 +26,8 @@ final class Access_Handler implements Handler {
 			'access_oauth_on' => 'handle_access_oauth_on',
 			'access_map_clear' => 'handle_access_map_clear',
 			'access_checks_run' => 'handle_access_checks_run',
+			'preview_revoke' => 'handle_preview_revoke',
+			'preview_revoke_all' => 'handle_preview_revoke_all',
 		);
 	}
 
@@ -36,6 +38,7 @@ final class Access_Handler implements Handler {
 			'access_revoked' => array( __( 'Disconnected: that AI app can no longer reach this site.', 'synenia' ), false ),
 			'oauth_on' => array( __( 'Sign-in is on. People can now connect by signing in with WordPress.', 'synenia' ), false ),
 			'checks_run' => array( __( 'Checks run again.', 'synenia' ), false ),
+			'preview_revoked' => array( __( 'Preview link closed: it no longer opens the draft.', 'synenia' ), false ),
 			'map_cleared' => array( __( 'Limits removed. This person\'s AI can use everything their role allows.', 'synenia' ), false ),
 		);
 	}
@@ -67,6 +70,29 @@ final class Access_Handler implements Handler {
 		}
 		\Synenia\Storage\Call_Log::record_event( 'access-revoked', array( 'access' => $row['name'], 'user' => $row['user'] ) );
 		return 'access_revoked';
+	}
+
+	/** Revokes one preview link of a draft (#132), by the sha256 of its token. */
+	public static function handle_preview_revoke( array $post ): string {
+		if ( ! \Synenia\Policy\Access::can_manage() ) {
+			return 'forbidden';
+		}
+		$link = \Synenia\Modules\Content\Preview::revoke( preg_replace( '/[^a-f0-9]/', '', (string) ( $post['preview_id'] ?? '' ) ) );
+		if ( ! $link ) {
+			return 'forbidden';
+		}
+		\Synenia\Storage\Call_Log::record_event( 'preview-link-revoked', array( 'post' => (int) $link['post'] ) );
+		return 'preview_revoked';
+	}
+
+	/** Revokes every preview link of drafts (#132). */
+	public static function handle_preview_revoke_all( array $post ): string {
+		unset( $post );
+		if ( ! \Synenia\Policy\Access::can_manage() ) {
+			return 'forbidden';
+		}
+		\Synenia\Storage\Call_Log::record_event( 'preview-links-revoked', array( 'links' => \Synenia\Modules\Content\Preview::revoke_all() ) );
+		return 'preview_revoked';
 	}
 
 	/**
@@ -112,6 +138,9 @@ final class Access_Handler implements Handler {
 
 	/** Removes every limit of a person. Works on any level: a saved map always applies, and anyone may lift it. */
 	public static function handle_access_map_clear( array $post ): string {
+		if ( ! \Synenia\Policy\Access::can_manage() ) { // #79: the check of the handler, not only the one of the dispatch.
+			return 'forbidden';
+		}
 		$user = get_userdata( (int) ( $post['user_id'] ?? 0 ) );
 		if ( ! $user ) {
 			return 'forbidden';

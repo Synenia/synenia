@@ -309,10 +309,13 @@ final class Journal_Detail {
 	 *
 	 * @return array{0: string, 1: string}|null Label, tone; null for no badge.
 	 */
-	public static function step_badge( array $step ): ?array {
+	public static function step_badge( array $step, bool $dry = false ): ?array {
 		$status = (string) ( $step['status'] ?? '' );
+		if ( $dry && 'dry_run' === self::stage_of( $step ) && 'stop' === $status ) {
+			return array( __( 'plan returned, nothing changed', 'synenia' ), 'ok' ); // #29: the expected outcome.
+		}
 		if ( 'skip' === $status && ! empty( $step['missing'] ) ) {
-			return array( __( 'did not run', 'synenia' ), 'muted' );
+			return $dry ? array( __( 'not part of a dry run', 'synenia' ), 'muted' ) : array( __( 'did not run', 'synenia' ), 'muted' );
 		}
 		if ( 'skip' === $status ) {
 			return false !== strpos( (string) ( $step['note'] ?? '' ), Routines::ENDED_IN_ERROR ) ? array( __( 'did not run', 'synenia' ), 'muted' ) : self::status_label( 'skip' );
@@ -422,6 +425,16 @@ final class Journal_Detail {
 	}
 
 	/** The node of a saved step, '' when the trace has none or something that is not a name. Pure. */
+	/** Whether the call was a dry run: its plan was returned by the dry_run step (#29). Pure. */
+	public static function is_dry_run( array $trace ): bool {
+		foreach ( $trace as $step ) {
+			if ( is_array( $step ) && 'dry_run' === self::stage_of( $step ) && 'stop' === ( $step['status'] ?? '' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static function stage_of( array $step ): string {
 		return is_string( $step['stage'] ?? null ) ? $step['stage'] : '';
 	}
@@ -443,6 +456,7 @@ final class Journal_Detail {
 		// Every step, in order, with the ones never reached; the ones that did not apply are greyed out (is-skip) with why.
 		$child = ! empty( $row['parent_id'] );
 		$trace = self::complete( $trace, $slots ?? self::slots( Plugin::routines(), $child ), $child );
+		$dry   = self::is_dry_run( $trace );
 		$named = array();
 		$prev  = null;
 		$count = count( $trace );
@@ -450,6 +464,8 @@ final class Journal_Detail {
 		foreach ( $trace as $i => $step ) {
 			$stage  = self::stage_of( $step );
 			$status = is_string( $step['status'] ?? null ) ? $step['status'] : '';
+			$plan   = $dry && 'dry_run' === $stage && 'stop' === $status; // #29: the plan is the outcome, not a stop.
+			$status = $plan ? 'pass' : $status;
 			$ms     = empty( $step['missing'] ) ? '<span class="synenia-pipe-ms">' . esc_html( number_format_i18n( (float) ( $step['ms'] ?? 0 ), 1 ) ) . ' ms</span>' : '';
 			if ( 'run' === $stage && ! empty( $step['missing'] ) ) {
 				// The tool did not run: grey, no outcome.
@@ -480,6 +496,7 @@ final class Journal_Detail {
 			$opened = array();
 			// A step that did not apply names no routine.
 			foreach ( 'skip' === $status ? array() : self::step_routines( $step ) as $id => $outcome ) {
+				$outcome['status'] = $plan && 'stopped' === ( $outcome['status'] ?? '' ) ? 'ran' : $outcome['status'];
 				$routine = $catalog[ $id ] ?? array( 'label' => $id, 'icon' => 'admin-generic' );
 				$panel   = 'synenia-pipe-' . $i . '-' . sanitize_html_class( $id );
 				$again   = $id === $owner && isset( $named[ $owner ] ) ? '<span class="synenia-pipe-again">' . esc_html__( 'continued', 'synenia' ) . '</span>' : '';
@@ -487,7 +504,7 @@ final class Journal_Detail {
 				$opened[] = array( $panel, $id, $routine, $outcome );
 			}
 			echo '</span><span class="synenia-pipe-dot" aria-hidden="true"></span><div class="synenia-pipe-body">';
-			$badge = self::step_badge( $step );
+			$badge = self::step_badge( $step, $dry );
 			echo '<strong>' . esc_html( Nodes::label( $stage ) ) . '</strong>' . ( null !== $badge ? ' ' . Layout::badge( $badge[0], $badge[1] ) : '' ) . $ms; // phpcs:ignore
 			$notes = Routines::step_notes( $step );
 			if ( ! $notes && '' !== Nodes::note( $stage ) ) {

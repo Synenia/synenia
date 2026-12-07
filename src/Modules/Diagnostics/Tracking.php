@@ -134,11 +134,22 @@ final class Tracking {
 			$events = array_values( array_unique( $found[1] ) );
 		}
 
+		// #79: every gtag('consent','default',{…}) of the page. One with "region" holds only there:
+		// the general one (without region) is default_values, the others are by region.
 		$defaults = array();
-		if ( preg_match( '/[\'"]consent[\'"]\s*,\s*[\'"]default[\'"]\s*,\s*\{([^}]*)\}/', $code, $found )
-			&& preg_match_all( '/[\'"]?(ad_storage|analytics_storage|ad_user_data|ad_personalization|functionality_storage|personalization_storage|security_storage)[\'"]?\s*:\s*[\'"](granted|denied)[\'"]/', $found[1], $pairs, PREG_SET_ORDER ) ) {
-			foreach ( $pairs as $pair ) {
-				$defaults[ $pair[1] ] = $pair[2];
+		$regional = array();
+		if ( preg_match_all( '/[\'"]consent[\'"]\s*,\s*[\'"]default[\'"]\s*,\s*\{((?:[^{}]|\[[^\]]*\])*)\}/', $code, $calls ) ) {
+			foreach ( $calls[1] as $body ) {
+				$values = self::consent_values( $body );
+				$region = array();
+				if ( preg_match( '/[\'"]?region[\'"]?\s*:\s*\[([^\]]*)\]/', $body, $list ) && preg_match_all( '/[\'"]([A-Za-z]{2}(?:-[A-Za-z0-9]{1,3})?)[\'"]/', $list[1], $codes ) ) {
+					$region = array_map( 'strtoupper', $codes[1] );
+				}
+				if ( $region ) {
+					$regional[] = array( 'region' => $region, 'values' => (object) $values );
+				} elseif ( ! $defaults ) {
+					$defaults = $values;
+				}
 			}
 		}
 
@@ -149,6 +160,7 @@ final class Tracking {
 				'platforms'            => $platform,
 				'consent_mode_default' => (bool) preg_match( '/[\'"]consent[\'"]\s*,\s*[\'"]default[\'"]/', $code ),
 				'default_values'       => (object) $defaults,
+				'regional_defaults'    => $regional,
 			),
 			'data_layer' => array(
 				'present' => false !== strpos( $code, 'dataLayer' ),
@@ -159,6 +171,26 @@ final class Tracking {
 				'blocked_until_consent' => preg_match_all( '/<script\b[^>]*type=[\'"]text\/plain[\'"]/i', $html ),
 			),
 		);
+	}
+
+	/** Countries of the European Economic Area, and the UK and Switzerland, where the default is denied (#79). */
+	const EEA = array( 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH' );
+
+	/** The consent types and their value in the body of one gtag('consent','default',{…}). Pure. */
+	private static function consent_values( string $body ): array {
+		$out = array();
+		if ( preg_match_all( '/[\'"]?(ad_storage|analytics_storage|ad_user_data|ad_personalization|functionality_storage|personalization_storage|security_storage)[\'"]?\s*:\s*[\'"](granted|denied)[\'"]/', $body, $pairs, PREG_SET_ORDER ) ) {
+			foreach ( $pairs as $pair ) {
+				$out[ $pair[1] ] = $pair[2];
+			}
+		}
+		return $out;
+	}
+
+	/** The types that need consent in the EU and are granted. Pure. */
+	private static function granted( array $values ): array {
+		$granted = array_keys( array_intersect( $values, array( 'granted' ) ) );
+		return array_values( array_intersect( $granted, array( 'ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization' ) ) );
 	}
 
 	/**
@@ -195,10 +227,16 @@ final class Tracking {
 		if ( ( $has_gtm || isset( $kinds['google_analytics_4'] ) || isset( $kinds['google_ads'] ) ) && ! $scan['consent']['consent_mode_default'] ) {
 			$out[] = 'Google tags and no Consent Mode default in the page: it may be set inside the container, check there.';
 		}
-		$granted = array_keys( array_intersect( (array) ( $scan['consent']['default_values'] ?? array() ), array( 'granted' ) ) );
-		$granted = array_values( array_intersect( $granted, array( 'ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization' ) ) );
+		$granted = self::granted( (array) ( $scan['consent']['default_values'] ?? array() ) );
 		if ( $granted ) {
 			$out[] = 'The Consent Mode default already grants ' . implode( ', ', $granted ) . ' before the visitor chooses: for visitors of the European Union the default is denied.';
+		}
+		foreach ( (array) ( $scan['consent']['regional_defaults'] ?? array() ) as $entry ) {
+			$granted = self::granted( (array) $entry['values'] );
+			$europe  = array_values( array_filter( (array) $entry['region'], static fn( $code ) => in_array( substr( (string) $code, 0, 2 ), self::EEA, true ) ) );
+			if ( $granted && $europe ) {
+				$out[] = 'The Consent Mode default for ' . implode( ', ', $europe ) . ' grants ' . implode( ', ', $granted ) . ' before the visitor chooses: in the European Economic Area the default is denied.';
+			}
 		}
 		if ( $scan['held_back']['delayed'] > 0 ) {
 			$out[] = $scan['held_back']['delayed'] . ' script(s) are delayed by an optimisation plugin: a tag among them starts late or only after the first interaction.';

@@ -15,12 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Context {
 
-	public static function get(): array {
+	/**
+	 * @param string $request What the user asked for (user_request): a procedure that fits it is
+	 *                        suggested in synenia.suggested_procedure (#159).
+	 */
+	public static function get( string $request = '' ): array {
 		global $wpdb, $wp_version;
 
 		// Who is not an administrator gets what is needed to work, not the description of the server.
 		if ( ! \Synenia\Kernel\Ability::user_can( 'manage_options' ) ) {
-			return self::reduced();
+			return self::reduced( $request );
 		}
 
 		$theme  = wp_get_theme();
@@ -37,6 +41,15 @@ final class Context {
 			'instructions' => \Synenia\Knowledge\Instructions::text(),
 			'other_access' => self::other_access(),
 		);
+		$hint = \Synenia\Knowledge\Procedure_Hints::for_request( $request );
+		if ( null !== $hint ) {
+			$synenia['suggested_procedure'] = $hint;
+		}
+		// #118: a cached value with another address of the site puts the old address in the pages.
+		$stale = \Synenia\Modules\Diagnostics\Leftovers::in_transients();
+		if ( $stale ) {
+			$synenia['leftovers'] = 'Transients name another address of this site (' . implode( ', ', array_slice( array_keys( $stale ), 0, 3 ) ) . '): a move left them. Canonical and links may show the old address until they are deleted (synenia/delete-transients with names). synenia/health-summary says more.';
+		}
 		// Snippets are Synenia Pro's, which puts its block here; the Base says only what it does not load.
 		$unloaded = \Synenia\Safety\Snippets_Move::for_context();
 		if ( null !== $unloaded ) {
@@ -63,6 +76,8 @@ final class Context {
 				'locale'        => get_locale(),
 				'timezone'      => wp_timezone_string(),
 				'permalinks'    => (string) get_option( 'permalink_structure' ),
+				// #121: db-query takes {prefix}; the prefix itself, for the queries that need it.
+				'table_prefix'  => (string) $GLOBALS['wpdb']->prefix,
 				'debug'         => array(
 					'WP_DEBUG'         => defined( 'WP_DEBUG' ) && WP_DEBUG,
 					'WP_DEBUG_LOG'     => defined( 'WP_DEBUG_LOG' ) ? WP_DEBUG_LOG : false,
@@ -83,6 +98,8 @@ final class Context {
 					'version' => $parent->get( 'Version' ),
 				) : null,
 				'block_theme' => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(),
+				// #131: whether an update from outside can overwrite the files of the theme.
+				'updates'     => self::theme_updates_of( $parent ? $parent : $theme ),
 			),
 			'builders'     => self::builders( $theme->get_template() ),
 			'plugins'      => self::plugins(),
@@ -91,13 +108,14 @@ final class Context {
 	}
 
 	/** The context of a user who is not an administrator: only the abilities their role allows. */
-	private static function reduced(): array {
+	private static function reduced( string $request = '' ): array {
 		$abilities = array();
 		foreach ( \Synenia\Plugin::registry()->abilities() as $name => $ability ) {
 			if ( $ability->permission() ) {
 				$abilities[ $name ] = $ability->risk;
 			}
 		}
+		$hint = \Synenia\Knowledge\Procedure_Hints::for_request( $request );
 		return array(
 			'synenia' => self::head() + array(
 				'connection'   => self::connection(),
@@ -108,7 +126,7 @@ final class Context {
 				'guides'       => self::guides(),
 				'procedures'   => \Synenia\Knowledge\Procedures::names(),
 				'instructions' => \Synenia\Knowledge\Instructions::text(),
-			),
+			) + ( null !== $hint ? array( 'suggested_procedure' => $hint ) : array() ),
 			'site'   => array(
 				'name'     => get_bloginfo( 'name' ),
 				'home_url' => home_url( '/' ),
@@ -124,6 +142,30 @@ final class Context {
 	 *
 	 * @return array{version: string, level: string}
 	 */
+	/** Which site this is, in few words (#117): for an agent with several sites connected. */
+	public static function compact(): array {
+		$theme = wp_get_theme();
+		$names = array();
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		foreach ( get_plugins() as $file => $data ) {
+			if ( is_plugin_active( $file ) ) {
+				$names[] = (string) $data['Name'];
+			}
+		}
+		return array(
+			'site'    => (string) wp_parse_url( home_url(), PHP_URL_HOST ),
+			'name'    => get_bloginfo( 'name' ),
+			'home'    => home_url( '/' ),
+			'writing' => Mode::writing() ? 'on' : 'off',
+			'level'   => \Synenia\Kernel\Levels::site(),
+			'theme'   => $theme->get( 'Name' ) . ( $theme->parent() ? ' (child of ' . $theme->parent()->get( 'Name' ) . ')' : '' ),
+			'plugins' => $names,
+			'next'    => 'If this is the site the user means, call synenia/agent-context again without compact (and with user_request) for the rules.',
+		);
+	}
+
 	public static function head(): array {
 		return array(
 			'version' => SYNENIA_VERSION,
@@ -194,6 +236,42 @@ final class Context {
 				'themes'     => wp_is_writable( get_theme_root() ),
 			),
 		);
+	}
+
+	/** theme_updates() for an installed theme, with the data of WordPress. */
+	public static function theme_updates_of( \WP_Theme $theme ): string {
+		$known = get_site_transient( 'update_themes' );
+		$slug  = $theme->get_stylesheet();
+		$seen  = is_object( $known ) && ( isset( $known->response[ $slug ] ) || isset( $known->no_update[ $slug ] ) );
+		return self::theme_updates( $seen, (string) $theme->get( 'UpdateURI' ), (string) $theme->get( 'ThemeURI' ), (string) $theme->get( 'AuthorURI' ), (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	}
+
+	/**
+	 * Whether a theme gets updates from outside (#131), which would delete files written in it:
+	 * "external" (WordPress.org knows it, or it names where its updates come from), "none" (Update
+	 * URI false, or a theme made for this site: its address is this site's), "unknown" (a theme of a
+	 * vendor with its own updater, most likely: treat it as external). Pure.
+	 */
+	public static function theme_updates( bool $known_to_wporg, string $update_uri, string $theme_uri, string $author_uri, string $site_host ): string {
+		$update_uri = trim( $update_uri );
+		if ( 'false' === strtolower( $update_uri ) ) {
+			return 'none';
+		}
+		if ( $known_to_wporg || '' !== $update_uri ) {
+			return 'external';
+		}
+		$base = static function ( string $host ): string {
+			$parts = explode( '.', (string) preg_replace( '/^www\./', '', strtolower( $host ) ) );
+			return count( $parts ) >= 2 ? $parts[ count( $parts ) - 2 ] : (string) ( $parts[0] ?? '' );
+		};
+		$site = $base( $site_host );
+		foreach ( array( $theme_uri, $author_uri ) as $uri ) {
+			$host = (string) wp_parse_url( $uri, PHP_URL_HOST );
+			if ( '' !== $host && '' !== $site && $base( $host ) === $site ) {
+				return 'none';
+			}
+		}
+		return 'unknown';
 	}
 
 	/** Page builders and site builders found on the site. */

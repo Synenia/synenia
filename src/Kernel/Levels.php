@@ -30,6 +30,10 @@ final class Levels {
 		'procedure:build-page'      => self::PRO,
 		'procedure:tracking-gtm'    => self::PRO,
 		'procedure:tracking-pixelyoursite' => self::PRO,
+		'procedure:seo-audit' => self::PRO,
+		'procedure:migration' => self::PRO,
+		'procedure:cleanup' => self::PRO,
+		'procedure:e-commerce' => self::PRO,
 		'procedure-pack'            => self::PRO, // Procedures that came with the license.
 		'health-check:full'         => self::PRO, // Security, SEO, important pages, professional report.
 		// Customization.

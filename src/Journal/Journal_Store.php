@@ -19,7 +19,7 @@ interface Journal_Store {
 	public function update_status( int $id, string $status, ?string $reason ): void;
 
 	/**
-	 * @param array $filters session_id, target (type:id), status, call_id, call_ids, undo_of, since and until (UTC, Y-m-d H:i:s), user_id, offset.
+	 * @param array $filters session_id, ability, target (type:id), status, call_id, call_ids, undo_of, since and until (UTC, Y-m-d H:i:s), user_id, offset.
 	 * @param int   $limit   Max rows, newest first.
 	 */
 	public function query( array $filters, int $limit ): array;

@@ -19,7 +19,7 @@ final class Update_Plugin extends Ability {
 
 	public $name        = 'update-plugin';
 	public $label       = 'Update plugin';
-	public $description = 'Updates an installed plugin to the available version. Synenia keeps a copy of the current folder, checks the site before and after, and puts the old version back if the site breaks. Undo restores the files only: database changes made by the new version stay. Elementor, Elementor Pro and WooCommerce update their database after their files: the result says so in data_update, and synenia/plugin-data-update runs it. Requires confirm=true.';
+	public $description = 'Updates an installed plugin to the available version. A new version that needs another plugin missing, off or too old (Requires Plugins, WC requires at least, Elementor requires at least) is refused before it replaces the old one: update that plugin first. Synenia keeps a copy of the current folder, checks the site before and after, and puts the old version back if the site breaks. Undo restores the files only: database changes made by the new version stay. Elementor, Elementor Pro and WooCommerce update their database after their files: the result says so in data_update, and synenia/plugin-data-update runs it. Requires confirm=true.';
 	public $category    = 'site';
 	public $risk        = Risk::DESTRUCTIVE;
 	public $health      = 'always';

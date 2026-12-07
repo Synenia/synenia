@@ -189,25 +189,38 @@ final class Site {
 		self::run_flushes( self::page_caches(), $flushed, $errors );
 	}
 
+	/** The scope of delete-transients: what scope says, name when names are sent without it. Pure. */
+	public static function transients_scope( array $input ): string {
+		$names = self::transient_names( $input );
+		$scope = (string) ( $input['scope'] ?? ( $names ? 'name' : 'expired' ) );
+		if ( $names && 'expired' === $scope ) {
+			$scope = 'name'; // #121: a name sent means that transient, not the expired ones.
+		}
+		return $scope;
+	}
+
+	/** Deletes transients; scope all is confirmed before, by the Confirmation routine (Delete_Transients::live_change()). */
 	public static function delete_transients( array $input ) {
 		global $wpdb;
-		$scope = (string) ( $input['scope'] ?? 'expired' );
+		$names = self::transient_names( $input );
+		$scope = self::transients_scope( $input );
 
 		if ( 'name' === $scope ) {
-			$name = (string) ( $input['name'] ?? '' );
-			if ( '' === $name ) {
-				return new WP_Error( 'synenia_bad_input', 'Pass "name" with scope=name.' );
+			if ( ! $names ) {
+				return new WP_Error( 'synenia_bad_input', 'Pass name (or names) with scope name.' );
 			}
-			return array(
-				'deleted' => delete_transient( $name ) || delete_site_transient( $name ),
-				'name'    => $name,
-			);
+			$out = array();
+			foreach ( $names as $name ) {
+				$out[ $name ] = delete_transient( $name ) || delete_site_transient( $name );
+			}
+			return 1 === count( $out )
+				? array(
+					'deleted' => reset( $out ),
+					'name'    => (string) key( $out ),
+				)
+				: array( 'deleted' => $out );
 		}
 		if ( 'all' === $scope ) {
-			$confirm = \Synenia\Kernel\Schema::require_confirm( $input );
-			if ( $confirm ) {
-				return $confirm;
-			}
 			$count = (int) $wpdb->query(
 				$wpdb->prepare(
 					"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
@@ -222,6 +235,23 @@ final class Site {
 		delete_expired_transients( true );
 		$after = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_timeout\\_%'" ); // phpcs:ignore
 		return array( 'deleted_expired' => max( 0, $before - $after ) );
+	}
+
+	/**
+	 * The transients named in the input, without the prefixes of the options table (#121). Pure.
+	 *
+	 * @return string[]
+	 */
+	public static function transient_names( array $input ): array {
+		$list = array_merge( array( (string) ( $input['name'] ?? '' ) ), array_map( 'strval', (array) ( $input['names'] ?? array() ) ) );
+		$out  = array();
+		foreach ( $list as $name ) {
+			$name = (string) preg_replace( '/^_(site_)?transient_(timeout_)?/', '', trim( $name ) );
+			if ( '' !== $name ) {
+				$out[] = $name;
+			}
+		}
+		return array_values( array_unique( $out ) );
 	}
 
 	public static function flush_rewrite( array $input ): array {

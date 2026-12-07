@@ -5,7 +5,8 @@
  * The abilities that work on one document save its elements and settings in the meta of the
  * post, or of the autosave of the user when there is one. Global variables are one meta of the
  * active kit. Global classes, default styles and components are separate posts created and
- * deleted by each call: Synenia lists those calls but cannot undo them.
+ * deleted by each call: Synenia lists those calls but cannot undo them. A media file uploaded
+ * by upload-media is kept as created: undo moves it to the trash (#79).
  */
 
 namespace Synenia\Modules\Elementor;
@@ -51,7 +52,7 @@ final class Catalog {
 		return array_values( array_unique( array_filter( $own, static fn( $name ) => is_string( $name ) && isset( $registered[ $name ] ) ) ) );
 	}
 
-	/** @return array<string, array{targets: callable|null, label: string}> */
+	/** @return array<string, array{targets: callable|null, label: string, creates?: string[]}> */
 	public static function observed(): array {
 		$list = array();
 		foreach ( self::DOCUMENT as $action ) {
@@ -60,6 +61,12 @@ final class Catalog {
 				'label'   => 'the page: elements, settings, status',
 			);
 		}
+		// #79: the media file it adds goes in the journal as created; undo moves it to the trash.
+		$list['elementor/upload-media'] = array(
+			'targets' => array( __CLASS__, 'no_targets' ),
+			'label'   => 'the media file it uploads',
+			'creates' => array( 'attachment' ),
+		);
 		$list['elementor/manage-global-variable'] = array(
 			'targets' => array( __CLASS__, 'variables_targets' ),
 			'label'   => 'the global variables of the kit',
@@ -101,6 +108,11 @@ final class Catalog {
 			}
 		}
 		return $targets;
+	}
+
+	/** Nothing exists before the call: what it creates is added while it runs. @return Target[] */
+	public static function no_targets( array $input = array() ): array {
+		return array();
 	}
 
 	/** @return Target[] */

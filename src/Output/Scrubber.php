@@ -214,8 +214,14 @@ final class Scrubber {
 			}
 			return is_object( $value ) ? (object) $out : $out;
 		}
-		if ( ! is_string( $value ) || $depth >= self::JSON_DEPTH ) {
+		if ( ! is_string( $value ) ) {
 			return $value;
+		}
+		if ( $depth >= self::JSON_DEPTH ) {
+			// #79: deeper than the texts this opens, a JSON text that names a secret (at any level of
+			// escaping) is not given back in clear.
+			$flat = str_replace( '\\', '', $value );
+			return false !== strpbrk( ltrim( $value ), '{["' ) && self::names_a_secret( $flat ) ? self::UNREADABLE : $value;
 		}
 		$text = ltrim( (string) preg_replace( '/^\xEF\xBB\xBF/', '', $value ) );
 		$head = '' === $text ? '' : $text[0];

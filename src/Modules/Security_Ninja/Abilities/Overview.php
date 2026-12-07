@@ -32,7 +32,12 @@ final class Overview extends Ability {
 	public function run( Call $call ) {
 		$overview = Ninja::overview();
 		if ( is_wp_error( $overview ) ) {
-			return $overview;
+			if ( 'synenia_sn_overview_unavailable' !== $overview->get_error_code() ) {
+				return $overview;
+			}
+			// #111: this version has no overview: Synenia builds one from the same data.
+			$overview         = Ninja::built_overview( Ninja::last_results(), Ninja::vulnerabilities(), Ninja::core_scan(), time() );
+			$call->warnings[] = 'This Security Ninja (' . Ninja::version() . ') has no overview of its own: this one is built from its saved test results, vulnerabilities and core scan.';
 		}
 		$age = $overview['scan_age_days'] ?? null;
 		if ( null !== $age && (int) $age > self::STALE_DAYS ) {

@@ -16,7 +16,7 @@ final class List_Content extends Ability {
 
 	public $name        = 'list-content';
 	public $label       = 'List content';
-	public $description = 'Lists pages, posts, the content types turned on in Settings (see post_type), synced patterns (wp_block) or navigation menus (wp_navigation) with status, links and any open draft copy.';
+	public $description = 'Lists pages, posts, the content types turned on in Settings (see post_type), synced patterns (wp_block) or navigation menus (wp_navigation) with status and links.';
 	public $category    = 'gutenberg';
 	public $capability  = 'edit_posts';
 

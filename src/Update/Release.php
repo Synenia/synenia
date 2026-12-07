@@ -8,7 +8,7 @@
  * release and a release never for a license. The keys are the ones of trust.php (Update\Keys).
  *
  * Synenia Pro has its own copy of this check (Synenia\Pro\Update\Release), for its own ZIP under
- * /downloads/pro/: the copy of the Base for wordpress.org leaves this folder out.
+ * /downloads/pro/.
  */
 
 namespace Synenia\Update;

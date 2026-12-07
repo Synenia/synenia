@@ -6,7 +6,9 @@
  * pipeline (a wrapped ability is journaled by the pipeline).
  *
  * A module says what it watches with observed(): original name => array( 'targets' => callable
- * or null, 'label' => string ). Null targets: the ability is only listed (not undoable).
+ * or null, 'label' => string, 'creates' => post types ). Null targets: the ability is only listed
+ * (not undoable). 'creates': the posts of those types the ability adds while it runs go in the
+ * journal as created, so undo removes them (#79: a media file uploaded by elementor/upload-media).
  */
 
 namespace Synenia\Bridge;
@@ -21,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Observer {
 
-	/** @var array<int, array{name: string, call: Call}> Watched abilities that are running. */
+	/** @var array<int, array{name: string, call: Call, creates: string[]}> Watched abilities that are running. */
 	private static $open = array();
 
 	/** @var array<int, array{name: string, call_id: string, ids: int[]}> Ended, waiting for the log row. */
@@ -31,7 +33,15 @@ final class Observer {
 		// Before the call log (priority 10), which takes the ids of the changes for its row.
 		add_action( 'wp_before_execute_ability', array( __CLASS__, 'before' ), 5, 2 );
 		add_action( 'wp_after_execute_ability', array( __CLASS__, 'after' ), 5, 1 );
+		foreach ( self::created_hooks() as $hook => $method ) {
+			add_action( $hook, array( __CLASS__, $method ), 5, 3 );
+		}
 		add_filter( 'wp_ability_execute_result', array( __CLASS__, 'result' ), 5, 4 );
+		if ( ! self::has_result_filter( (string) ( $GLOBALS['wp_version'] ?? '' ) ) ) {
+			// #108: before WordPress 7.1 there is no filter on the result of an ability. The answers
+			// of other plugins are scrubbed on the way out of the MCP server instead.
+			add_filter( 'rest_post_dispatch', array( __CLASS__, 'rest_fallback' ), 998, 3 );
+		}
 		add_action( 'shutdown', array( __CLASS__, 'flush' ), 1 );
 	}
 
@@ -55,7 +65,7 @@ final class Observer {
 	 * @param \Synenia\Modules\Module[] $modules Available modules.
 	 * @param string[]                   $off     Ids of the modules switched off.
 	 * @param bool                       $open    Whether the journal of other plugins is open to this site.
-	 * @return array<string, array{module: string, targets: callable|null}>
+	 * @return array<string, array{module: string, targets: callable|null, creates: string[]}>
 	 */
 	public static function watched_in( array $modules, array $off, bool $open ): array {
 		if ( ! $open ) {
@@ -70,10 +80,106 @@ final class Observer {
 				$list[ (string) $name ] = array(
 					'module'  => $module->id(),
 					'targets' => $entry['targets'] ?? null,
+					'creates' => array_values( array_map( 'strval', (array) ( $entry['creates'] ?? array() ) ) ),
 				);
 			}
 		}
 		return $list;
+	}
+
+	/**
+	 * Whether the answer of an ability of another plugin goes through the Scrubber before the AI
+	 * reads it (#79: get-page-structure of Elementor gives the settings of the widgets, keys of the
+	 * forms included). Every ability that is not of Synenia or of the Adapter, by default (#108):
+	 * any plugin may give back a key. Only for an AI's request outside the pipeline, which scrubs
+	 * its own. Pure.
+	 */
+	public static function scrubs( string $name, bool $from_ai, bool $in_pipeline ): bool {
+		if ( ! $from_ai || $in_pipeline || '' === $name ) {
+			return false;
+		}
+		return 0 !== strpos( $name, 'synenia/' ) && 0 !== strpos( $name, 'mcp-adapter/' );
+	}
+
+	/** Whether this WordPress has the wp_ability_execute_result filter (7.1 and later). Pure. */
+	public static function has_result_filter( string $wp_version ): bool {
+		return '' === $wp_version || version_compare( $wp_version, '7.1-alpha', '>=' );
+	}
+
+	/**
+	 * The ability a JSON-RPC message of the MCP server runs, '' when it runs none or one of
+	 * Synenia: "tools/call" of a tool, or of mcp-adapter-execute-ability with its ability_name.
+	 * Tools of Synenia are named "synenia-…" (the abilities "synenia/…"). Pure.
+	 *
+	 * @param mixed $message One JSON-RPC message (decoded).
+	 */
+	public static function called_ability( $message ): string {
+		if ( ! is_array( $message ) || 'tools/call' !== ( $message['method'] ?? '' ) ) {
+			return '';
+		}
+		$tool = (string) ( $message['params']['name'] ?? '' );
+		if ( in_array( $tool, array( 'mcp-adapter-execute-ability', 'mcp-adapter/execute-ability' ), true ) ) {
+			$tool = (string) ( $message['params']['arguments']['ability_name'] ?? '' );
+		}
+		if ( '' === $tool || 0 === strpos( $tool, 'synenia-' ) || 0 === strpos( $tool, 'synenia/' ) || 0 === strpos( $tool, 'mcp-adapter' ) ) {
+			return '';
+		}
+		return $tool;
+	}
+
+	/**
+	 * Before WordPress 7.1: the answer of the MCP server, with the result of a call to an ability
+	 * of another plugin scrubbed (#108). The pipeline of Synenia scrubs its own answers already.
+	 *
+	 * @param mixed            $response Response.
+	 * @param mixed            $server   REST server.
+	 * @param \WP_REST_Request $request  Request.
+	 * @return mixed
+	 */
+	public static function rest_fallback( $response, $server = null, $request = null ) {
+		if ( ! $response instanceof \WP_REST_Response || ! $request instanceof \WP_REST_Request || ! \Synenia\Storage\Traffic::is_mcp() ) {
+			return $response;
+		}
+		$body = json_decode( (string) $request->get_body(), true );
+		$data = $response->get_data();
+		$response->set_data( self::scrub_rpc( $body, $data ) );
+		return $response;
+	}
+
+	/**
+	 * The answer of a JSON-RPC request (one message or a batch), with the results of the calls to
+	 * abilities of other plugins scrubbed. Pure.
+	 *
+	 * @param mixed $request The request (decoded).
+	 * @param mixed $answer  The answer.
+	 * @return mixed
+	 */
+	public static function scrub_rpc( $request, $answer ) {
+		if ( ! is_array( $request ) || ( ! is_array( $answer ) && ! is_object( $answer ) ) ) {
+			return $answer;
+		}
+		$single = isset( $request['jsonrpc'] ) || isset( $request['method'] );
+		$calls  = array();
+		foreach ( $single ? array( $request ) : $request as $message ) {
+			if ( '' !== self::called_ability( $message ) ) {
+				$calls[] = $message['id'] ?? null;
+			}
+		}
+		if ( ! $calls ) {
+			return $answer;
+		}
+		// The Adapter answers with schema objects (JsonSerializable): read as plain arrays.
+		$answer = \Synenia\Kernel\Mcp_Request::plain( $answer );
+		if ( ! is_array( $answer ) ) {
+			return $answer;
+		}
+		$scrub = static function ( $reply ) use ( $calls ) {
+			if ( is_array( $reply ) && array_key_exists( 'result', $reply ) && in_array( $reply['id'] ?? null, $calls, true ) ) {
+				$reply['result'] = \Synenia\Output\Scrubber::structured( $reply['result'] );
+			}
+			return $reply;
+		};
+		return isset( $answer['jsonrpc'] ) || array_key_exists( 'result', $answer ) ? $scrub( $answer ) : array_map( $scrub, $answer );
 	}
 
 	/**
@@ -110,14 +216,64 @@ final class Observer {
 			$call->session_id = '' !== $session ? $session : 'none';
 			\Synenia\Plugin::journal()->begin( $call, $call->definition->targets( $call ) );
 			self::$open[] = array(
-				'name' => $name,
-				'call' => $call,
+				'name'    => $name,
+				'call'    => $call,
+				'creates' => $entry['creates'] ?? array(),
 			);
 		} catch ( \Throwable $e ) {
 			// The state before could not be kept: the ability runs anyway (Synenia only watches),
 			// and its row in MCP Activity has no change to undo.
 			unset( $e );
 		}
+	}
+
+	/**
+	 * A post added while a watched ability runs: when the ability says it creates that type, the
+	 * post goes in its journal entry as created (state before: none), so undo removes it.
+	 *
+	 * @param int      $post_id Post.
+	 * @param \WP_Post $post    The post.
+	 * @param bool     $update  Whether it was an update.
+	 */
+	public static function created( $post_id, $post = null, $update = false ): void {
+		if ( $update || ! $post instanceof \WP_Post || ! self::$open ) {
+			return;
+		}
+		$run = self::$open[ count( self::$open ) - 1 ];
+		if ( ! self::creates( $run['creates'] ?? array(), $post->post_type ) ) {
+			return;
+		}
+		\Synenia\Plugin::journal()->add_created( $run['call'], \Synenia\Journal\Target::post( (int) $post_id ) );
+	}
+
+	/**
+	 * The actions that tell a post was added => the method that takes it. WordPress adds a media
+	 * file without wp_insert_post: it returns after add_attachment (#79, seen on beta.6). Pure.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function created_hooks(): array {
+		return array(
+			'wp_insert_post' => 'created',
+			'add_attachment' => 'attachment_added',
+		);
+	}
+
+	/**
+	 * A media file added while a watched ability runs.
+	 *
+	 * @param int $post_id Attachment.
+	 */
+	public static function attachment_added( $post_id ): void {
+		if ( ! self::$open ) {
+			return;
+		}
+		self::created( (int) $post_id, get_post( (int) $post_id ), false );
+	}
+
+	/** Whether a watched ability that says it creates these types created this post. Pure. */
+	public static function creates( array $types, string $type ): bool {
+		return '' !== $type && in_array( $type, $types, true );
 	}
 
 	/** @param string $name Ability name. */
@@ -138,6 +294,9 @@ final class Observer {
 	 */
 	public static function result( $result, $name = '', $input = null, $ability = null ) {
 		$name = (string) $name;
+		if ( ! is_wp_error( $result ) && self::scrubs( $name, \Synenia\Storage\Traffic::is_mcp() || \Synenia\Connection\Passwords::via_password(), null !== Pipeline::current() ) ) {
+			$result = \Synenia\Output\Scrubber::structured( $result );
+		}
 		if ( ! self::running( $name ) ) {
 			return $result;
 		}

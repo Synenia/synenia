@@ -35,7 +35,7 @@ final class Procedures {
 	 * without: a procedure of the site with one of these names would be hidden when the add-on
 	 * comes. Its suite checks that the add-on brings exactly these.
 	 */
-	const PRO_NAMES = array( 'safe-updates', 'security-report', 'speed-up', 'landing-page', 'build-page', 'delivery-report', 'tracking-gtm', 'tracking-pixelyoursite' );
+	const PRO_NAMES = array( 'safe-updates', 'security-report', 'speed-up', 'landing-page', 'build-page', 'delivery-report', 'tracking-gtm', 'tracking-pixelyoursite', 'e-commerce', 'cleanup', 'migration', 'seo-audit' );
 
 	/**
 	 * How every procedure ends (#21): a report that shows the work followed a method. The report

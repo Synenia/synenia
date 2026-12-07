@@ -17,7 +17,7 @@ final class Call {
 	/** @var string Full ability name. */
 	public $ability;
 
-	/** @var array Input without dry_run and confirm. */
+	/** @var array Input without dry_run, confirm and job. */
 	public $input;
 
 	/** @var int */
@@ -34,6 +34,9 @@ final class Call {
 
 	/** @var bool */
 	public $confirm;
+
+	/** @var string #108 (17): the job a batch belongs to, as the first confirmed batch answered it ('' when none). */
+	public $job = '';
 
 	/** @var array Scratch space for the routines. */
 	public $context = array();
@@ -153,12 +156,38 @@ final class Call {
 		$call->definition = $ability;
 		$call->dry_run    = ! empty( $input['dry_run'] );
 		$call->confirm    = ! empty( $input['confirm'] );
-		unset( $input['dry_run'], $input['confirm'] );
+		$call->job        = is_string( $input['job'] ?? null ) ? $input['job'] : '';
+		unset( $input['dry_run'], $input['confirm'], $input['job'] );
+		list( $input, $renamed ) = self::unalias( $input, $ability->aliases );
+		foreach ( $renamed as $alias => $field ) {
+			$call->warnings[] = $alias . ' is called ' . $field . ' here: it was read as ' . $field . '.';
+		}
 		$call->input   = $input;
 		$call->user_id = (int) get_current_user_id();
 		$call->parent  = $parent;
 		$call->started = microtime( true );
 		return $call;
+	}
+
+	/**
+	 * The input with the aliases of the ability turned into the names of its fields (#121); a field
+	 * sent with its own name wins over its alias. Pure.
+	 *
+	 * @param array<string, string> $aliases Alias => field.
+	 * @return array{0: array, 1: array<string, string>} The input, and the aliases used.
+	 */
+	public static function unalias( array $input, array $aliases ): array {
+		$used = array();
+		foreach ( $aliases as $alias => $field ) {
+			if ( array_key_exists( $alias, $input ) ) {
+				if ( ! array_key_exists( $field, $input ) ) {
+					$input[ $field ] = $input[ $alias ];
+					$used[ $alias ]  = $field;
+				}
+				unset( $input[ $alias ] );
+			}
+		}
+		return array( $input, $used );
 	}
 
 	public function is_child(): bool {

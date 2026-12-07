@@ -32,6 +32,9 @@ final class Result {
 	/** @var string[] */
 	public $notes = array();
 
+	/** @var array|null #108 (17): the job a confirmed batch opens or continues (token, up_to, expires, note). */
+	public $job = null;
+
 	/** @var \WP_Error|null */
 	public $error = null;
 
@@ -54,7 +57,7 @@ final class Result {
 	/** Envelope keys with values, without data. */
 	public function details(): array {
 		$out = array();
-		foreach ( array( 'change', 'health', 'warnings', 'notes' ) as $key ) {
+		foreach ( array( 'change', 'health', 'warnings', 'notes', 'job' ) as $key ) {
 			if ( ! empty( $this->$key ) ) {
 				$out[ $key ] = $this->$key;
 			}

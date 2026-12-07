@@ -95,7 +95,7 @@ final class Log_Page {
 	const GROUPS = array(
 		'writing' => array( 'writing-on', 'writing-off', 'ai-writing-setting', 'settings-guarded' ),
 		'license' => array( 'key-saved', 'key-removed' ),
-		'access'  => array( 'agent-password-created', 'agent-passwords-revoked', 'accesses-revoked-on-deactivation', 'access-level', 'access-revoked', 'legacy-user-removed', 'access-map', 'access-permissions', 'access-oauth-created', 'oauth-setting', 'oauth-chatgpt-setting', 'oauth-off-setting' ),
+		'access'  => array( 'agent-password-created', 'agent-passwords-revoked', 'accesses-revoked-on-deactivation', 'access-level', 'access-revoked', 'legacy-user-removed', 'access-map', 'access-permissions', 'access-oauth-created', 'oauth-setting', 'oauth-chatgpt-setting', 'oauth-off-setting', 'preview-link-revoked', 'preview-links-revoked' ),
 		'owner'   => array( 'owner-account-created', 'owner-account-changed' ),
 		'safety'  => array( 'call-fatal', 'builder-data-refused', 'snippets-file', 'sandbox-file', 'ask-run-php-setting', 'ask-write-php-setting' ),
 		'procedures' => array( 'procedures-imported' ),
@@ -175,6 +175,12 @@ final class Log_Page {
 			case 'access-revoked':
 				/* translators: %s: access name. */
 				return sprintf( __( 'Access "%s" revoked', 'synenia' ), $s( 'access' ) );
+			case 'preview-link-revoked':
+				/* translators: %s: post id. */
+				return sprintf( __( 'Preview link of post %s closed', 'synenia' ), $s( 'post' ) );
+			case 'preview-links-revoked':
+				/* translators: %s: how many links. */
+				return sprintf( __( 'All preview links closed (%s)', 'synenia' ), $s( 'links' ) );
 			case 'access-map':
 				/* translators: %s: user. */
 				return sprintf( __( 'Permissions of "%s" changed', 'synenia' ), $s( 'user' ) );
@@ -215,6 +221,8 @@ final class Log_Page {
 			'accesses-revoked-on-deactivation' => array( 'accesses' ),
 			'access-level'           => array( 'access', 'level' ),
 			'access-revoked'         => array( 'access', 'user' ),
+			'preview-link-revoked'   => array( 'post' ),
+			'preview-links-revoked'  => array( 'links' ),
 			'legacy-user-removed'    => array( 'user' ),
 			'access-map'             => array( 'user' ),
 			'access-oauth-created'   => array( 'user', 'access' ),

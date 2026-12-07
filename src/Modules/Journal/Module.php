@@ -24,7 +24,7 @@ final class Module extends Base_Module {
 	);
 
 	public function target_types(): array {
-		return array( new File_Target(), new Folder_Target(), new Option_Target(), new Post_Target(), new Post_Meta_Target() );
+		return array( new File_Target(), new Folder_Target(), new Option_Target(), new Post_Target(), new Post_Meta_Target(), new \Synenia\Journal\Targets\Post_Terms_Target() );
 	}
 
 	public function locked(): bool {

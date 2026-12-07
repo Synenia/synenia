@@ -58,16 +58,39 @@ final class Caller {
 		return self::$app_password;
 	}
 
-	/** @var string What the AI said, in this request, that the user asked for. */
-	private static $request = '';
+	/** @var string|null What the AI said that the user asked for: in this request, or earlier in the session. */
+	private static $request = null;
 
-	/** Kept for the rows written in this request. */
-	public static function remember_request( string $text ): void {
+	/** How long the request is remembered for the next calls of the session (#79). */
+	const REQUEST_TTL = DAY_IN_SECONDS;
+
+	/**
+	 * Kept for the rows written in this request, and for the next requests of the session: the AI
+	 * says it once, on agent-context, and every call after it is about the same request (#79).
+	 */
+	public static function remember_request( string $session, string $text ): void {
 		self::$request = $text;
+		if ( '' !== $text && '' !== $session && get_transient( self::request_key( $session ) ) !== $text ) {
+			set_transient( self::request_key( $session ), $text, self::REQUEST_TTL );
+		}
 	}
 
+	/** What the user asked for: said in this request, else the last one said in the session. */
 	public static function request(): string {
+		if ( null === self::$request || '' === self::$request ) {
+			$session       = self::session();
+			self::$request = self::pick_request( (string) self::$request, '' !== $session ? get_transient( self::request_key( $session ) ) : false );
+		}
 		return self::$request;
+	}
+
+	/** The request said now, else the one kept for the session. Pure. */
+	public static function pick_request( string $now, $kept ): string {
+		return '' !== $now ? $now : ( is_string( $kept ) ? $kept : '' );
+	}
+
+	private static function request_key( string $session ): string {
+		return 'synenia_mcp_request_' . md5( $session );
 	}
 
 	/**

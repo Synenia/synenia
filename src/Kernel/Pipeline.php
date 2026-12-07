@@ -122,6 +122,11 @@ final class Pipeline {
 					if ( $call->warnings ) {
 						$result->warnings = array_merge( $result->warnings, $call->warnings );
 					}
+					// #108 (17): the job Confirmation opened or continued for this batch.
+					if ( ! $result->is_error() && isset( $call->context['job'] ) ) {
+						$job         = $call->context['job'];
+						$result->job = $job instanceof \Closure ? $job( $data ) : $job; // #183: the budget less the rows of this batch.
+					}
 				} catch ( \Throwable $e ) {
 					$result = Result::fail( new \WP_Error( 'synenia_exception', get_class( $e ) . ': ' . $e->getMessage() ) );
 				}

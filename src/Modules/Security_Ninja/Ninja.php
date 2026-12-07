@@ -44,7 +44,14 @@ final class Ninja {
 	}
 
 	public static function version(): string {
-		return defined( 'WF_SN_VER' ) ? (string) WF_SN_VER : '';
+		if ( defined( 'WF_SN_VER' ) ) {
+			return (string) WF_SN_VER;
+		}
+		// #111: recent versions define no constant for it: the header of the plugin says it.
+		if ( defined( 'WF_SN_BASE_FILE' ) && function_exists( 'get_file_data' ) ) {
+			return (string) ( get_file_data( WF_SN_BASE_FILE, array( 'Version' => 'Version' ) )['Version'] ?? '' );
+		}
+		return '';
 	}
 
 	private static function missing( string $what ): \WP_Error {
@@ -303,6 +310,47 @@ final class Ninja {
 	 * @param array $results Test id => row with a timestamp ("Y-m-d H:i:s", site time, or Unix).
 	 * @return array scanned, last_scan (ISO 8601 or null), scan_age_days (int or null).
 	 */
+	/**
+	 * The overview built by Synenia when Security Ninja has none to give (#111: version 5.311 has
+	 * no advisor, 5.307 still has it): counts and the tests that did not pass from the saved
+	 * results, then vulnerabilities and the core scan. Same keys as the overview, where they exist.
+	 *
+	 * @param array $results last_results().
+	 * @param mixed $vulns   vulnerabilities(), or a WP_Error.
+	 * @param mixed $core    core_scan(), or a WP_Error.
+	 */
+	public static function built_overview( array $results, $vulns, $core, int $now ): array {
+		$counts = array( 'good' => 0, 'warning' => 0, 'bad' => 0, 'inconclusive' => 0 );
+		$failed = array();
+		foreach ( $results as $id => $row ) {
+			$word = self::result_of( $row );
+			$counts[ $word ] = ( $counts[ $word ] ?? 0 ) + 1;
+			if ( in_array( $word, array( 'warning', 'bad' ), true ) && count( $failed ) < 30 ) {
+				$failed[] = array(
+					'testid'  => (string) $id,
+					'result'  => $word,
+					'message' => is_array( $row ) ? wp_strip_all_tags( (string) ( $row['msg'] ?? ( $row['message'] ?? '' ) ) ) : '',
+				);
+			}
+		}
+		$out = array(
+			'source'              => 'Built by Synenia from the saved test results, the vulnerabilities and the core scan: this version of Security Ninja (' . self::version() . ') has no overview of its own.',
+			'tests_passed'        => $counts['good'],
+			'tests_warning'       => $counts['warning'],
+			'tests_failed'        => $counts['bad'],
+			'tests_inconclusive'  => $counts['inconclusive'],
+			'tests_with_guidance' => $failed,
+		) + self::freshness( $results, $now );
+		$out['vulnerabilities'] = is_wp_error( $vulns ) ? array( 'error' => $vulns->get_error_message() ) : array(
+			'enabled'    => $vulns['enabled'] ?? null,
+			'checked_at' => $vulns['checked_at'] ?? null,
+			'count'      => array_sum( array_map( static fn( $group ) => is_array( $group ) ? count( $group ) : 0, (array) ( $vulns['vulnerabilities'] ?? array() ) ) ),
+			'list'       => $vulns['vulnerabilities'] ?? array(),
+		);
+		$out['core_scanner'] = is_wp_error( $core ) ? array( 'error' => $core->get_error_message() ) : array_intersect_key( (array) $core, array_flip( array( 'scanned', 'issues', 'message' ) ) );
+		return $out;
+	}
+
 	public static function freshness( array $results, int $now ): array {
 		$last = 0;
 		foreach ( $results as $row ) {

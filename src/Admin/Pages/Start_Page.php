@@ -112,7 +112,7 @@ final class Start_Page {
 			: __( 'In claude.ai: Settings › Connectors › Add custom connector. Paste the address and give it a name, like the name of this site. The Claude apps for computer and phone then have it too.', 'synenia' );
 		echo '<ol class="synenia-steps"><li><div><strong>' . esc_html__( 'Copy the address of this site', 'synenia' ) . '</strong>' . Access_Page::copy_field( 'synenia-start-address', OAuth::endpoint() ) . '</div></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<li><div><strong>' . esc_html__( 'Add it to your AI app', 'synenia' ) . '</strong><span class="synenia-muted">' . esc_html( $where ) . '</span></div></li>';
-		echo '<li><div><strong>' . esc_html__( 'Sign in here and approve', 'synenia' ) . '</strong><span class="synenia-muted">' . esc_html__( 'Your AI app opens the login page of this site. Sign in with your WordPress user and press Approve: the AI gets the role of that user.', 'synenia' ) . '</span></div></li></ol>';
+		echo '<li><div><strong>' . esc_html__( 'Sign in here and press Allow', 'synenia' ) . '</strong><span class="synenia-muted">' . esc_html__( 'Your AI app opens the login page of this site. Sign in with your WordPress user and press Allow: the AI gets the role of that user.', 'synenia' ) . '</span></div></li></ol>';
 	}
 
 	private static function key_steps( string $app ): void {

@@ -116,6 +116,10 @@ final class Wpdb_Journal_Store implements Journal_Store {
 			$where[] = 'session_id = %s';
 			$args[]  = (string) $filters['session_id'];
 		}
+		if ( ! empty( $filters['ability'] ) ) {
+			$where[] = 'ability = %s';
+			$args[]  = (string) $filters['ability'];
+		}
 		if ( ! empty( $filters['status'] ) ) {
 			$where[] = 'status = %s';
 			$args[]  = (string) $filters['status'];

@@ -187,4 +187,15 @@ final class Log_Query {
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE " . implode( ' AND ', $where ) . ' ORDER BY id DESC LIMIT %d', $limit ), ARRAY_A ); // phpcs:ignore
 		return is_array( $rows ) ? $rows : array();
 	}
+
+	/**
+	 * When the last call of an AI arrived (UTC, Y-m-d H:i:s), of any person; '' when there is none.
+	 * The same rows as the list of MCP Activity: everything but the events of the Log.
+	 */
+	public static function last_call(): string {
+		global $wpdb;
+		Call_Log::maybe_install();
+		$created = $wpdb->get_var( 'SELECT created FROM ' . Call_Log::table() . " WHERE type <> 'system' ORDER BY id DESC LIMIT 1" ); // phpcs:ignore
+		return is_string( $created ) ? $created : '';
+	}
 }

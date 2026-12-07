@@ -29,7 +29,7 @@ final class Supports {
 		'spacing'    => array( 'padding', 'margin', 'blockGap' ),
 		'typography' => array( 'fontSize', 'fontStyle', 'fontWeight', 'letterSpacing', 'lineHeight', 'textTransform', 'textAlign' ),
 		'border'     => array( 'color', 'style', 'width', 'radius', 'top', 'right', 'bottom', 'left' ),
-		'dimensions' => array( 'minHeight' ),
+		'dimensions' => array( 'minHeight', 'width' ),
 		'shadow'     => array(),
 	);
 
@@ -40,6 +40,9 @@ final class Supports {
 		'bottomLeft'  => 'bottom-left',
 		'bottomRight' => 'bottom-right',
 	);
+
+	/** Blocks that take a link colour (style.elements.link.color.text, #41). */
+	const LINK_COLOR = array( 'core/group', 'core/columns', 'core/column', 'core/paragraph', 'core/heading', 'core/list' );
 
 	/** Blocks whose text can be aligned (style.typography.textAlign), and the values the editor writes. */
 	const TEXT_ALIGN        = array( 'core/paragraph', 'core/heading', 'core/button' );
@@ -59,11 +62,22 @@ final class Supports {
 		'core/paragraph' => array( 'color' => array( 'text', 'background', 'gradient' ), 'spacing' => array( 'padding', 'margin' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ) ),
 		'core/heading'   => array( 'color' => array( 'text', 'background', 'gradient' ), 'spacing' => array( 'padding', 'margin' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ) ),
 		'core/buttons'   => array( 'color' => array( 'background', 'gradient' ), 'spacing' => array( 'padding', 'margin', 'blockGap' ), 'margin' => array( 'top', 'bottom' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ) ),
-		'core/button'    => array( 'color' => array( 'text', 'background', 'gradient' ), 'spacing' => array( 'padding' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ), 'shadow' => true ),
+		'core/button'    => array( 'color' => array( 'text', 'background', 'gradient' ), 'spacing' => array( 'padding' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ), 'shadow' => true, 'dimensions' => array( 'width' ) ),
 		'core/list'      => array( 'color' => array( 'text', 'background', 'gradient' ), 'spacing' => array( 'padding', 'margin' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ) ),
 		'core/list-item' => array( 'color' => array( 'text', 'background', 'gradient' ), 'spacing' => array( 'padding', 'margin' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ) ),
 		'core/image'     => array( 'color' => array(), 'spacing' => array( 'margin' ), 'typography' => false, 'border' => array( 'color', 'width', 'radius' ), 'shadow' => true ),
+		// #24. The separator: background and gradient (the editor writes the colour as background and text); the
+		// group: sticky position; navigation, links and icon are written only in the comment.
+		'core/separator'          => array( 'color' => array( 'background', 'gradient' ), 'spacing' => array( 'margin' ), 'margin' => array( 'top', 'bottom' ) ),
+		'core/navigation'         => array( 'spacing' => array( 'blockGap' ), 'typography' => true ),
+		'core/navigation-link'    => array( 'typography' => true ),
+		'core/navigation-submenu' => array( 'typography' => true ),
+		'core/icon'               => array( 'color' => array( 'text', 'background' ), 'spacing' => array( 'padding', 'margin' ), 'border' => array( 'color', 'style', 'width', 'radius' ), 'dimensions' => array( 'width' ) ),
+		'core/cover'              => array( 'color' => array( 'text' ), 'spacing' => array( 'padding', 'margin', 'blockGap' ), 'margin' => array( 'top', 'bottom' ), 'typography' => true, 'border' => array( 'color', 'style', 'width', 'radius' ), 'shadow' => true ),
 	);
+
+	/** Blocks with a sticky position (supports.position of WordPress 7.1: only the group). */
+	const POSITION = array( 'core/group' );
 
 	const SIDES = array( 'top', 'right', 'bottom', 'left' );
 
@@ -89,8 +103,13 @@ final class Supports {
 	private static function takes( string $name, string $family ): bool {
 		$block            = self::BLOCKS[ $name ];
 		[ $group, $part ] = array_pad( explode( '.', $family, 2 ), 2, null );
-		if ( 'typography' === $group || 'dimensions' === $group || 'shadow' === $group ) {
+		if ( 'typography' === $group || 'shadow' === $group ) {
 			return ! empty( $block[ $group ] );
+		}
+		// Dimensions: true is the minimum height (group); a list names the parts (#41: the width of a button).
+		if ( 'dimensions' === $group ) {
+			$dims = $block['dimensions'] ?? false;
+			return true === $dims ? ( null === $part || 'minHeight' === $part ) : in_array( $part, (array) $dims, true );
 		}
 		$parts = (array) ( $block[ $group ] ?? array() );
 		// A side of the border takes the parts of the whole border but the radius.
@@ -109,8 +128,22 @@ final class Supports {
 			return 'style must be an object.';
 		}
 		foreach ( $value as $group => $parts ) {
+			if ( 'elements' === $group ) {
+				$error = self::elements( $name, $parts );
+				if ( null !== $error ) {
+					return $error;
+				}
+				continue;
+			}
 			if ( 'shadow' === $group ) {
 				$error = self::takes( $name, 'shadow' ) ? self::value( $parts, 'style.shadow' ) : $name . ' takes no style.shadow.';
+				if ( null !== $error ) {
+					return $error;
+				}
+				continue;
+			}
+			if ( 'position' === $group ) {
+				$error = self::position( $name, $parts );
 				if ( null !== $error ) {
 					return $error;
 				}
@@ -127,14 +160,40 @@ final class Supports {
 		return null;
 	}
 
+	/** style.position (#24): sticky, with the distance from the top, on the group; the theme must allow it. */
+	private static function position( string $name, $parts ): ?string {
+		if ( ! in_array( $name, self::POSITION, true ) ) {
+			return $name . ' takes no style.position (only core/group can be sticky).';
+		}
+		if ( ! is_array( $parts ) || 'sticky' !== ( $parts['type'] ?? null ) || array_diff( array_keys( $parts ), array( 'type', 'top' ) ) ) {
+			return 'style.position takes {"type": "sticky", "top": "0px"}: only sticky, which WordPress writes when the theme allows it (settings.position.sticky).';
+		}
+		return isset( $parts['top'] ) ? self::value( $parts['top'], 'style.position.top' ) : null;
+	}
+
+	/** style.elements: only the colour of the links, on the blocks that take it (#41). */
+	private static function elements( string $name, $parts ): ?string {
+		if ( ! in_array( $name, self::LINK_COLOR, true ) ) {
+			return $name . ' takes no style.elements.';
+		}
+		$text = is_array( $parts ) && array( 'link' ) === array_keys( $parts ) && is_array( $parts['link'] ) && array( 'color' ) === array_keys( $parts['link'] ) && is_array( $parts['link']['color'] ) && array( 'text' ) === array_keys( $parts['link']['color'] ) ? $parts['link']['color']['text'] : null;
+		if ( null === $text ) {
+			return 'style.elements takes only the colour of the links: {"link": {"color": {"text": "#ffffff"}}} (or "var:preset|color|base").';
+		}
+		return self::value( $text, 'style.elements.link.color.text' );
+	}
+
 	private static function group( string $name, string $group, $parts ): ?string {
-		$block = self::BLOCKS[ $name ];
+		$block = self::BLOCKS[ $name ] + array( 'spacing' => array(), 'border' => array() );
 		if ( ! isset( self::STYLE[ $group ] ) ) {
-			return 'style.' . $group . ' is not supported yet by Synenia. Supported: ' . implode( ', ', array_keys( self::STYLE ) ) . '.';
+			return 'style.' . $group . ' is not supported yet by Synenia. Supported: ' . implode( ', ', array_keys( self::STYLE ) ) . ', position (group).';
+		}
+		if ( 'core/separator' === $name && 'color' === $group && is_array( $parts ) && isset( $parts['gradient'] ) ) {
+			return 'style.color.gradient is not written by the editor on a separator: use gradient (a preset of the theme) or style.color.background.';
 		}
 		$allowed = array();
 		foreach ( self::STYLE[ $group ] as $part ) {
-			$family = 'typography' === $group || 'dimensions' === $group ? $group : $group . '.' . $part;
+			$family = 'typography' === $group ? $group : $group . '.' . $part;
 			if ( 'shadow' === $group ) {
 				continue;
 			}
@@ -202,6 +261,17 @@ final class Supports {
 		if ( strlen( $value ) > self::MAX_VALUE || preg_match( '/[;{}<>"\\\\@\x00-\x1f]|url\s*\(|expression\s*\(|\/\*/i', $value ) ) {
 			return $where . ' is not a plain CSS value (no ; { } < > " \\ @, url( or comments, at most ' . self::MAX_VALUE . ' characters).';
 		}
+		// #24: a function such as clamp( must close, or the browser drops the whole value.
+		$depth = 0;
+		foreach ( str_split( $value ) as $char ) {
+			$depth += '(' === $char ? 1 : ( ')' === $char ? -1 : 0 );
+			if ( $depth < 0 ) {
+				break;
+			}
+		}
+		if ( 0 !== $depth ) {
+			return $where . ' has parentheses that do not close, e.g. "clamp(18px, 4vw, 24px)".';
+		}
 		return null;
 	}
 
@@ -233,6 +303,7 @@ final class Supports {
 			$out[]    = isset( $attrs['backgroundColor'] ) && ! $gradient ? 'has-' . $attrs['backgroundColor'] . '-background-color' : '';
 			$out[]    = isset( $attrs['textColor'] ) || isset( $style['color']['text'] ) ? 'has-text-color' : '';
 			$out[]    = $gradient || isset( $attrs['backgroundColor'] ) || isset( $style['color']['background'] ) ? 'has-background' : '';
+			$out[]    = isset( $style['elements']['link']['color']['text'] ) ? 'has-link-color' : '';
 		}
 		if ( $want( 'typography' ) ) {
 			$out[] = isset( $attrs['fontFamily'] ) ? 'has-' . $attrs['fontFamily'] . '-font-family' : '';

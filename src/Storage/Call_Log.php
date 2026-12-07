@@ -20,6 +20,28 @@ final class Call_Log {
 	/** Rows kept; older rows are pruned. */
 	const MAX_ROWS = 5000;
 
+	/**
+	 * The reason the AI gave, by call id, for the given calls (#121: list-changes shows why).
+	 *
+	 * @param string[] $call_ids Call ids.
+	 * @return array<string, string>
+	 */
+	public static function reasons( array $call_ids ): array {
+		global $wpdb;
+		$ids = array_values( array_unique( array_filter( array_map( 'strval', $call_ids ) ) ) );
+		if ( ! $ids ) {
+			return array();
+		}
+		$marks = implode( ',', array_fill( 0, count( $ids ), '%s' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT call_id, reason FROM ' . self::table() . " WHERE call_id IN ($marks) AND reason <> ''", $ids ), ARRAY_A );
+		$out  = array();
+		foreach ( $rows as $row ) {
+			$out[ (string) $row['call_id'] ] = (string) $row['reason'];
+		}
+		return $out;
+	}
+
 	public static function table(): string {
 		global $wpdb;
 		return $wpdb->prefix . 'synenia_log';
@@ -409,6 +431,10 @@ final class Call_Log {
 		array_walk_recursive(
 			$input,
 			static function ( &$value ) {
+				if ( is_string( $value ) ) {
+					// The token of a preview link (#132) opens a draft: the agent receives it, the log does not keep it.
+					$value = \Synenia\Modules\Content\Preview::hide( $value );
+				}
 				if ( is_string( $value ) && mb_strlen( $value ) > 500 ) {
 					$value = mb_substr( $value, 0, 500 ) . '… (' . strlen( $value ) . ' bytes)';
 				}

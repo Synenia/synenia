@@ -5,8 +5,6 @@
 
 namespace Synenia\Kernel;
 
-use WP_Error;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -52,6 +50,15 @@ final class Schema {
 		);
 	}
 
+	/** Confirm for the writes that change the live site at once only for some calls (the template of a published page, a menu). */
+	public static function confirm_live(): array {
+		return array(
+			'type'        => 'boolean',
+			'default'     => false,
+			'description' => 'Needed when the call changes the live site at once or writes a script (the description of the tool says when; the first call without it is refused with the plan). Pass it only after the user has explicitly approved this change.',
+		);
+	}
+
 	public static function dry_run(): array {
 		return array(
 			'type'        => 'boolean',
@@ -60,18 +67,4 @@ final class Schema {
 		);
 	}
 
-	/**
-	 * Error unless the input carries confirm=true (until the Confirmation routine takes over).
-	 *
-	 * @param array $input Ability input.
-	 */
-	public static function require_confirm( array $input ): ?WP_Error {
-		if ( empty( $input['confirm'] ) ) {
-			return new WP_Error(
-				'synenia_confirm_required',
-				'This change affects the live site. Describe it to the user, get their explicit approval, then call again with confirm=true.'
-			);
-		}
-		return null;
-	}
 }

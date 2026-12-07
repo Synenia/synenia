@@ -18,6 +18,7 @@ final class Read_Debug_Log extends Ability {
 	public $label       = 'Read debug log';
 	public $description = 'Returns the last lines of the PHP error log (debug.log or the server error_log), optionally only lines containing a text.';
 	public $category    = 'diagnostics';
+	public $aliases     = array( 'limit' => 'lines' );
 	public $risk        = Risk::READ;
 
 	public function schema(): array {

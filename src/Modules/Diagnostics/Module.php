@@ -23,6 +23,7 @@ final class Module extends Base_Module {
 		Abilities\Read_Email_Log::class,
 		Abilities\Send_Test_Email::class,
 		Abilities\Tracking_Audit::class,
+		Abilities\Cache_Why::class,
 	);
 
 	public function boot(): void {

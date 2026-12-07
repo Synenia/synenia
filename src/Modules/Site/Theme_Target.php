@@ -115,6 +115,25 @@ final class Theme_Target implements Target_Type, Conflict_Scope, Undo_Losses {
 	}
 
 	/**
+	 * #79 (decision of 3 December: always said): the menus on the new theme that undo takes away
+	 * without stopping, because they are what WordPress maps by itself after a switch. A person may
+	 * have set them the same way: the AI tells the user which ones go. Pure, but for the mapping.
+	 */
+	public function undo_note( string $id, ?array $before, ?array $current ): string {
+		[ $old, $next ] = self::themes( $id );
+		$now            = self::locations( self::mods( $current[ 'theme_mods_' . $next ] ?? null )['nav_menu_locations'] ?? array() );
+		$then           = self::mods( $before[ 'theme_mods_' . $next ] ?? null )['nav_menu_locations'] ?? array();
+		if ( ! $now || self::locations( $then ) === $now || ! self::mapped_by_wordpress( $now, $then, self::mods( $before[ 'theme_mods_' . $old ] ?? null )['nav_menu_locations'] ?? array() ) ) {
+			return '';
+		}
+		$pairs = array();
+		foreach ( $now as $location => $menu ) {
+			$pairs[] = 'menu ' . $menu . ' in "' . $location . '"';
+		}
+		return 'The menu locations of the theme ' . $next . ' go back too: ' . implode( ', ', $pairs ) . '. WordPress set them by itself after the switch, or someone set them the same way: tell the user, they come back with the next switch to that theme.';
+	}
+
+	/**
 	 * Whether the menu locations of the new theme are what WordPress writes by itself after a
 	 * switch (_wp_menus_changed): nothing, what the new theme had, the locations of the theme that
 	 * left, or those mapped onto the locations of the new theme. Pure, but for the mapping, which

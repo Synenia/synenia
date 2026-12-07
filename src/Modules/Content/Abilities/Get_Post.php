@@ -27,7 +27,7 @@ final class Get_Post extends Ability {
 			array(
 				'id'           => array( 'type' => 'integer', 'minimum' => 1 ),
 				'include_meta' => array( 'type' => 'boolean', 'default' => true ),
-				'meta_key'     => array( 'type' => 'string', 'description' => 'Read only this meta, whole or in pieces (see offset).' ),
+				'meta_key'     => array( 'type' => 'string', 'description' => 'Read only this meta, whole or in pieces (see offset). A meta stored with more values comes back as values, every one of them.' ),
 				'offset'       => array( 'type' => 'integer', 'minimum' => 0, 'default' => 0, 'description' => 'With meta_key: the byte where the piece starts (next_offset of the previous piece).' ),
 			),
 			array( 'id' )

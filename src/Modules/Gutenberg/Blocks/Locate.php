@@ -17,7 +17,13 @@ final class Locate {
 	/** The block delimiter of WP_Block_Parser::next_token(). */
 	const TOKEN = '/<!--\s+(?P<closer>\/)?wp:(?P<namespace>[a-z][a-z0-9_-]*\/)?(?P<name>[a-z][a-z0-9_-]*)\s+(?P<attrs>{(?:(?:[^}]+|}+(?=})|(?!}\s+\/?-->).)*+)?}\s+)?(?P<void>\/)?-->/s';
 
-	const ACTIONS = array( 'replace', 'before', 'after', 'append', 'remove' );
+	const ACTIONS = array( 'replace', 'before', 'after', 'append', 'remove', 'attrs' );
+
+	/**
+	 * Attributes that live only in the comment of a block, not in its HTML: action attrs changes
+	 * them without sending the whole block again (#41).
+	 */
+	const COMMENT_ONLY = array( 'layout' );
 
 	/** Most entries of an outline. */
 	const MAX_OUTLINE = 400;
@@ -122,7 +128,9 @@ final class Locate {
 
 	/**
 	 * The blocks as {name, attrs, children, text, link}: the whole own text of each block and whether
-	 * its own HTML holds a link. Null when the comments do not close.
+	 * its own HTML holds a link; link_color when that link has a colour of its own (#41), link_classes
+	 * when it has classes (#124). Null when
+	 * the comments do not close.
 	 */
 	public static function nodes( string $html ): ?array {
 		$tree = self::tree( $html );
@@ -139,7 +147,9 @@ final class Locate {
 				'children' => self::shape( $node['children'], $html ),
 				'text'     => self::own_text( $own ),
 				'link'     => 1 === preg_match( '/<a\s/i', $own ),
-			);
+			) + ( preg_match( '/<a\s[^>]*\bstyle\s*=\s*["\'][^"\']*(?<![-\w])color\s*:\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))/i', $own, $color ) ? array( 'link_color' => $color[1] ) : array() )
+				// #124: the classes of the link, for a colour the theme gives them in its CSS.
+				+ ( preg_match( '/<a\s[^>]*\bclass\s*=\s*["\']([^"\']+)["\']/i', $own, $classes ) ? array( 'link_classes' => array_values( array_filter( (array) preg_split( '/\s+/', trim( $classes[1] ) ) ) ) ) : array() );
 		}
 		return $out;
 	}
@@ -173,7 +183,14 @@ final class Locate {
 				return substr( $html, 0, $node['end'] ) . self::SEP . $markup . substr( $html, $node['end'] );
 			case 'append':
 				if ( ! $node['children'] ) {
-					return self::error( $node['name'] . ' at "' . $where . '" has no inner blocks to add after: replace the whole block instead.' );
+					// #79: a new, empty container (group, column, list…): inside its wrapper, before the closing tag.
+					$inner = substr( $html, $node['inner_start'], $node['inner_end'] - $node['inner_start'] );
+					$close = strrpos( $inner, '</' );
+					if ( ! in_array( $node['name'], Spec::WITH_CHILDREN, true ) || false === $close || 'core/list-item' === $node['name'] ) {
+						return self::error( $node['name'] . ' at "' . $where . '" takes no inner blocks: add the new block after it, or replace the whole block.' );
+					}
+					$at = $node['inner_start'] + $close;
+					return substr( $html, 0, $at ) . $markup . substr( $html, $at );
 				}
 				$last = end( $node['children'] );
 				return substr( $html, 0, $last['end'] ) . self::SEP . $markup . substr( $html, $last['end'] );
@@ -194,6 +211,36 @@ final class Locate {
 	 * before and after, the block itself for append; "" at the top of the page, null when there is
 	 * no such block (apply() then says why). Pure.
 	 */
+	/**
+	 * The block at $where with some attributes of its comment replaced (action attrs, #41): only
+	 * COMMENT_ONLY keys, its HTML and inner blocks stay byte for byte. Returns the new page, or a
+	 * WP_Error. $check validates the merged attributes (name, attrs) and returns a WP_Error or null.
+	 */
+	public static function set_attrs( string $html, string $where, array $attrs, callable $check ) {
+		$bad = array_diff( array_keys( $attrs ), self::COMMENT_ONLY );
+		if ( ! $attrs || $bad ) {
+			return self::error( 'action attrs changes only ' . implode( ', ', self::COMMENT_ONLY ) . ( $bad ? ' (not ' . implode( ', ', $bad ) . ')' : '' ) . ': for other attributes replace the block.' );
+		}
+		$tree = self::tree( $html );
+		if ( null === $tree ) {
+			return self::error( 'the blocks of this page do not close as they should, so a piece cannot be changed safely. Send the whole page in blocks or content.' );
+		}
+		$node = self::find( $tree, $where );
+		if ( null === $node ) {
+			return self::error( 'no block at "' . $where . '". Read the page with synenia/get-content: its outline lists every block with its path and anchor.' );
+		}
+		$merged = array_merge( (array) $node['attrs'], $attrs );
+		$why    = $check( (string) $node['name'], $merged );
+		if ( $why instanceof \WP_Error ) {
+			return $why;
+		}
+		$short   = 0 === strpos( (string) $node['name'], 'core/' ) ? substr( (string) $node['name'], 5 ) : (string) $node['name'];
+		$comment = Markup::comment_attrs( $merged );
+		$void    = $node['inner_start'] === $node['end'];
+		$open    = '<!-- wp:' . $short . ( '' !== $comment ? ' ' . $comment : '' ) . ( $void ? ' /-->' : ' -->' );
+		return substr( $html, 0, $node['start'] ) . $open . substr( $html, $node['inner_start'] );
+	}
+
 	public static function parent_of( string $html, string $where, string $action ): ?string {
 		$tree = self::tree( $html );
 		if ( null === $tree ) {
@@ -254,6 +301,27 @@ final class Locate {
 			$nodes = $node['children'];
 		}
 		return $node;
+	}
+
+	/**
+	 * The path ("2.0.1") of the block a reference names (a path or "#anchor"), or null when the
+	 * page has no such block (#127: several changes in one call are ordered by path). Pure.
+	 */
+	public static function path_of( array $tree, string $where, string $prefix = '' ): ?string {
+		if ( 0 !== strpos( $where, '#' ) ) {
+			return null !== self::find( $tree, $where ) ? $where : null;
+		}
+		foreach ( $tree as $i => $node ) {
+			$path = '' === $prefix ? (string) $i : $prefix . '.' . $i;
+			if ( '' !== substr( $where, 1 ) && ( $node['attrs']['anchor'] ?? null ) === substr( $where, 1 ) ) {
+				return $path;
+			}
+			$found = self::path_of( $node['children'], $where, $path );
+			if ( null !== $found ) {
+				return $found;
+			}
+		}
+		return null;
 	}
 
 	private static function by_anchor( array $nodes, string $anchor ): ?array {

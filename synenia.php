@@ -3,7 +3,7 @@
  * Plugin Name:       Synenia
  * Plugin URI:        https://synenia.com
  * Description:       Let AI work on your WordPress site through MCP, with a professional's workflow: confirmations, a change journal and undo. You keep the reins.
- * Version:           1.1
+ * Version:           1.2
  * Requires at least: 6.9
  * Requires PHP:      8.0
  * Author:            SoluzioneWP
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SYNENIA_VERSION', '1.1' );
+define( 'SYNENIA_VERSION', '1.2' );
 define( 'SYNENIA_FILE', __FILE__ );
 define( 'SYNENIA_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -40,8 +40,8 @@ if ( is_readable( SYNENIA_PATH . 'vendor/autoload_packages.php' ) ) {
 	);
 }
 
-// Translations: the ones of translate.wordpress.org (wp-content/languages/plugins/) come first; until
-// the Base is in the directory, the ones it brings in languages/ are the only ones on the sites.
+// Translations: the ones the plugin brings in languages/ (a copy in wp-content/languages/plugins/, if
+// a site has one, comes first).
 add_action(
 	'init',
 	static function (): void {

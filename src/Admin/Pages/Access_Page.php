@@ -125,6 +125,7 @@ final class Access_Page {
 		if ( null === $new && $rows ) {
 			self::ways_card();
 		}
+		self::preview_links( \Synenia\Modules\Content\Preview::links() );
 		echo '</div><aside class="synenia-acc-aside" aria-label="' . esc_attr__( 'This site', 'synenia' ) . '">';
 		self::status( self::tiles( $people, $blocked, $skipped, count( $checks ), $doors['outside'], $doors['signin'] ) );
 		self::checks( $checks, $blocked, $skipped, $doors );
@@ -137,6 +138,7 @@ final class Access_Page {
 		$paths = array(
 			'people'   => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.3 5.5 5.3"/>',
 			'plus'     => '<path d="M12 5v14M5 12h14"/>',
+			'visibility' => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
 			'pulse'    => '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
 			'checks'   => '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
 			'settings' => '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
@@ -272,7 +274,7 @@ final class Access_Page {
 	/** What a way is, in two lines: how it goes and for which apps. */
 	private static function way_line( string $way ): string {
 		$line = 'oauth' === $way
-			? __( 'Paste the site address in your AI app, then sign in here and approve. For claude.ai, the Claude apps and ChatGPT.', 'synenia' )
+			? __( 'Paste the site address in your AI app, then sign in here and press Allow. For claude.ai, the Claude apps and ChatGPT.', 'synenia' )
 			: __( 'Synenia makes a key for one person, shown once. For Claude Code, code editors and every other MCP app.', 'synenia' );
 		return '<p class="synenia-muted">' . esc_html( $line ) . '</p>';
 	}
@@ -331,7 +333,7 @@ final class Access_Page {
 		if ( 'oauth' === $way ) {
 			echo '<ol class="synenia-steps"><li><div><strong>' . esc_html__( 'Copy the address of this site', 'synenia' ) . '</strong>' . self::copy_field( 'synenia-endpoint-oauth', OAuth::endpoint() ) . '</div></li>'; // phpcs:ignore
 			echo '<li><div><strong>' . esc_html__( 'Add it to your AI app as a custom connector', 'synenia' ) . '</strong><span class="synenia-muted">' . esc_html__( 'In claude.ai: Settings › Connectors › Add custom connector. Paste the address and give it a name, like the name of this site.', 'synenia' ) . '</span></div></li>';
-			echo '<li><div><strong>' . esc_html__( 'Sign in here and approve', 'synenia' ) . '</strong><span class="synenia-muted">' . esc_html__( 'Your AI app opens the login page of this site. Sign in with your WordPress user and press Approve. The connection then appears in Access, under Connected, marked', 'synenia' ) . ' ' . Layout::badge( __( 'OAuth', 'synenia' ), 'way' ) . '</span>'; // phpcs:ignore
+			echo '<li><div><strong>' . esc_html__( 'Sign in here and press Allow', 'synenia' ) . '</strong><span class="synenia-muted">' . esc_html__( 'Your AI app opens the login page of this site. Sign in with your WordPress user and press Allow. The connection then appears in Access, under Connected, marked', 'synenia' ) . ' ' . Layout::badge( __( 'OAuth', 'synenia' ), 'way' ) . '</span>'; // phpcs:ignore
 			if ( OAuth::started_elsewhere() ) {
 				echo '<span class="synenia-muted">' . esc_html__( 'Another plugin of this site turned OAuth on, not Synenia: the roles, the permissions and the writing switch of Synenia apply to these connections all the same.', 'synenia' ) . '</span>';
 			}
@@ -492,6 +494,34 @@ final class Access_Page {
 		echo '<p class="synenia-muted synenia-connected-foot">' . Layout::badge( __( 'OAuth', 'synenia' ), 'way' ) . ' ' . esc_html__( 'connections unused for 30 days are removed by themselves.', 'synenia' ) . ' ' . Layout::badge( __( 'App password', 'synenia' ), 'key' ) . ' ' . esc_html__( 'connections stay until you disconnect them.', 'synenia' ) . '</p>'; // phpcs:ignore
 		echo '</div>';
 	}
+	/**
+	 * The preview links of drafts that are open now (#132): who made each one, for which page and
+	 * until when, with a button to revoke it. Nothing when there are none.
+	 *
+	 * @param array<string, array{post: int, user: int, created: int, until: int}> $links Preview::links().
+	 */
+	private static function preview_links( array $links ): void {
+		if ( ! $links ) {
+			return;
+		}
+		$count = count( $links );
+		$all   = $count > 1 ? Layout::button_form( 'preview_revoke_all', __( 'Close all', 'synenia' ), 'button synenia-danger synenia-acc-title-action' ) : '';
+		echo '<div class="synenia-card synenia-acc-section" id="synenia-preview-links"><div class="synenia-acc-title">' . self::tile_icon( 'visibility' ) . '<h2>' . esc_html__( 'Preview links', 'synenia' ) . '</h2><span class="synenia-acc-count">' . (int) $count . '</span>' . $all . '</div>'; // phpcs:ignore
+		echo '<p class="synenia-muted synenia-acc-sub">' . esc_html__( 'Links an AI made to show a draft without login. Anyone who has one sees that draft until it expires, the page is published or you close it.', 'synenia' ) . '</p>';
+		echo '<div class="synenia-scroll"><table class="synenia-table"><thead><tr><th>' . esc_html__( 'Page', 'synenia' ) . '</th><th>' . esc_html__( 'Made by', 'synenia' ) . '</th><th>' . esc_html__( 'Works until', 'synenia' ) . '</th><th><span class="screen-reader-text">' . esc_html__( 'Actions', 'synenia' ) . '</span></th></tr></thead><tbody>';
+		foreach ( $links as $hash => $link ) {
+			$post  = get_post( (int) $link['post'] );
+			$user  = get_userdata( (int) $link['user'] );
+			$title = $post ? get_the_title( $post ) : '';
+			$edit  = $post ? get_edit_post_link( $post->ID ) : '';
+			echo '<tr><td>' . ( $edit ? '<a href="' . esc_url( $edit ) . '">' . esc_html( '' !== $title ? $title : '#' . $link['post'] ) . '</a>' : esc_html( '#' . $link['post'] ) ) . '</td>';
+			echo '<td>' . esc_html( $user ? $user->user_login : '–' ) . '</td>';
+			echo '<td class="synenia-muted">' . esc_html( wp_date( 'j M, H:i', (int) $link['until'] ) ) . '</td>';
+			echo '<td class="synenia-row-actions">' . Layout::button_form( 'preview_revoke', __( 'Close', 'synenia' ), 'button synenia-danger', array( 'preview_id' => $hash ) ) . '</td></tr>'; // phpcs:ignore
+		}
+		echo '</tbody></table></div></div>';
+	}
+
 	// ---------------------------------------------------------------- Checks.
 
 	/**

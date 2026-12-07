@@ -59,6 +59,8 @@ final class Module extends Base_Module {
 # Security Ninja through Synenia
 
 - Start with synenia/security-ninja-overview: one call with counts, the tests that did not pass,
+  (from version 5.311, which has no overview of its own, Synenia builds it from the saved test
+  results, the vulnerabilities and the core scan: "source" says so),
   vulnerabilities, core scan and how old the scan is. If scanned is false or scan_age_days is high,
   run synenia/security-ninja-run-tests (without ids it runs in batches: call again with
   offset = next_offset until it is null; a slow call stops after about 40 seconds and you go on

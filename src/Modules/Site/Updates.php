@@ -48,6 +48,11 @@ final class Updates {
 		}
 
 		$plugin_rows = array();
+		$queue       = array();
+		foreach ( array_keys( (array) ( is_object( $plugins ) ? ( $plugins->response ?? array() ) : array() ) ) as $file ) {
+			$queue[ self::slug( (string) $file ) ] = (string) $file;
+		}
+		$needs = (array) ( $env['needs'] ?? array() );
 		foreach ( (array) ( is_object( $plugins ) ? ( $plugins->response ?? array() ) : array() ) as $file => $offer ) {
 			$offer = (object) $offer;
 			$data  = (array) ( $installed_plugins[ $file ] ?? array() );
@@ -66,6 +71,17 @@ final class Updates {
 				'active'       => in_array( $file, $active, true ),
 				'auto_update'  => in_array( $file, $auto, true ),
 			);
+			// #29: the plugins in the queue this one needs: update them first.
+			$need  = (array) ( $needs[ $file ] ?? array() );
+			$after = array();
+			foreach ( array_unique( array_merge( (array) ( $need['plugins'] ?? array() ), array_keys( (array) ( $need['min'] ?? array() ) ) ) ) as $slug ) {
+				if ( isset( $queue[ $slug ] ) && $queue[ $slug ] !== $file ) {
+					$after[] = $queue[ $slug ];
+				}
+			}
+			if ( $after ) {
+				$plugin_rows[ count( $plugin_rows ) - 1 ]['update_after'] = $after;
+			}
 		}
 
 		$theme_rows = array();
@@ -103,6 +119,79 @@ final class Updates {
 			'themes'       => $theme_rows,
 			'translations' => $translations,
 		);
+	}
+
+	/** Headers by which a plugin says it needs another plugin at a minimum version (#29). */
+	const MIN_HEADERS = array(
+		'woocommerce' => 'WC requires at least',
+		'elementor'   => 'Elementor requires at least',
+	);
+
+	/** The folder of a plugin as WordPress.org names it (hello.php for a single file: hello). Pure. */
+	public static function slug( string $file ): string {
+		return false === strpos( $file, '/' ) ? (string) preg_replace( '/\.php$/', '', $file ) : dirname( $file );
+	}
+
+	/**
+	 * What a version of a plugin needs from other plugins, read from the header of its main file:
+	 * Requires Plugins (slugs) and the minimum versions of WooCommerce and Elementor. Pure.
+	 *
+	 * @return array{plugins: string[], min: array<string, string>}
+	 */
+	public static function needs_from_header( string $text ): array {
+		$head  = str_replace( "\r", "\n", substr( $text, 0, 8192 ) );
+		$value = static function ( string $field ) use ( $head ): string {
+			return preg_match( '/^[ \t\/*#@]*' . preg_quote( $field, '/' ) . ':(.*)$/mi', $head, $m ) ? trim( (string) preg_replace( '/\s*(?:\*\/|\?>).*/', '', $m[1] ) ) : '';
+		};
+		$plugins = array_values( array_filter( array_map( 'trim', explode( ',', strtolower( $value( 'Requires Plugins' ) ) ) ) ) );
+		$min     = array();
+		foreach ( self::MIN_HEADERS as $slug => $field ) {
+			$version = $value( $field );
+			if ( '' !== $version && preg_match( '/^\d+(\.\d+)*$/', $version ) ) {
+				$min[ $slug ] = $version;
+			}
+		}
+		return array(
+			'plugins' => $plugins,
+			'min'     => $min,
+		);
+	}
+
+	/**
+	 * What stops a version that needs other plugins (#29): a required plugin missing or off, or at a
+	 * version lower than the minimum; with the update to do first when it is in the queue. Pure.
+	 *
+	 * A plugin that is off does not need its plugins on (#108): WordPress checks them when it is
+	 * switched on, and the update of a plugin that is off changes nothing on the site.
+	 *
+	 * @param array $needs     needs_from_header().
+	 * @param array $installed Slug => name, version, active.
+	 * @param array $queue     Slug => version available.
+	 * @param bool  $active    Whether the plugin updated is switched on.
+	 * @return string[]
+	 */
+	public static function dependency_problems( array $needs, array $installed, array $queue, bool $active = true ): array {
+		$out = array();
+		if ( ! $active ) {
+			return $out;
+		}
+		foreach ( (array) ( $needs['plugins'] ?? array() ) as $slug ) {
+			$have = $installed[ $slug ] ?? null;
+			if ( null === $have ) {
+				$out[] = 'The new version needs the plugin ' . $slug . ', which is not installed on this site.';
+			} elseif ( empty( $have['active'] ) ) {
+				$out[] = 'The new version needs ' . $have['name'] . ' switched on; it is off on this site.';
+			}
+		}
+		foreach ( (array) ( $needs['min'] ?? array() ) as $slug => $min ) {
+			$have = $installed[ $slug ] ?? null;
+			if ( null === $have || empty( $have['active'] ) || version_compare( (string) $have['version'], (string) $min, '>=' ) ) {
+				continue;
+			}
+			$first = isset( $queue[ $slug ] ) && version_compare( (string) $queue[ $slug ], (string) $min, '>=' ) ? ': update ' . $have['name'] . ' first (' . $queue[ $slug ] . ' is available)' : '';
+			$out[] = 'The new version needs ' . $have['name'] . ' ' . $min . ' or higher; this site has ' . $have['version'] . $first . '.';
+		}
+		return $out;
 	}
 
 	/** Whether two versions are in the same series: 7.1.4 and 7.1.5 are, 7.1.4 and 7.2 are not. */
@@ -218,8 +307,112 @@ final class Updates {
 				'stylesheet'          => get_stylesheet(),
 				'template'            => get_template(),
 				'auto_update_plugins' => (array) get_site_option( 'auto_update_plugins', array() ),
+				'needs'               => self::queue_needs( get_site_transient( 'update_plugins' ) ),
 			)
 		);
+	}
+
+	/** What each plugin in the queue needs, read from the header of the installed version (#29). */
+	private static function queue_needs( $plugins ): array {
+		$out = array();
+		foreach ( array_keys( (array) ( is_object( $plugins ) ? ( $plugins->response ?? array() ) : array() ) ) as $file ) {
+			$text = self::head_of( WP_PLUGIN_DIR . '/' . $file );
+			if ( '' !== $text ) {
+				$out[ (string) $file ] = self::needs_from_header( $text );
+			}
+		}
+		return $out;
+	}
+
+	/** The first 8 KB of a file, where WordPress reads the header; '' when it cannot be read. */
+	private static function head_of( string $path ): string {
+		if ( ! is_file( $path ) || ! is_readable( $path ) ) {
+			return '';
+		}
+		$text = file_get_contents( $path, false, null, 0, 8192 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		return false === $text ? '' : $text;
+	}
+
+	/**
+	 * What a plugin needs, from the header of the installed version (#29). The Base calls no site
+	 * but its own: the header of the new version is read from the package WordPress downloads,
+	 * before it replaces the old folder (guard_new_version()).
+	 *
+	 * @return array{plugins: string[], min: array<string, string>, from: string}
+	 */
+	public static function installed_needs( string $file ): array {
+		$update = get_site_transient( 'update_plugins' );
+		$row    = is_object( $update ) ? ( ( (array) ( $update->response ?? array() ) )[ $file ] ?? null ) : null;
+		return self::needs_of( self::head_of( WP_PLUGIN_DIR . '/' . $file ), is_object( $row ) || is_array( $row ) ? ( ( (array) $row )['requires_plugins'] ?? null ) : null );
+	}
+
+	/**
+	 * What the new version needs: the plugins it requires as the update says them (WordPress.org
+	 * gives requires_plugins with the update, #108), else as the installed version says them; the
+	 * minimum versions from the installed header. Pure.
+	 *
+	 * @param mixed $requires requires_plugins of the update (list of slugs), or null.
+	 * @return array{plugins: string[], min: array<string, string>, from: string}
+	 */
+	public static function needs_of( string $installed_head, $requires ): array {
+		$needs = self::needs_from_header( $installed_head );
+		if ( is_array( $requires ) ) {
+			$needs['plugins'] = array_values( array_filter( array_map( static fn( $s ) => strtolower( trim( (string) $s ) ), $requires ) ) );
+			return $needs + array( 'from' => 'the new version (required plugins, from the update) and the installed one (minimum versions); the new one is checked again before it replaces it' );
+		}
+		return $needs + array( 'from' => 'the installed version; the new one is checked again before it replaces it' );
+	}
+
+	/**
+	 * During update_plugin: the new version, unpacked by WordPress, is refused before it replaces
+	 * the old folder when it needs a plugin missing, off or too old (#29). Filter
+	 * upgrader_source_selection.
+	 *
+	 * @param string|\WP_Error $source Folder of the unpacked package.
+	 * @return string|\WP_Error
+	 */
+	public static function guard_new_version( $source, string $file ) {
+		if ( is_wp_error( $source ) ) {
+			return $source;
+		}
+		$queue = array();
+		foreach ( self::list()['plugins'] as $other ) {
+			$queue[ self::slug( (string) $other['plugin'] ) ] = (string) $other['available'];
+		}
+		$problems = self::new_version_problems( self::head_of( trailingslashit( (string) $source ) . basename( $file ) ), self::installed_by_slug(), $queue, self::is_on( $file ) );
+		return $problems ? new WP_Error( 'synenia_update_blocked', implode( ' ', $problems ) . ' Nothing was changed: the old version is still there.' ) : $source;
+	}
+
+	/**
+	 * What stops the new version, from the header of its main file (guard_new_version()). Pure.
+	 *
+	 * @param array $installed Slug => name, version, active.
+	 * @param array $queue     Slug => version available.
+	 * @return string[]
+	 */
+	public static function new_version_problems( string $new_head, array $installed, array $queue, bool $active ): array {
+		return self::dependency_problems( self::needs_from_header( $new_head ), $installed, $queue, $active );
+	}
+
+	/** Whether a plugin is switched on (on the site or the network). */
+	private static function is_on( string $file ): bool {
+		self::load_api();
+		return in_array( $file, (array) get_option( 'active_plugins', array() ), true ) || ( function_exists( 'is_plugin_active_for_network' ) && is_plugin_active_for_network( $file ) );
+	}
+
+	/** The plugins of this site by slug: name, version, active (#29). */
+	public static function installed_by_slug(): array {
+		self::load_api();
+		$active = (array) get_option( 'active_plugins', array() );
+		$out    = array();
+		foreach ( get_plugins() as $file => $data ) {
+			$out[ self::slug( (string) $file ) ] = array(
+				'name'    => (string) ( $data['Name'] ?? $file ),
+				'version' => (string) ( $data['Version'] ?? '' ),
+				'active'  => in_array( $file, $active, true ) || ( function_exists( 'is_plugin_active_for_network' ) && is_plugin_active_for_network( (string) $file ) ),
+			);
+		}
+		return $out;
 	}
 
 	/** The available update of one plugin or theme, or an empty array. */
@@ -313,6 +506,24 @@ final class Updates {
 		);
 		if ( $block ) {
 			$plan['would_fail'] = $block->get_error_message();
+		} elseif ( 'plugin' === $kind ) {
+			// #29: the plugins the new version needs, and at which version.
+			$needs = self::installed_needs( $id );
+			$queue = array();
+			foreach ( self::list()['plugins'] as $other ) {
+				$queue[ self::slug( (string) $other['plugin'] ) ] = (string) $other['available'];
+			}
+			$problems = self::dependency_problems( $needs, self::installed_by_slug(), $queue, self::is_on( $id ) );
+			if ( $needs['plugins'] || $needs['min'] ) {
+				$plan['needs'] = array(
+					'plugins' => $needs['plugins'],
+					'min'     => (object) $needs['min'],
+					'from'    => $needs['from'],
+				);
+			}
+			if ( $problems ) {
+				$plan['would_fail'] = implode( ' ', $problems );
+			}
 		}
 		return $plan;
 	}
@@ -328,7 +539,13 @@ final class Updates {
 		}
 		$row    = self::row( 'plugin', $file );
 		$active = get_option( 'active_plugins', array() );
-		$result = self::run_upgrader( static fn( $skin ) => ( new \Plugin_Upgrader( $skin ) )->upgrade( $file ) );
+		$guard  = static fn( $source ) => self::guard_new_version( $source, $file );
+		add_filter( 'upgrader_source_selection', $guard, 5 );
+		try {
+			$result = self::run_upgrader( static fn( $skin ) => ( new \Plugin_Upgrader( $skin ) )->upgrade( $file ) );
+		} finally {
+			remove_filter( 'upgrader_source_selection', $guard, 5 );
+		}
 		// WordPress deactivates a plugin before replacing it and leaves reactivation to its own
 		// screen. Put the list back as it was, without loading the plugin here: if the new version
 		// is broken, the site check that follows sees it and the journal restores the old folder.

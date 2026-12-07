@@ -22,4 +22,13 @@ interface Undo_Losses {
 	 * @return string[]
 	 */
 	public function losses( string $id, ?array $before, ?array $current ): array;
+
+	/**
+	 * What undo also takes away without stopping, said in the result (#79: the menus WordPress put
+	 * on the new theme by itself, which a person may have set the same way), or ''.
+	 *
+	 * @param array|null $before  The state before the change.
+	 * @param array|null $current The state now.
+	 */
+	public function undo_note( string $id, ?array $before, ?array $current ): string;
 }

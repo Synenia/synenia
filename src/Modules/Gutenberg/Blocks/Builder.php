@@ -55,16 +55,95 @@ final class Builder {
 	}
 
 	/** The "blocks_at" property of update-content. */
+	/** Most changes in one call with a list in blocks_at (#127). */
+	const MAX_BATCH = 30;
+
 	public static function at_schema(): array {
-		return array(
-			'type'        => 'object',
-			'description' => 'Change only one piece of the page instead of the whole content: block is the path ("2.0.1") or the anchor ("#how") of a block, from the outline of synenia/get-content; action is replace, before, after, append (as its last inner block) or remove. blocks holds the new blocks (none for remove). The rest of the page stays as it is.',
-			'properties'  => array(
-				'block'  => array( 'type' => 'string' ),
-				'action' => array( 'type' => 'string', 'enum' => Locate::ACTIONS, 'default' => 'replace' ),
-			),
-			'required'    => array( 'block' ),
+		$one = array(
+			'block'  => array( 'type' => 'string' ),
+			'action' => array( 'type' => 'string', 'enum' => Locate::ACTIONS, 'default' => 'replace' ),
+			'attrs'  => array( 'type' => 'object', 'description' => 'For action attrs: the attributes to set, e.g. {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"260px"}}.' ),
 		);
+		return array(
+			'type'        => array( 'object', 'array' ),
+			'description' => 'Change only pieces of the page instead of the whole content: block is the path ("2.0.1") or the anchor ("#how") of a block, from the outline of synenia/get-content; action is replace, before, after, append (as its last inner block), remove, or attrs (change only the layout of that block, e.g. minimumColumnWidth of a grid, given in attrs, without sending its inner blocks again). blocks holds the new blocks (none for remove and attrs). The rest of the page stays as it is. Several changes in one call (one write, one entry in the journal, one undo): a list of up to ' . self::MAX_BATCH . ' objects {block, action, blocks, attrs}, each with its own blocks; every path refers to the page as it is before the call, and two changes may not touch the same block or one inside the other (attrs on a parent is fine). If one fails, none is applied.',
+			'properties'  => $one,
+			'items'       => array(
+				'type'       => 'object',
+				'properties' => $one + array( 'blocks' => array( 'type' => 'array' ) ),
+				'required'   => array( 'block' ),
+			),
+		);
+	}
+
+	/**
+	 * Several changes of blocks_at (#127) in the order they can be applied: every path as read
+	 * before the call, the last in the page first, so the paths of the others do not move. A
+	 * WP_Error when a block is missing, or when two changes touch the same block or one inside the
+	 * other (but attrs on a parent, which moves nothing). Pure.
+	 *
+	 * @param array $ops  The list sent.
+	 * @param array $tree Locate::tree() of the page.
+	 * @return array|\WP_Error The changes, each with "path", in the order to apply them.
+	 */
+	public static function batch_order( array $ops, array $tree ) {
+		if ( ! $ops || count( $ops ) > self::MAX_BATCH ) {
+			return new \WP_Error( 'synenia_bad_blocks_at', 'blocks_at: a list of 1 to ' . self::MAX_BATCH . ' changes.' );
+		}
+		$list = array();
+		foreach ( array_values( $ops ) as $i => $op ) {
+			if ( ! is_array( $op ) ) {
+				return new \WP_Error( 'synenia_bad_blocks_at', 'blocks_at: change ' . ( $i + 1 ) . ' is not an object {block, action, blocks, attrs}.' );
+			}
+			$path = Locate::path_of( $tree, (string) ( $op['block'] ?? '' ) );
+			if ( null === $path ) {
+				return new \WP_Error( 'synenia_bad_blocks_at', 'blocks_at: change ' . ( $i + 1 ) . ': no block ' . (string) ( $op['block'] ?? '' ) . ' in this page (read the outline of synenia/get-content).' );
+			}
+			$list[] = $op + array( 'path' => $path, 'n' => $i + 1 );
+		}
+		foreach ( $list as $a ) {
+			foreach ( $list as $b ) {
+				if ( $a['n'] >= $b['n'] ) {
+					continue;
+				}
+				$inside_a = 0 === strpos( $b['path'] . '.', $a['path'] . '.' );
+				$inside_b = 0 === strpos( $a['path'] . '.', $b['path'] . '.' );
+				$same     = $a['path'] === $b['path'];
+				$ok       = ! $same && ( ( $inside_a && 'attrs' === ( $a['action'] ?? 'replace' ) ) || ( $inside_b && 'attrs' === ( $b['action'] ?? 'replace' ) ) );
+				if ( ( $same || $inside_a || $inside_b ) && ! $ok ) {
+					return new \WP_Error( 'synenia_bad_blocks_at', 'blocks_at: changes ' . $a['n'] . ' and ' . $b['n'] . ' touch the same block (' . $a['path'] . ', ' . $b['path'] . '): put them in one change, or send them in two calls.' );
+				}
+			}
+		}
+		usort(
+			$list,
+			static function ( array $a, array $b ): int {
+				$x = array_map( 'intval', explode( '.', $a['path'] ) );
+				$y = array_map( 'intval', explode( '.', $b['path'] ) );
+				// Later in the page first; inside a block before the block itself.
+				$n = min( count( $x ), count( $y ) );
+				for ( $i = 0; $i < $n; $i++ ) {
+					if ( $x[ $i ] !== $y[ $i ] ) {
+						return $y[ $i ] <=> $x[ $i ];
+					}
+				}
+				return count( $x ) > count( $y ) ? -1 : ( count( $x ) < count( $y ) ? 1 : 0 );
+			}
+		);
+		return $list;
+	}
+
+	/** The blocks of every change of a list in blocks_at, or of the input (for the checks and the advice). */
+	public static function sent_blocks( array $input ): array {
+		$at = $input['blocks_at'] ?? null;
+		if ( is_array( $at ) && $at && array_values( $at ) === $at ) {
+			$all = array();
+			foreach ( $at as $op ) {
+				$all = array_merge( $all, (array) ( is_array( $op ) ? ( $op['blocks'] ?? array() ) : array() ) );
+			}
+			return $all;
+		}
+		return (array) ( $input['blocks'] ?? array() );
 	}
 
 	/**
@@ -99,7 +178,10 @@ final class Builder {
 
 	/** @return array|\WP_Error */
 	private static function piece( array $input, ?array $registered, ?callable $current ) {
-		$at     = is_array( $input['blocks_at'] ) ? $input['blocks_at'] : array();
+		$at = is_array( $input['blocks_at'] ) ? $input['blocks_at'] : array();
+		if ( $at && array_values( $at ) === $at ) {
+			return self::pieces( $input, $at, $registered, $current );
+		}
 		$where  = (string) ( $at['block'] ?? '' );
 		$action = (string) ( $at['action'] ?? 'replace' );
 		if ( array_key_exists( 'content', $input ) ) {
@@ -108,6 +190,22 @@ final class Builder {
 		$page = $current ? $current() : null;
 		if ( ! is_string( $page ) ) {
 			return new \WP_Error( 'synenia_bad_blocks_at', 'blocks_at: the current content of this page cannot be read.' );
+		}
+		if ( 'attrs' === $action ) {
+			$registered = $registered ?? self::registered();
+			$parent     = Locate::parent_of( $page, $where, 'replace' );
+			$content    = Locate::set_attrs(
+				$page,
+				$where,
+				is_array( $at['attrs'] ?? null ) ? $at['attrs'] : array(),
+				static fn( string $name, array $attrs ) => Spec::check( array( array( 'name' => $name, 'attrs' => array_intersect_key( $attrs, array_flip( Locate::COMMENT_ONLY ) ) ) ), $registered, $parent )
+			);
+			if ( is_wp_error( $content ) ) {
+				return $content;
+			}
+			unset( $input['blocks'], $input['blocks_at'] );
+			$input['content'] = $content;
+			return $input;
 		}
 		$markup = '';
 		if ( 'remove' !== $action ) {
@@ -126,6 +224,44 @@ final class Builder {
 		}
 		unset( $input['blocks'], $input['blocks_at'] );
 		$input['content'] = $content;
+		return $input;
+	}
+
+	/**
+	 * A list of changes in blocks_at (#127): all applied on the page in one go, or none.
+	 *
+	 * @return array|\WP_Error
+	 */
+	private static function pieces( array $input, array $ops, ?array $registered, ?callable $current ) {
+		if ( array_key_exists( 'content', $input ) || array_key_exists( 'blocks', $input ) ) {
+			return new \WP_Error( 'synenia_blocks_and_content', 'blocks_at with a list: put the blocks of each change inside it, and send neither blocks nor content outside.' );
+		}
+		$page = $current ? $current() : null;
+		$tree = is_string( $page ) ? Locate::tree( $page ) : null;
+		if ( ! is_string( $page ) || null === $tree ) {
+			return new \WP_Error( 'synenia_bad_blocks_at', 'blocks_at: the current content of this page cannot be read.' );
+		}
+		$order = self::batch_order( $ops, $tree );
+		if ( is_wp_error( $order ) ) {
+			return $order;
+		}
+		$registered = $registered ?? self::registered();
+		foreach ( $order as $op ) {
+			$one  = array(
+				'blocks_at' => array_intersect_key( $op, array_flip( array( 'action', 'attrs' ) ) ) + array( 'block' => $op['path'] ),
+			);
+			if ( array_key_exists( 'blocks', $op ) ) {
+				$one['blocks'] = $op['blocks'];
+			}
+			$now  = $page;
+			$done = self::piece( $one, $registered, static fn() => $now );
+			if ( is_wp_error( $done ) ) {
+				return new \WP_Error( $done->get_error_code(), 'Change ' . $op['n'] . ' (' . (string) $op['block'] . '): ' . $done->get_error_message() . ' Nothing was applied.' );
+			}
+			$page = (string) $done['content'];
+		}
+		unset( $input['blocks_at'] );
+		$input['content'] = $page;
 		return $input;
 	}
 

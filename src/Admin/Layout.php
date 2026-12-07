@@ -8,6 +8,7 @@ namespace Synenia\Admin;
 
 use Synenia\Kernel\Extension;
 use Synenia\Policy\Mode;
+use Synenia\Storage\Log_Query;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -27,8 +28,11 @@ final class Layout {
 		$writing = Mode::state();
 		echo '<div class="wrap synenia-app">';
 		echo '<div class="synenia-bar"><span class="synenia-logo"><img src="' . esc_url( plugins_url( 'assets/brand/synenia-logo-white.svg', SYNENIA_FILE ) ) . '" alt="Synenia" width="96" height="32"></span>';
+		echo '<span class="synenia-bar-pills">';
 		/** Inside the brand bar, after the logo: the place of a pill (Synenia Pro: the license). */
 		do_action( Extension::ADMIN_BAR, 'bar' );
+		echo self::last_call_pill(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built escaped.
+		echo '</span>';
 		$on     = 'on' === $writing['writing'];
 		$fixed  = defined( 'SYNENIA_WRITE_MODE' );
 		$detail = $fixed ? __( 'set in wp-config.php', 'synenia' ) : '';
@@ -52,6 +56,53 @@ final class Layout {
 		Content_Types_Notice::render();
 		/** Under the bar and the notices: the place of banners and warnings of an add-on. */
 		do_action( Extension::ADMIN_BAR, 'notices' );
+	}
+
+	/**
+	 * The pill of the last call of an AI (#113): how long ago, with a link to MCP Activity for who
+	 * may open it, only the time for the others.
+	 */
+	private static function last_call_pill(): string {
+		$created = Log_Query::last_call();
+		$at      = '' !== $created ? strtotime( $created . ' UTC' ) : false;
+		return self::last_call_html( false === $at ? null : (int) $at, time(), current_user_can( 'manage_options' ) ? Admin::page_url( array(), 'synenia-journal' ) : '' );
+	}
+
+	/**
+	 * The pill of the last call: its text, the exact time on hover, the link when there is one. Pure
+	 * but for the escaping and the date.
+	 */
+	public static function last_call_html( ?int $at, int $now, string $link ): string {
+		$text  = '<span class="dashicons dashicons-clock" aria-hidden="true"></span>' . esc_html( self::last_call_text( $at, $now ) );
+		$title = null !== $at ? ' title="' . esc_attr( View::datetime( $at ) ) . '"' : '';
+		if ( '' !== $link ) {
+			return '<a class="synenia-pill synenia-pill-call" href="' . esc_url( $link ) . '"' . $title . '>' . $text . '</a>';
+		}
+		return '<span class="synenia-pill synenia-pill-call"' . $title . '>' . $text . '</span>';
+	}
+
+	/** "Last AI call: 12 min ago", or that there was none. Pure. */
+	public static function last_call_text( ?int $at, int $now ): string {
+		if ( null === $at ) {
+			return __( 'No AI calls yet', 'synenia' );
+		}
+		$ago = max( 0, $now - $at );
+		if ( $ago < MINUTE_IN_SECONDS ) {
+			return __( 'Last AI call: less than a minute ago', 'synenia' );
+		}
+		if ( $ago < HOUR_IN_SECONDS ) {
+			$n = intdiv( $ago, MINUTE_IN_SECONDS );
+			/* translators: %d: minutes. */
+			return sprintf( _n( 'Last AI call: %d min ago', 'Last AI call: %d min ago', $n, 'synenia' ), $n );
+		}
+		if ( $ago < DAY_IN_SECONDS ) {
+			$n = intdiv( $ago, HOUR_IN_SECONDS );
+			/* translators: %d: hours. */
+			return sprintf( _n( 'Last AI call: %d hour ago', 'Last AI call: %d hours ago', $n, 'synenia' ), $n );
+		}
+		$n = intdiv( $ago, DAY_IN_SECONDS );
+		/* translators: %d: days. */
+		return sprintf( _n( 'Last AI call: %d day ago', 'Last AI call: %d days ago', $n, 'synenia' ), $n );
 	}
 
 	public static function close(): void {
